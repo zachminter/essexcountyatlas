@@ -37,27 +37,6 @@ controls:
     position: bottom-right
 
 layers:
-  # Clips the basemap to New Jersey: covers everything outside the state with
-  # the basemap's own background colour (positron background, rgb 242,243,240).
-  # It sits above the basemap and below the map's own layers.
-  - id: outside-nj-mask
-    type: fill
-    source:
-      type: geojson
-      url: "data/nj-mask.geojson?v=20261202d"
-    paint:
-      fill-color: "rgb(242,243,240)"
-      fill-opacity: 1
-
-  - id: nj-outline
-    type: line
-    source:
-      type: geojson
-      url: "data/nj-outline.geojson?v=20261202d"
-    paint:
-      line-color: "#9a9a9a"
-      line-width: 1
-
   - id: edu-1940
     type: fill
     source:
