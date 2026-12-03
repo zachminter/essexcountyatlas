@@ -50,7 +50,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -60,6 +60,20 @@ jobs:
           # The whole repository folder is the site (.git, .github and other
           # hidden files are left out).
           path: .
+      # GitHub sometimes hasn't registered the upload yet when the deploy step
+      # asks for it, and the deploy fails with 'No artifacts named
+      # "github-pages" were found'. Waiting a little first, and retrying once,
+      # avoids that.
+      - name: Wait for the upload to register
+        run: sleep 30
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
