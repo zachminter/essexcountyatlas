@@ -469,3 +469,4 @@ html ml-scrollytelling {
 /* Essex County page: the "Show redlining" toggle and its legend. */
 .redline-toggle { grid-template-columns: 1fr; margin: 0.5rem 0 0; }
 #redline-legend .decade-legend { margin-top: 0.5rem; grid-template-columns: 1fr; }
+#redline-legend .decade-source + .decade-source { margin-top: 0.4rem; }

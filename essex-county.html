@@ -9,7 +9,7 @@
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css?v=20261204d">
+  <link rel="stylesheet" href="css/site.css?v=20261204m">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -64,6 +64,13 @@
             <li><span style="background:#e1e1e1"></span>No Data</li>
           </ul>
           <p class="decade-source">1930s HOLC redlining grades.</p>
+          <p class="decade-source">
+            These layers were made by georeferencing the 1939 HOLC Redlining Map of Essex County
+            and the 1959 Urban Renewal Map showing &ldquo;blighted&rdquo; blocks, made by the
+            Newark Central Planning Board. These layers were then unioned. This was done to create
+            a more comprehensive view of the narrative that was being pushed to validate urban
+            renewal in Newark.
+          </p>
         </div>
       </div>
     </ml-map>
