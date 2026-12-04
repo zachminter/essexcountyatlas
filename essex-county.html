@@ -39,7 +39,7 @@
       The map is maps/essex-county.yaml. class="full-page-map" (css/site.css)
       makes it fill the window below the header.
     -->
-    <ml-map src="maps/essex-county.yaml?v=20261204k" class="full-page-map">
+    <ml-map src="maps/essex-county.yaml?v=20261204l" class="full-page-map">
       <!-- A child with slot="top-left" (or top-right, bottom-left, bottom-right) sits in that corner of the map. -->
       <div slot="top-left" class="map-note">
         <strong>Essex County, New Jersey</strong><br>
@@ -82,6 +82,9 @@
       button.textContent = on ? "Hide redlining" : "Show redlining";
       legend.hidden = !on;
       if (map?.getLayer("redlining")) map.setLayoutProperty("redlining", "visibility", on ? "visible" : "none");
+      // While redlining shows, turn off the towns' hover layer (a faint fill) so
+      // hovering shows the grade, not the town name. Town lines stay visible.
+      if (map?.getLayer("municipalities-fill")) map.setLayoutProperty("municipalities-fill", "visibility", on ? "none" : "visible");
     }
     button.addEventListener("click", () => { on = !on; apply(); });
 
