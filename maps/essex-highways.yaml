@@ -36,7 +36,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/nj-mask.geojson?v=20261204a"
+      url: "data/nj-mask.geojson?v=20261204b"
     paint:
       fill-color: "#b4b6b4"
       fill-opacity: 0.55
