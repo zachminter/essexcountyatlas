@@ -39,7 +39,7 @@
       The map is maps/essex-county.yaml. class="full-page-map" (css/site.css)
       makes it fill the window below the header.
     -->
-    <ml-map src="maps/essex-county.yaml?v=20261204i" class="full-page-map">
+    <ml-map src="maps/essex-county.yaml?v=20261204j" class="full-page-map">
       <!-- A child with slot="top-left" (or top-right, bottom-left, bottom-right) sits in that corner of the map. -->
       <div slot="top-left" class="map-note">
         <strong>Essex County, New Jersey</strong><br>
@@ -52,16 +52,17 @@
         <div id="redline-legend" hidden>
           <!-- Keep these colours in step with fill-color of the redlining layer. -->
           <ul class="decade-legend">
-            <li><span style="background:#4a7c45"></span>1</li>
-            <li><span style="background:#2166ac"></span>1.5</li>
-            <li><span style="background:#7ab3c1"></span>2</li>
-            <li><span style="background:#b5efe6"></span>2.5</li>
-            <li><span style="background:#ffff80"></span>3</li>
-            <li><span style="background:#e0a46c"></span>3.5</li>
-            <li><span style="background:#d4666a"></span>4</li>
+            <!-- The HOLC's own words, quoted. The in-between (.5) grades have no label. -->
+            <li><span style="background:#4a7c45"></span>&ldquo;Best&rdquo;</li>
+            <li><span style="background:#2166ac"></span></li>
+            <li><span style="background:#7ab3c1"></span>&ldquo;Still Desirable&rdquo;</li>
+            <li><span style="background:#b5efe6"></span></li>
+            <li><span style="background:#ffff80"></span>&ldquo;Declining&rdquo;</li>
+            <li><span style="background:#e0a46c"></span></li>
+            <li><span style="background:#d4666a"></span>&ldquo;Hazardous&rdquo;</li>
             <li><span style="background:#e1e1e1"></span>No Data</li>
           </ul>
-          <p class="decade-source">1930s HOLC redlining grades (1 = best, 4 = worst).</p>
+          <p class="decade-source">1930s HOLC redlining grades.</p>
         </div>
       </div>
     </ml-map>
