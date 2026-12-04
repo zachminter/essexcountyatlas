@@ -66,13 +66,16 @@ layers:
   # HOLC maps; combined_s is the grade (1 = A best ... 4 = D hazardous), the
   # average of the two maps where they overlap (hence 1.5, 2.5, 3.5), and 0
   # where neither map graded the area (drawn light grey as No Data). Clipped to the NJDEP 2012
-  # shoreline. Source shapefile: RedlineUnion/RedlineUnionFeatureLayer.
+  # shoreline. Where the source had the same ground twice (overlapping HOLC
+  # polygons), only the higher grade is kept, so nothing overlaps; then all
+  # areas with the same value are merged, so there are no seams. Fills only,
+  # no outlines. Source shapefile: RedlineUnion/RedlineUnionFeatureLayer.
   - id: redlining
     type: fill
     label: HOLC redlining grade
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261204e"
+      url: "data/essex-redlining.geojson?v=20261204g"
     layout:
       visibility: none
     paint:
@@ -97,7 +100,6 @@ layers:
         - "#d4666a"
         - "#e1e1e1"     # 0: not graded on either map (No Data)
       fill-opacity: 0.75
-      fill-outline-color: "rgba(80,80,80,0.5)"
     legend: false
     interactive:
       hover:
