@@ -72,7 +72,7 @@ layers:
       type: geojson
       url: "data/essex-county-shoreline.geojson?v=20261204c"
     paint:
-      line-color: "#b2182b"
+      line-color: "#000000"
       line-width: 2
 
   # A dark edge under every highway so the colours stand out.

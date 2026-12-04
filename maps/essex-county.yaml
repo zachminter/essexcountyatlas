@@ -143,6 +143,6 @@ layers:
       type: geojson
       url: "data/essex-county-shoreline.geojson?v=20261204c"
     paint:
-      line-color: "#b2182b"
+      line-color: "#000000"
       line-width: 3
-    legend: { label: Essex County, color: "#b2182b", shape: line }
+    legend: { label: Essex County, color: "#000000", shape: line }
