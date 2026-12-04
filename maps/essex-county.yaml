@@ -61,6 +61,45 @@ layers:
           - p:
               - property: NAME
 
+  # HOLC redlining grades (1930s), hidden until the "Show redlining" button on
+  # essex-county.html turns it on. A union of the Newark and the Essex County
+  # HOLC maps; combined_s is the grade (1 = A best ... 4 = D hazardous), the
+  # average of the two maps where they overlap (hence 1.5, 2.5, 3.5), and 0
+  # where neither map graded the area (not drawn). Clipped to the NJDEP 2012
+  # shoreline. Source shapefile: RedlineUnion/RedlineUnionFeatureLayer.
+  - id: redlining
+    type: fill
+    label: HOLC redlining grade
+    source:
+      type: geojson
+      url: "data/essex-redlining.geojson?v=20261204d"
+    filter: [">", ["get", "combined_s"], 0]
+    layout:
+      visibility: none
+    paint:
+      # Keep these colours in step with the legend on essex-county.html.
+      fill-color:
+        - interpolate
+        - [linear]
+        - ["get", "combined_s"]
+        - 1
+        - "#76a865"
+        - 2
+        - "#7cb5bd"
+        - 3
+        - "#e8d33f"
+        - 4
+        - "#d9534f"
+      fill-opacity: 0.75
+      fill-outline-color: "rgba(80,80,80,0.5)"
+    legend: false
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: grade_label
+
   # Thin lines between municipalities.
   - id: municipalities-line
     type: line
