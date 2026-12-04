@@ -100,6 +100,8 @@ layers:
         - "#d4666a"
         - "#e1e1e1"     # 0: not graded on either map (No Data)
       fill-opacity: 0.75
+      # No borders on the redlining polygons: a fully transparent outline.
+      fill-outline-color: "rgba(0,0,0,0)"
     legend: false
     interactive:
       hover:
