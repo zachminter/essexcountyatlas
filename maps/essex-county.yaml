@@ -75,7 +75,7 @@ layers:
     label: HOLC redlining grade
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261204j"
+      url: "data/essex-redlining.geojson?v=20261204k"
     layout:
       visibility: none
     paint:
