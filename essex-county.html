@@ -39,7 +39,7 @@
       The map is maps/essex-county.yaml. class="full-page-map" (css/site.css)
       makes it fill the window below the header.
     -->
-    <ml-map src="maps/essex-county.yaml?v=20261204d" class="full-page-map">
+    <ml-map src="maps/essex-county.yaml?v=20261204e" class="full-page-map">
       <!-- A child with slot="top-left" (or top-right, bottom-left, bottom-right) sits in that corner of the map. -->
       <div slot="top-left" class="map-note">
         <strong>Essex County, New Jersey</strong><br>
@@ -52,14 +52,18 @@
         <div id="redline-legend" hidden>
           <!-- Keep these colours in step with fill-color of the redlining layer. -->
           <ul class="decade-legend">
-            <li><span style="background:#76a865"></span>A &ndash; Best</li>
-            <li><span style="background:#7cb5bd"></span>B &ndash; Still desirable</li>
-            <li><span style="background:#e8d33f"></span>C &ndash; Declining</li>
-            <li><span style="background:#d9534f"></span>D &ndash; Hazardous</li>
+            <li><span style="background:#4a7c45"></span>1 &ndash; A, Best</li>
+            <li><span style="background:#2166ac"></span>1.5</li>
+            <li><span style="background:#7ab3c1"></span>2 &ndash; B, Still desirable</li>
+            <li><span style="background:#b5efe6"></span>2.5</li>
+            <li><span style="background:#ffff80"></span>3 &ndash; C, Declining</li>
+            <li><span style="background:#e0a46c"></span>3.5</li>
+            <li><span style="background:#d4666a"></span>4 &ndash; D, Hazardous</li>
+            <li><span style="background:#e1e1e1"></span>No Data</li>
           </ul>
           <p class="decade-source">
-            1930s HOLC grades, combining the Newark and Essex County maps. Where the two
-            maps overlap, the grade is their average, shown as an in-between colour.
+            1930s HOLC grades, combining the Newark and Essex County maps. Half grades
+            (1.5, 2.5, 3.5) are where the two maps overlap and the grade is their average.
             Hover an area for its grade.
           </p>
         </div>
