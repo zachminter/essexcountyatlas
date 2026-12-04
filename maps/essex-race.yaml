@@ -37,6 +37,20 @@ controls:
     position: bottom-right
 
 layers:
+  # Mutes everything outside New Jersey (neighbouring states, rivers, bays,
+  # the ocean, and their roads and labels) under a see-through grey layer, so
+  # New Jersey stands out. The boundary is NJDEP's Coastline (2012) of New
+  # Jersey (ShorelinePolygon), so it follows the real shoreline. It sits above
+  # the basemap and below the map's own layers.
+  - id: outside-nj-mute
+    type: fill
+    source:
+      type: geojson
+      url: "data/nj-mask.geojson?v=20261204a"
+    paint:
+      fill-color: "#b4b6b4"
+      fill-opacity: 0.55
+
   - id: tracts-1940
     type: fill
     source:
