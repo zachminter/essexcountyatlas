@@ -78,22 +78,22 @@ layers:
     paint:
       # One colour per combined_s value, like the ArcGIS symbology.
       # Keep these colours in step with the legend on essex-county.html.
+      # (case, not match: match only accepts whole numbers, and 1.5 etc. are not.)
       fill-color:
-        - match
-        - ["get", "combined_s"]
-        - 1
+        - case
+        - ["==", ["get", "combined_s"], 1]
         - "#4a7c45"
-        - 1.5
+        - ["==", ["get", "combined_s"], 1.5]
         - "#2166ac"
-        - 2
+        - ["==", ["get", "combined_s"], 2]
         - "#7ab3c1"
-        - 2.5
+        - ["==", ["get", "combined_s"], 2.5]
         - "#b5efe6"
-        - 3
+        - ["==", ["get", "combined_s"], 3]
         - "#ffff80"
-        - 3.5
+        - ["==", ["get", "combined_s"], 3.5]
         - "#e0a46c"
-        - 4
+        - ["==", ["get", "combined_s"], 4]
         - "#d4666a"
         - "#e1e1e1"     # 0: not graded on either map (No Data)
       fill-opacity: 0.75
