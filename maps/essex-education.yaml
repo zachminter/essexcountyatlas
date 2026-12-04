@@ -433,11 +433,25 @@ layers:
       line-width: 1
       line-opacity: 0.7
 
+  # Display only: hides the parts of the census and municipal layers that run
+  # past the NJDEP 2012 shoreline into the Passaic River and Newark Bay. It is
+  # filled with the colour the muted water around it shows (positron water
+  # under the 55% grey), so Essex appears to end at the real shoreline. The
+  # census and municipal data are unchanged.
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(186,190,190)"
+      fill-opacity: 1
+
   - id: county-outline
     type: line
     source:
       type: geojson
-      url: "data/essex-county.geojson"
+      url: "data/essex-county-shoreline.geojson?v=20261204c"
     paint:
       line-color: "#b2182b"
       line-width: 2.5
