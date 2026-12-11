@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones lay the page out at desktop width and the map looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Town borders | Essex County Atlas</title>
+  <meta name="description" content="How open the borders between Essex County's towns are: street crossings and walking detours across each border">
+
+  <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css">
+  <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <!-- Defines <ml-map> and <ml-scrollytelling>. "@0.10" loads the newest 0.10.x release. -->
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head>
+<!-- class="bleed": no page padding and no footer, for a page that is one big map. -->
+<body class="bleed">
+  <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="./">Essex County Atlas</a>
+      <nav class="site-nav">
+        <a href="essex-county.html">Essex County</a>
+        <a href="essex-race.html">Race by decade</a>
+        <a href="essex-education.html">Education by decade</a>
+        <a href="essex-income.html">Income by decade</a>
+        <a href="essex-population.html">Population by decade</a>
+        <a href="essex-highways.html">Highways</a>
+        <a href="essex-borders.html" aria-current="page">Borders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      The map is maps/essex-borders.yaml. The measure buttons below recolour the
+      border lines; "Show test pairs" turns on the sample-line layer.
+    -->
+    <ml-map src="maps/essex-borders.yaml?v=20261211a" class="full-page-map">
+      <div slot="top-left" class="decade-panel">
+        <h1>How open are the borders between Essex County&rsquo;s towns?</h1>
+        <div class="view-buttons measure-buttons" role="group" aria-label="Colour borders by">
+          <button type="button" data-measure="detour">Walking detour</button>
+          <button type="button" data-measure="crossings">Street crossings</button>
+          <button type="button" data-measure="barrier">What&rsquo;s along it</button>
+        </div>
+        <p class="decade-note" id="measure-note"></p>
+        <ul class="decade-legend" id="legend"></ul>
+        <div class="view-buttons redline-toggle">
+          <button type="button" id="samples-toggle" aria-pressed="false">Show test pairs</button>
+        </div>
+        <p class="decade-source">
+          Every border an Essex town shares with another town, in Essex or a
+          neighbouring county. Hover a border for its numbers; zoom in to see
+          each street crossing (black) and path-only crossing (blue). Dashed grey
+          borders have too few streets nearby to measure (water, rivers, parkland).
+          Streets: OpenStreetMap, measured with OSMnx, December 2026. OpenStreetMap
+          misses some footpaths, so a few borders may be more open than shown.
+          Town boundaries: Census TIGER 2023.
+        </p>
+      </div>
+    </ml-map>
+  </main>
+
+  <script type="module">
+    // Colours for each measure. The detour colours are also in
+    // maps/essex-borders.yaml (border-line and sample-line): keep them in step.
+    const DETOUR = [["#1a9850", "Under 1.3: open"], ["#91cf60", "1.3–1.5"], ["#fee08b", "1.5–2"],
+                    ["#fc8d59", "2–3"], ["#d73027", "3 or more: closed"]];
+    const CROSSINGS = [["#d73027", "Under 1 per km"], ["#fc8d59", "1–2.5"], ["#fee08b", "2.5–4"],
+                       ["#91cf60", "4–6"], ["#1a9850", "6 or more per km"]];
+    const BARRIER = [["#7b3294", "Highway", "highway"], ["#e66101", "Rail line", "rail"],
+                     ["#4dac26", "Park, golf course or cemetery", "park_cemetery"],
+                     ["#2c7bb6", "River", "river"], ["#bdbdbd", "None of these", "none"]];
+    const steps = (prop, colours, breaks) =>
+      ["step", ["get", prop], colours[0][0], ...breaks.flatMap((b, i) => [b, colours[i + 1][0]])];
+
+    const MEASURES = {
+      detour: {
+        note: "Detour index: walking distance between two points 300 m apart on opposite sides of the border, divided by the straight-line distance. Median along each border.",
+        legend: DETOUR,
+        color: steps("detour", DETOUR, [1.3, 1.5, 2, 3]),
+      },
+      crossings: {
+        note: "Streets that cross the border, per kilometre of border. Motorways are not counted.",
+        legend: CROSSINGS,
+        color: steps("drive_per_km", CROSSINGS, [1, 2.5, 4, 6]),
+      },
+      barrier: {
+        note: "What runs along at least 30% of the border, if anything.",
+        legend: BARRIER,
+        color: ["match", ["get", "barrier"], ...BARRIER.slice(0, 4).flatMap((b) => [b[2], b[0]]), BARRIER[4][0]],
+      },
+    };
+
+    const el = document.querySelector("ml-map");
+    const buttons = [...document.querySelectorAll(".measure-buttons button")];
+    const toggle = document.getElementById("samples-toggle");
+    let current = "detour";
+    let map = null;
+
+    function show(measure) {
+      current = measure;
+      const m = MEASURES[measure];
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.measure === measure));
+      document.getElementById("measure-note").textContent = m.note;
+      document.getElementById("legend").replaceChildren(...m.legend.map(([colour, text]) => {
+        const li = document.createElement("li");
+        const sw = document.createElement("span");
+        sw.style.background = colour;
+        li.append(sw, text);
+        return li;
+      }), (() => {
+        const li = document.createElement("li");
+        const sw = document.createElement("span");
+        sw.className = "dash";
+        li.append(sw, "Too few streets to measure");
+        return li;
+      })());
+      if (map?.getLayer("border-line")) map.setPaintProperty("border-line", "line-color", m.color);
+    }
+
+    for (const b of buttons) b.addEventListener("click", () => show(b.dataset.measure));
+    toggle.addEventListener("click", () => {
+      const on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(on));
+      toggle.textContent = on ? "Hide test pairs" : "Show test pairs";
+      map?.setLayoutProperty("sample-line", "visibility", on ? "visible" : "none");
+    });
+
+    show(current);
+    await customElements.whenDefined("ml-map");
+    map = await el.mapReady();
+    show(current);
+  </script>
+</body>
+</html>

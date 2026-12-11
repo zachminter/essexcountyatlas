@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+#
+# How physically open each border between Essex County's towns is, and the
+# borders Essex towns share with towns in neighbouring counties. Shown on
+# essex-borders.html, whose buttons recolour the borders by measure (see the
+# <script> there).
+#
+# Made with OSMnx from OpenStreetMap streets (December 2026) and Census TIGER
+# 2023 town boundaries. Scripts: BorderConnectivity/ in the atlas repo.
+#   data/essex-borders.geojson           one line per border: label, kind,
+#       detour (median detour index; null when low_confidence), drive_per_km,
+#       barrier (highway / rail / park_cemetery / river / none), and the
+#       popup texts detour_text, crossing_text, barrier_text
+#   data/essex-border-crossings.geojson  each place a street or only a path
+#       crosses a border (mode: "Street crossing" / "Path or footway only (no cars)")
+#   data/essex-border-samples.geojson    the point pairs ~300 m apart across
+#       each border, with their detour index
+type: map
+id: essex-borders
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.245, 40.79]
+  zoom: 10.6
+  minZoom: 8.5
+  maxBounds: [[-75.2, 40.2], [-73.3, 41.4]]
+
+controls:
+  navigation:
+    enabled: true
+    position: bottom-right
+
+layers:
+  # Mutes everything outside New Jersey, as on the other maps.
+  - id: outside-nj-mute
+    type: fill
+    source:
+      type: geojson
+      url: "data/nj-mask.geojson?v=20261204b"
+    paint:
+      fill-color: "#b4b6b4"
+      fill-opacity: 0.55
+
+  # Essex County's 22 municipal borders, thin grey under the coloured ones.
+  - id: municipalities-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    paint:
+      line-color: "#9a9a9a"
+      line-width: 0.8
+
+  - id: county-outline
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-county-shoreline.geojson?v=20261204c"
+    paint:
+      line-color: "#000000"
+      line-width: 1.2
+      line-opacity: 0.6
+
+  # The test pairs, hidden until "Show test pairs" is pressed. Same colours as
+  # the detour view of border-line.
+  - id: sample-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-border-samples.geojson?v=20261211a"
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color:
+        - step
+        - [get, detour]
+        - "#1a9850"
+        - 1.3
+        - "#91cf60"
+        - 1.5
+        - "#fee08b"
+        - 2
+        - "#fc8d59"
+        - 3
+        - "#d73027"
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 1, 15, 3]
+      line-opacity: 0.85
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - str: "Test pair"
+          - p:
+              - str: "Detour index: "
+              - property: detour
+
+  # Borders with too few streets near them to measure: grey dashes.
+  - id: border-low
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-borders.geojson?v=20261211a"
+    filter: ["==", ["get", "low_confidence"], true]
+    layout:
+      line-join: round
+    paint:
+      line-color: "#8a8a8a"
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 1.5, 14, 4]
+      line-dasharray: [2, 1.5]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: detour_text
+          - p:
+              - property: crossing_text
+          - p:
+              - property: barrier_text
+
+  # The measured borders. Colour and width are set by the page's buttons; this
+  # is the "Detour" view. Keep the colours in step with essex-borders.html.
+  - id: border-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-borders.geojson?v=20261211a"
+    filter: ["==", ["get", "low_confidence"], false]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - step
+        - [get, detour]
+        - "#1a9850"      # under 1.3: open
+        - 1.3
+        - "#91cf60"
+        - 1.5
+        - "#fee08b"
+        - 2
+        - "#fc8d59"
+        - 3
+        - "#d73027"      # 3 or more: closed
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 9]
+      line-opacity: 0.9
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: detour_text
+          - p:
+              - property: crossing_text
+          - p:
+              - property: barrier_text
+
+  # Where streets and paths cross the borders, once zoomed in.
+  - id: crossing-point
+    type: circle
+    source:
+      type: geojson
+      url: "data/essex-border-crossings.geojson?v=20261211a"
+    minzoom: 12
+    paint:
+      circle-color: ["match", ["get", "mode"], "Street crossing", "#222222", "#2b6cb0"]
+      circle-radius: ["interpolate", ["linear"], ["zoom"], 12, 2.5, 16, 5]
+      circle-stroke-color: "#ffffff"
+      circle-stroke-width: 1
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - p:
+              - property: mode

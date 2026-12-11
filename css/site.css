@@ -470,3 +470,7 @@ html ml-scrollytelling {
 .redline-toggle { grid-template-columns: 1fr; margin: 0.5rem 0 0; }
 #redline-legend .decade-legend { margin-top: 0.5rem; grid-template-columns: 1fr; }
 #redline-legend .decade-source + .decade-source { margin-top: 0.4rem; }
+
+/* Borders page (essex-borders.html): three measure buttons in one row. */
+.measure-buttons { grid-template-columns: repeat(3, 1fr); }
+.measure-buttons button { padding: 0.25rem 0.15rem; line-height: 1.2; }
