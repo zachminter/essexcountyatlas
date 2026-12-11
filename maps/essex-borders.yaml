@@ -57,7 +57,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-town-connectivity.geojson?v=20261211b"
+      url: "data/essex-town-connectivity.geojson?v=20261211c"
     layout:
       visibility: none
     paint:
@@ -179,7 +179,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders.geojson?v=20261211a"
+      url: "data/essex-borders.geojson?v=20261211c"
     filter: ["==", ["get", "low_confidence"], true]
     layout:
       line-join: round
@@ -206,7 +206,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders.geojson?v=20261211a"
+      url: "data/essex-borders.geojson?v=20261211c"
     filter: ["==", ["get", "low_confidence"], false]
     layout:
       line-cap: round

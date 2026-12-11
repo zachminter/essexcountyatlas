@@ -42,7 +42,7 @@
       measure buttons recolour the border lines and "Show test pairs" turns on
       the sample-line layer.
     -->
-    <ml-map src="maps/essex-borders.yaml?v=20261211b" class="full-page-map">
+    <ml-map src="maps/essex-borders.yaml?v=20261211c" class="full-page-map">
       <div slot="top-left" class="decade-panel">
         <h1>How connected are Essex County&rsquo;s towns?</h1>
         <div class="view-buttons" id="view-buttons" role="group" aria-label="Map view">
@@ -50,6 +50,11 @@
           <button type="button" data-view="streets">Streets within towns</button>
           <button type="button" data-view="highways">Highway crossings</button>
           <button type="button" data-view="fragmentation">Highway fragmentation</button>
+          <button type="button" data-view="route">Walk from A to B</button>
+        </div>
+        <div class="view-buttons" id="route-buttons" role="group" aria-label="Walking tool">
+          <button type="button" data-mode="route">Route A &rarr; B</button>
+          <button type="button" data-mode="walkshed">Walkshed</button>
         </div>
         <div class="view-buttons measure-buttons" id="measure-buttons" role="group" aria-label="Colour borders by">
           <button type="button" data-measure="detour">Walking detour</button>
@@ -59,6 +64,12 @@
         <p class="decade-note" id="measure-note"></p>
         <ul class="decade-legend" id="legend"></ul>
         <ul class="decade-note hwy-list" id="town-list"></ul>
+        <table class="near-table" id="near-table" hidden>
+          <caption>Average street detour, by distance from a highway</caption>
+          <thead><tr><th>Town</th><th>Under 200&nbsp;m</th><th>200&ndash;500&nbsp;m</th><th>Over 500&nbsp;m</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="route-result" id="route-result" hidden></div>
         <div class="view-buttons redline-toggle" id="samples-row">
           <button type="button" id="samples-toggle" aria-pressed="false">Show test pairs</button>
         </div>
@@ -114,7 +125,17 @@
     // The four views: which layers each shows, its note and legend.
     const HWY_COLOR = steps("detour", DETOUR, [1.3, 1.5, 2, 3]);
     const ALL = ["border-line", "border-low", "crossing-point", "sample-line", "street-line",
-                 "hwy-line", "hwy-low", "town-fill"];
+                 "hwy-line", "hwy-low", "town-fill", "route-line", "route-straight", "route-cross",
+                 "route-point", "walk-line", "walk-circle", "route-hwy"];
+    const ROUTE_NOTES = {
+      route: "Click a starting point on the map, then a destination. The blue line is the shortest walk on the street and path network; the dashed line is the straight line. Red dots mark where the walk crosses a highway (bridge, underpass or crosswalk).",
+      walkshed: "Click anywhere to see where you can walk in 5, 10 and 15 minutes (at 4.8 km/h). The dashed circle is how far 15 minutes would get you in a straight line: the more of it the walk fills, the more walkable the place.",
+    };
+    const ROUTE_LEGEND = {
+      route: [["#2563eb", "Walking route"], ["dash", "Straight line"], ["#d73027", "Highway crossing"]],
+      walkshed: [["#08519c", "0–5 minutes"], ["#4292c6", "5–10 minutes"], ["#9ecae1", "10–15 minutes"],
+                 ["dash", "15 minutes in a straight line"]],
+    };
     const VIEWS = {
       borders: { layers: ["border-line", "border-low", "crossing-point"] },
       streets: {
@@ -127,6 +148,11 @@
         note: "Each ~400 m piece of highway, coloured by the walking detour to get from one side to the other (points 200 m out on each side, every 100 m; pairs that also cross a river are left out). Ordinary streets average 1.33.",
         legend: [...DETOUR, ["dash", DASH]],
       },
+      route: {
+        // route-hwy: highways drawn without hover popups, so clicks reach the map
+        layers: ["route-hwy", "route-line", "route-straight", "route-cross", "route-point",
+                 "walk-line", "walk-circle"],
+      },
       fragmentation: {
         layers: ["town-fill", "hwy-line", "hwy-low"], hwyDark: true,
         note: "How much each town&rsquo;s highways split its residents: 1 minus the sum of each piece&rsquo;s squared share of the population. 0 = no highway divides the town; higher = residents spread across more pieces cut off by highways.",
@@ -138,7 +164,7 @@
     const viewButtons = [...document.querySelectorAll("#view-buttons button")];
     const measureButtons = [...document.querySelectorAll("#measure-buttons button")];
     const toggle = document.getElementById("samples-toggle");
-    let view = "borders", measure = "detour", samples = false;
+    let view = "borders", measure = "detour", samples = false, mode = "route";
     let map = null, towns = [];
 
     function legendItems(items) {
@@ -170,7 +196,14 @@
       const isBorders = view === "borders";
       document.getElementById("measure-buttons").hidden = !isBorders;
       document.getElementById("samples-row").hidden = !isBorders;
-      const m = isBorders ? MEASURES[measure] : v;
+      const isRoute = view === "route";
+      document.getElementById("route-buttons").hidden = !isRoute;
+      for (const b of document.querySelectorAll("#route-buttons button")) {
+        b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+      }
+      document.getElementById("route-result").hidden = !isRoute;
+      document.getElementById("near-table").hidden = view !== "streets";
+      const m = isBorders ? MEASURES[measure] : isRoute ? { note: ROUTE_NOTES[mode], legend: ROUTE_LEGEND[mode] } : v;
       document.getElementById("measure-note").innerHTML = m.note;
       document.getElementById("legend").replaceChildren(...legendItems(
         isBorders ? [...m.legend, ["dash", DASH]] : m.legend));
@@ -183,6 +216,7 @@
       list.hidden = !v.list;
 
       if (!map) return;
+      map.getCanvas().style.cursor = isRoute ? "crosshair" : "";
       const shown = new Set(v.layers);
       if (isBorders && samples) shown.add("sample-line");
       for (const id of ALL) {
@@ -196,7 +230,223 @@
       }
     }
 
-    for (const b of viewButtons) b.addEventListener("click", () => { view = b.dataset.view; render(); });
+    // Streets view: towns with at least 5 km of street within 200 m of a highway.
+    function fillNearTable() {
+      const rows = towns.filter((t) => t.km_near >= 5).sort((a, b) => b.km_near - a.km_near);
+      const fmt = (v) => (v == null ? "–" : v.toFixed(2));
+      document.querySelector("#near-table tbody").replaceChildren(...rows.map((t) => {
+        const tr = document.createElement("tr");
+        const worse = t.d_near != null && t.d_far != null && t.d_near - t.d_far >= 0.08;
+        for (const [i, text] of [t.label, fmt(t.d_near), fmt(t.d_mid), fmt(t.d_far)].entries()) {
+          const td = document.createElement(i === 0 ? "th" : "td");
+          td.textContent = text;
+          if (i === 1 && worse) td.className = "worse";
+          tr.append(td);
+        }
+        return tr;
+      }));
+    }
+
+    // ---- Walk from A to B: the walking network, loaded on first use ----------
+    const WALK_SPEED = 80;   // metres per minute (4.8 km/h)
+    const SHED = 1200;       // metres: 15 minutes
+    let graph = null, routeStart = null;
+    const result = document.getElementById("route-result");
+    const say = (html) => { result.innerHTML = html; };
+
+    async function loadGraph() {
+      if (graph) return graph;
+      say("Loading the walking network&hellip;");
+      const d = await (await fetch("data/essex-walk-graph.json?v=20261211c")).json();
+      const n = d.x.length, m = d.u.length, S = d.scale;
+      const lon = Float64Array.from(d.x, (v) => v / S), lat = Float64Array.from(d.y, (v) => v / S);
+      const deg = new Int32Array(n + 1);
+      for (let e = 0; e < m; e++) { deg[d.u[e] + 1]++; deg[d.v[e] + 1]++; }
+      for (let i = 0; i < n; i++) deg[i + 1] += deg[i];
+      const fill = deg.slice(0, n), nb = new Int32Array(2 * m), ne = new Int32Array(2 * m);
+      for (let e = 0; e < m; e++) {
+        nb[fill[d.u[e]]] = d.v[e]; ne[fill[d.u[e]]++] = e;
+        nb[fill[d.v[e]]] = d.u[e]; ne[fill[d.v[e]]++] = e;
+      }
+      const cell = new Map();
+      for (let i = 0; i < n; i++) {
+        const k = `${Math.floor(lon[i] / 0.002)},${Math.floor(lat[i] / 0.002)}`;
+        if (!cell.has(k)) cell.set(k, []);
+        cell.get(k).push(i);
+      }
+      graph = { n, m, lon, lat, off: deg, nb, ne, u: d.u, v: d.v, len: Float64Array.from(d.len, (v) => v / 10),
+                g: d.g, hx: d.hx, roads: d.roads, cell };
+      return graph;
+    }
+
+    const KX = 111320 * Math.cos((40.78 * Math.PI) / 180), KY = 110540;
+    const metres = (a, b) => Math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * KY);
+
+    function nearest(p) {
+      const cx = Math.floor(p[0] / 0.002), cy = Math.floor(p[1] / 0.002);
+      let best = -1, bd = Infinity;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        for (const i of graph.cell.get(`${cx + dx},${cy + dy}`) || []) {
+          const dd = metres(p, [graph.lon[i], graph.lat[i]]);
+          if (dd < bd) { bd = dd; best = i; }
+        }
+      }
+      return bd <= 200 ? { node: best, dist: bd } : null;
+    }
+
+    // Dijkstra with a binary heap; stops at target, or past limit metres.
+    function dijkstra(src, target = -1, limit = Infinity) {
+      const { n, off, nb, ne, len } = graph;
+      const dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
+      const hk = [], hn = [];
+      const push = (k, x) => {
+        let i = hk.length; hk.push(k); hn.push(x);
+        while (i > 0) { const p = (i - 1) >> 1; if (hk[p] <= hk[i]) break;
+          [hk[p], hk[i]] = [hk[i], hk[p]]; [hn[p], hn[i]] = [hn[i], hn[p]]; i = p; }
+      };
+      const pop = () => {
+        const k = hk[0], x = hn[0], lk = hk.pop(), lx = hn.pop();
+        if (hk.length) { hk[0] = lk; hn[0] = lx; let i = 0;
+          for (;;) { const l = 2 * i + 1, r = l + 1; let s = i;
+            if (l < hk.length && hk[l] < hk[s]) s = l;
+            if (r < hk.length && hk[r] < hk[s]) s = r;
+            if (s === i) break;
+            [hk[s], hk[i]] = [hk[i], hk[s]]; [hn[s], hn[i]] = [hn[i], hn[s]]; i = s; } }
+        return [k, x];
+      };
+      dist[src] = 0; push(0, src);
+      while (hk.length) {
+        const [k, x] = pop();
+        if (k > dist[x]) continue;
+        if (x === target || k > limit) break;
+        for (let j = off[x]; j < off[x + 1]; j++) {
+          const y = nb[j], nd = k + len[ne[j]];
+          if (nd < dist[y]) { dist[y] = nd; prev[y] = ne[j]; push(nd, y); }
+        }
+      }
+      return { dist, prev };
+    }
+
+    function edgeCoords(e, from) {
+      const { u, v, lon, lat, g } = graph;
+      const inner = g[e] || [], c = [[lon[u[e]], lat[u[e]]]];
+      for (let i = 0; i < inner.length; i += 2) c.push([inner[i] / 1e5, inner[i + 1] / 1e5]);
+      c.push([lon[v[e]], lat[v[e]]]);
+      return from === u[e] ? c : c.reverse();
+    }
+
+    const fc = (features) => ({ type: "FeatureCollection", features });
+    const line = (coords, props = {}) => ({ type: "Feature", properties: props, geometry: { type: "LineString", coordinates: coords } });
+    const point = (c, props = {}) => ({ type: "Feature", properties: props, geometry: { type: "Point", coordinates: c } });
+    const setData = (id, data) => map.getSource(id)?.setData(data);
+    const fmtKm = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(2)} km`);
+
+    function clearTool() {
+      for (const id of ["route", "route-points", "walkshed"]) setData(id, fc([]));
+      routeStart = null;
+    }
+
+    function showRoute(a, b) {
+      const sa = nearest(a), sb = nearest(b);
+      if (!sa || !sb) { say("Click closer to a street or path."); return; }
+      const { dist, prev } = dijkstra(sa.node, sb.node);
+      if (!isFinite(dist[sb.node])) { say("No walking route found between these points."); return; }
+      const path = [], crossings = [], names = [];
+      let x = sb.node;
+      while (x !== sa.node) {
+        const e = prev[x], from = graph.u[e] === x ? graph.v[e] : graph.u[e];
+        path.unshift(...edgeCoords(e, from).slice(path.length ? 0 : 0));
+        if (graph.hx[e] !== undefined) {
+          const c = edgeCoords(e, from);
+          crossings.push(point(c[Math.floor(c.length / 2)]));
+          names.unshift(graph.roads[graph.hx[e]]);
+        }
+        x = from;
+      }
+      const walk = dist[sb.node] + sa.dist + sb.dist, crow = metres(a, b);
+      const unique = names.filter((nm, i) => nm !== names[i - 1]);
+      setData("route", fc([line([a, ...path, b], { kind: "route" }), line([a, b], { kind: "straight" })]));
+      setData("route-points", fc([point(a, { kind: "A" }), point(b, { kind: "B" }), ...crossings.map((c) => ({ ...c, properties: { kind: "cross" } }))]));
+      say(`<p class="route-big">${(walk / crow).toFixed(2)}&times; <span>the straight line</span></p>
+        <p>Walk: <b>${fmtKm(walk)}</b>, about <b>${Math.max(1, Math.round(walk / WALK_SPEED))} min</b>
+        &middot; straight line ${fmtKm(crow)}</p>
+        <p>${unique.length ? `Crosses ${unique.join(", ")}` : "Crosses no highway"}</p>
+        <p class="route-hint">Click again for a new start point.</p>`);
+    }
+
+    function showWalkshed(a) {
+      const sa = nearest(a);
+      if (!sa) { say("Click closer to a street or path."); return; }
+      const { dist } = dijkstra(sa.node, -1, SHED);
+      const { m, u, v, lon, lat, n } = graph;
+      const feats = [];
+      for (let e = 0; e < m; e++) {
+        const t = Math.min(dist[u[e]], dist[v[e]]) + sa.dist;
+        if (t > SHED) continue;
+        const from = dist[u[e]] <= dist[v[e]] ? u[e] : v[e];
+        feats.push(line(edgeCoords(e, from), { band: t < 400 ? 0 : t < 800 ? 1 : 2 }));
+      }
+      let inCircle = 0, reached = 0;
+      for (let i = 0; i < n; i++) {
+        if (metres(a, [lon[i], lat[i]]) <= SHED) { inCircle++; if (dist[i] + sa.dist <= SHED) reached++; }
+      }
+      const ring = [];
+      for (let k = 0; k <= 64; k++) {
+        const t = (2 * Math.PI * k) / 64;
+        ring.push([a[0] + (SHED * Math.cos(t)) / KX, a[1] + (SHED * Math.sin(t)) / KY]);
+      }
+      setData("walkshed", fc([...feats, line(ring, { band: "circle" })]));
+      setData("route-points", fc([point(a, { kind: "A" })]));
+      setData("route", fc([]));
+      const pct = inCircle ? Math.round((100 * reached) / inCircle) : 0;
+      say(`<p class="route-big">${pct}% <span>of the 15-minute circle</span></p>
+        <p>In 15 minutes on foot you can reach ${pct}% of the streets and paths that lie within
+        ${fmtKm(SHED)} in a straight line. Try points on each side of a highway to compare.</p>`);
+    }
+
+    function addToolLayers() {
+      for (const id of ["route", "route-points", "walkshed"]) map.addSource(id, { type: "geojson", data: fc([]) });
+      map.addSource("route-hwy", { type: "geojson", data: "data/essex-highway-barriers.geojson?v=20261211b" });
+      map.addLayer({ id: "route-hwy", type: "line", source: "route-hwy", layout: { visibility: "none", "line-cap": "round" },
+        paint: { "line-color": "#3a3a3a", "line-opacity": 0.75,
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 9, 3.5, 14, 10] } });
+      map.addLayer({ id: "walk-line", type: "line", source: "walkshed", filter: ["!=", ["get", "band"], "circle"],
+        layout: { "line-cap": "round" },
+        paint: { "line-color": ["match", ["get", "band"], 0, "#08519c", 1, "#4292c6", "#9ecae1"],
+                 "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.5, 15, 4] } });
+      map.addLayer({ id: "walk-circle", type: "line", source: "walkshed", filter: ["==", ["get", "band"], "circle"],
+        paint: { "line-color": "#333", "line-width": 1.5, "line-dasharray": [3, 2] } });
+      map.addLayer({ id: "route-straight", type: "line", source: "route", filter: ["==", ["get", "kind"], "straight"],
+        paint: { "line-color": "#333", "line-width": 2, "line-dasharray": [3, 2] } });
+      map.addLayer({ id: "route-line", type: "line", source: "route", filter: ["==", ["get", "kind"], "route"],
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#2563eb", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 3, 15, 6] } });
+      map.addLayer({ id: "route-cross", type: "circle", source: "route-points", filter: ["==", ["get", "kind"], "cross"],
+        paint: { "circle-color": "#d73027", "circle-radius": 6, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+      map.addLayer({ id: "route-point", type: "symbol", source: "route-points", filter: ["!=", ["get", "kind"], "cross"],
+        layout: { "text-field": ["get", "kind"], "text-size": 13, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
+        paint: { "text-color": "#fff", "text-halo-color": "#111", "text-halo-width": 3 } });
+      map.on("click", async (ev) => {
+        if (view !== "route") return;
+        await loadGraph();
+        const p = [ev.lngLat.lng, ev.lngLat.lat];
+        if (mode === "walkshed") { showWalkshed(p); return; }
+        if (!routeStart) {
+          clearTool(); routeStart = p;
+          setData("route-points", fc([point(p, { kind: "A" })]));
+          say("Now click a destination.");
+        } else { showRoute(routeStart, p); routeStart = null; }
+      });
+    }
+
+    for (const b of document.querySelectorAll("#route-buttons button")) {
+      b.addEventListener("click", () => { mode = b.dataset.mode; if (map) clearTool(); say(""); render(); });
+    }
+    for (const b of viewButtons) b.addEventListener("click", () => {
+      view = b.dataset.view;
+      if (view === "route") loadGraph().then(() => { if (!result.textContent.trim() || result.textContent.startsWith("Loading")) say(""); });
+      render();
+    });
     for (const b of measureButtons) b.addEventListener("click", () => { measure = b.dataset.measure; render(); });
     toggle.addEventListener("click", () => {
       samples = !samples;
@@ -208,9 +458,11 @@
     render();
     const data = await (await fetch("data/essex-town-connectivity.geojson?v=20261211b")).json();
     towns = data.features.map((f) => f.properties);
+    fillNearTable();
     render();
     await customElements.whenDefined("ml-map");
     map = await el.mapReady();
+    addToolLayers();
     render();
   </script>
 </body>

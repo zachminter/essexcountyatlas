@@ -477,3 +477,19 @@ html ml-scrollytelling {
 /* Borders page: the four view buttons, and hidden rows. */
 #view-buttons button { padding: 0.3rem 0.15rem; line-height: 1.2; }
 .decade-panel [hidden] { display: none; }
+/* Borders page: the fifth view button spans the row; the walking tool's result
+   box; the near-highway table in the Streets view. */
+#view-buttons button:last-child:nth-child(odd) { grid-column: span 2; }
+#route-buttons { margin-top: 0.1rem; }
+.route-result { margin: 0 0 0.5rem; min-height: 1.2em; }
+.route-result p { margin: 0 0 0.25rem; }
+.route-result .route-big { font-size: 1.4rem; font-weight: 600; color: #111; margin-bottom: 0.15rem; }
+.route-result .route-big span { font-size: 0.8125rem; font-weight: 400; color: #444; }
+.route-result .route-hint { color: #78716c; font-size: 0.75rem; }
+.near-table { width: 100%; border-collapse: collapse; margin: 0 0 0.5rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.near-table caption { text-align: left; font-weight: 600; margin-bottom: 0.2rem; }
+.near-table th, .near-table td { padding: 0.1rem 0.2rem; border-bottom: 1px solid #e7e5e4; }
+.near-table thead th { font-weight: 600; text-align: right; vertical-align: bottom; line-height: 1.15; }
+.near-table thead th:first-child, .near-table tbody th { text-align: left; font-weight: 400; }
+.near-table td { text-align: right; }
+.near-table td.worse { color: #b2182b; font-weight: 700; }
