@@ -42,12 +42,13 @@
       measure buttons recolour the border lines and "Show test pairs" turns on
       the sample-line layer.
     -->
-    <ml-map src="maps/essex-borders.yaml?v=20261211c" class="full-page-map">
+    <ml-map src="maps/essex-borders.yaml?v=20261211d" class="full-page-map">
       <div slot="top-left" class="decade-panel">
         <h1>How connected are Essex County&rsquo;s towns?</h1>
         <div class="view-buttons" id="view-buttons" role="group" aria-label="Map view">
           <button type="button" data-view="borders">Town borders</button>
           <button type="button" data-view="streets">Streets within towns</button>
+          <button type="button" data-view="green">Street greenness</button>
           <button type="button" data-view="highways">Highway crossings</button>
           <button type="button" data-view="fragmentation">Highway fragmentation</button>
           <button type="button" data-view="route">Walk from A to B</button>
@@ -80,7 +81,8 @@
           OpenStreetMap misses some footpaths, so a few places may be more open
           than shown. Highways = motorways. Highway Fragmentation Index after
           Aiello et al., &ldquo;Urban highways are barriers to social ties,&rdquo;
-          <i>PNAS</i> 2025. Population: 2020 Census blocks. Town boundaries:
+          <i>PNAS</i> 2025. Population: 2020 Census blocks. Greenness: USDA NAIP
+          aerial imagery, 2025. Town boundaries:
           Census TIGER 2023.
         </p>
       </div>
@@ -99,11 +101,15 @@
                      ["#2c7bb6", "River", "river"], ["#bdbdbd", "None of these", "none"]];
     const STREETS = [["#1a9850", "Under 1.25: direct"], ["#91cf60", "1.25–1.35"], ["#fee08b", "1.35–1.5"],
                      ["#fc8d59", "1.5–2"], ["#d73027", "2 or more: roundabout"]];
+    const GREENNESS = [["#e6d3a3", "Under 5%: bare"], ["#d9ef8b", "5–15%"], ["#a6d96a", "15–30%"],
+                       ["#66bd63", "30–45%"], ["#1a9850", "45% or more: leafy"]];
     const HFI = [["#f4f3f8", "0: no highway divides it"], ["#dadaeb", "Under 0.2"], ["#bcbddc", "0.2–0.4"],
                  ["#9e9ac8", "0.4–0.6"], ["#6a51a3", "0.6 or more"]];
     const DASH = "Too few streets to measure";
     const steps = (prop, colours, breaks) =>
       ["step", ["get", prop], colours[0][0], ...breaks.flatMap((b, i) => [b, colours[i + 1][0]])];
+    const STREET_COLOR = { streets: steps("d", STREETS, [1.25, 1.35, 1.5, 2]),
+                           green: steps("g", GREENNESS, [5, 15, 30, 45]) };
 
     // "Town borders" view: the three ways to colour the border lines.
     const MEASURES = {
@@ -142,6 +148,11 @@
         layers: ["street-line", "hwy-line", "hwy-low"], hwyDark: true,
         note: "Every street, coloured by how directly you can walk from it to the streets around it: the walking detour to points 400–800 m away (median). Highways in dark grey. County median: 1.33.",
         legend: STREETS, list: "streets",
+      },
+      green: {
+        layers: ["street-line", "hwy-line", "hwy-low"], hwyDark: true,
+        note: "Every street, coloured by how much of the ground within 20 m of it is green (trees, grass, gardens) in summer aerial photos: NAIP, July–August 2025, NDVI above 0.2. Aerial photos cannot tell trees from lawns, or see under tree cover. Highways in dark grey.",
+        legend: GREENNESS, list: "green",
       },
       highways: {
         layers: ["hwy-line", "hwy-low"],
@@ -183,6 +194,15 @@
           .map((t) => `${t.label}: ${t.hfi.toFixed(2)}`)
           .concat(`No highway divides: ${towns.filter((t) => t.hfi <= 0.05).length} towns`);
       }
+      if (kind === "green") {
+        const g = [...towns].sort((a, b) => a.green - b.green);
+        const f = (t) => `${t.label} ${t.green}%`;
+        const by = Object.fromEntries(towns.map((t) => [t.label, t.green]));
+        const pair = (a, b) => `${a} ${by[a]}% · ${b} ${by[b]}%`;
+        return [`Least green streets: ${g.slice(0, 4).map(f).join(", ")}`,
+                `Greenest: ${g.slice(-4).reverse().map(f).join(", ")}`,
+                `Next door: ${pair("Irvington", "Maplewood")}; ${pair("Orange", "South Orange")}; ${pair("East Orange", "Glen Ridge")}`];
+      }
       const s = [...towns].sort((a, b) => a.street_detour_mean - b.street_detour_mean);
       const f = (t) => `${t.label} ${t.street_detour_mean.toFixed(2)}`;
       return [`Most direct streets: ${s.slice(0, 4).map(f).join(", ")}`,
@@ -223,6 +243,7 @@
         if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", shown.has(id) ? "visible" : "none");
       }
       if (map.getLayer("border-line")) map.setPaintProperty("border-line", "line-color", MEASURES[measure].color);
+      if (map.getLayer("street-line") && STREET_COLOR[view]) map.setPaintProperty("street-line", "line-color", STREET_COLOR[view]);
       if (map.getLayer("hwy-line")) {
         map.setPaintProperty("hwy-line", "line-color", v.hwyDark ? "#3a3a3a" : HWY_COLOR);
         map.setPaintProperty("hwy-line", "line-opacity", v.hwyDark ? 0.75 : 1);
@@ -456,7 +477,7 @@
     });
 
     render();
-    const data = await (await fetch("data/essex-town-connectivity.geojson?v=20261211b")).json();
+    const data = await (await fetch("data/essex-town-connectivity.geojson?v=20261211d")).json();
     towns = data.features.map((f) => f.properties);
     fillNearTable();
     render();

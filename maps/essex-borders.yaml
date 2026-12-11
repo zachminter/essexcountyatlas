@@ -18,7 +18,9 @@
 #
 # The other three views (made by within_town.py):
 #   data/essex-streets.geojson           every street (motorways excluded):
-#       d = median walking detour from its ends to points 400-800 m away
+#       d = median walking detour from its ends to points 400-800 m away;
+#       g = percent of the ground within 20 m that is green (NDVI > 0.2,
+#       NAIP July-August 2025; naip_greenness.py)
 #   data/essex-highway-barriers.geojson  motorways in ~400 m pieces: label,
 #       detour (walking detour to get across; null when low_confidence),
 #       detour_text, sample_text
@@ -57,7 +59,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-town-connectivity.geojson?v=20261211c"
+      url: "data/essex-town-connectivity.geojson?v=20261211d"
     layout:
       visibility: none
     paint:
@@ -113,7 +115,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-streets.geojson?v=20261211b"
+      url: "data/essex-streets.geojson?v=20261211d"
     layout:
       visibility: none
       line-cap: round
@@ -138,6 +140,9 @@ layers:
           - p:
               - str: "Street detour: "
               - property: d
+          - p:
+              - str: "Green within 20 m (%): "
+              - property: g
 
   # The test pairs, hidden until "Show test pairs" is pressed. Same colours as
   # the detour view of border-line.
