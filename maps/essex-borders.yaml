@@ -15,6 +15,17 @@
 #       crosses a border (mode: "Street crossing" / "Path or footway only (no cars)")
 #   data/essex-border-samples.geojson    the point pairs ~300 m apart across
 #       each border, with their detour index
+#
+# The other three views (made by within_town.py):
+#   data/essex-streets.geojson           every street (motorways excluded):
+#       d = median walking detour from its ends to points 400-800 m away
+#   data/essex-highway-barriers.geojson  motorways in ~400 m pieces: label,
+#       detour (walking detour to get across; null when low_confidence),
+#       detour_text, sample_text
+#   data/essex-town-connectivity.geojson the 22 towns: hfi (Highway
+#       Fragmentation Index, Aiello et al. 2025, Eq. 5, 2020 block populations),
+#       street_detour_mean, and popup texts hfi_text, hwy_text, street_text
+# Layers for those views start hidden (visibility: none); the page shows them.
 type: map
 id: essex-borders
 config:
@@ -40,6 +51,42 @@ layers:
       fill-color: "#b4b6b4"
       fill-opacity: 0.55
 
+  # "Highway fragmentation" view: towns shaded by the Highway Fragmentation
+  # Index. Keep the colours in step with essex-borders.html.
+  - id: town-fill
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-town-connectivity.geojson?v=20261211b"
+    layout:
+      visibility: none
+    paint:
+      fill-color:
+        - step
+        - [get, hfi]
+        - "#f4f3f8"      # 0: no highway divides the residents
+        - 0.01
+        - "#dadaeb"
+        - 0.2
+        - "#bcbddc"
+        - 0.4
+        - "#9e9ac8"
+        - 0.6
+        - "#6a51a3"
+      fill-opacity: 0.8
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: hfi_text
+          - p:
+              - property: hwy_text
+          - p:
+              - property: street_text
+
   # Essex County's 22 municipal borders, thin grey under the coloured ones.
   - id: municipalities-line
     type: line
@@ -59,6 +106,38 @@ layers:
       line-color: "#000000"
       line-width: 1.2
       line-opacity: 0.6
+
+  # "Streets within towns" view: every street coloured by its walking detour.
+  # Keep the colours in step with essex-borders.html.
+  - id: street-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-streets.geojson?v=20261211b"
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color:
+        - step
+        - [get, d]
+        - "#1a9850"      # under 1.25
+        - 1.25
+        - "#91cf60"
+        - 1.35
+        - "#fee08b"
+        - 1.5
+        - "#fc8d59"
+        - 2
+        - "#d73027"      # 2 or more
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 0.8, 14, 2.5, 17, 5]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - p:
+              - str: "Street detour: "
+              - property: d
 
   # The test pairs, hidden until "Show test pairs" is pressed. Same colours as
   # the detour view of border-line.
@@ -159,6 +238,64 @@ layers:
               - property: crossing_text
           - p:
               - property: barrier_text
+
+  # "Highway crossings" view: each ~400 m piece of motorway coloured by the
+  # walking detour to get across it (grey dashes: too few streets to measure).
+  # In the street and fragmentation views the page draws these in dark grey.
+  - id: hwy-low
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-highway-barriers.geojson?v=20261211b"
+    filter: ["==", ["get", "low_confidence"], true]
+    layout:
+      visibility: none
+    paint:
+      line-color: "#8a8a8a"
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 2, 14, 6]
+      line-dasharray: [2, 1.5]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: detour_text
+
+  - id: hwy-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-highway-barriers.geojson?v=20261211b"
+    filter: ["==", ["get", "low_confidence"], false]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color:
+        - step
+        - [get, detour]
+        - "#1a9850"
+        - 1.3
+        - "#91cf60"
+        - 1.5
+        - "#fee08b"
+        - 2
+        - "#fc8d59"
+        - 3
+        - "#d73027"
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 3.5, 14, 10]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: detour_text
+          - p:
+              - property: sample_text
 
   # Where streets and paths cross the borders, once zoomed in.
   - id: crossing-point

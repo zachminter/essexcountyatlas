@@ -474,3 +474,6 @@ html ml-scrollytelling {
 /* Borders page (essex-borders.html): three measure buttons in one row. */
 .measure-buttons { grid-template-columns: repeat(3, 1fr); }
 .measure-buttons button { padding: 0.25rem 0.15rem; line-height: 1.2; }
+/* Borders page: the four view buttons, and hidden rows. */
+#view-buttons button { padding: 0.3rem 0.15rem; line-height: 1.2; }
+.decade-panel [hidden] { display: none; }
