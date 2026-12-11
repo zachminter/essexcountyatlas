@@ -42,7 +42,7 @@
       measure buttons recolour the border lines and "Show test pairs" turns on
       the sample-line layer.
     -->
-    <ml-map src="maps/essex-borders.yaml?v=20261211d" class="full-page-map">
+    <ml-map src="maps/essex-borders.yaml?v=20261211e" class="full-page-map">
       <div slot="top-left" class="decade-panel">
         <h1>How connected are Essex County&rsquo;s towns?</h1>
         <div class="view-buttons" id="view-buttons" role="group" aria-label="Map view">
@@ -52,6 +52,9 @@
           <button type="button" data-view="highways">Highway crossings</button>
           <button type="button" data-view="fragmentation">Highway fragmentation</button>
           <button type="button" data-view="route">Walk from A to B</button>
+          <button type="button" data-view="commute">Commuting barriers</button>
+          <button type="button" data-view="flows">Where residents work</button>
+          <button type="button" data-view="friends">Facebook friendships</button>
         </div>
         <div class="view-buttons" id="route-buttons" role="group" aria-label="Walking tool">
           <button type="button" data-mode="route">Route A &rarr; B</button>
@@ -71,6 +74,7 @@
           <tbody></tbody>
         </table>
         <div class="route-result" id="route-result" hidden></div>
+        <div class="route-result" id="info" hidden></div>
         <div class="view-buttons redline-toggle" id="samples-row">
           <button type="button" id="samples-toggle" aria-pressed="false">Show test pairs</button>
         </div>
@@ -82,8 +86,9 @@
           than shown. Highways = motorways. Highway Fragmentation Index after
           Aiello et al., &ldquo;Urban highways are barriers to social ties,&rdquo;
           <i>PNAS</i> 2025. Population: 2020 Census blocks. Greenness: USDA NAIP
-          aerial imagery, 2025. Town boundaries:
-          Census TIGER 2023.
+          aerial imagery, 2025. Commutes: Census LEHD LODES 8, 2024 (jobs in New
+          Jersey only). Friendships: Meta Social Connectedness Index, ZIP codes.
+          Town boundaries: Census TIGER 2023.
         </p>
       </div>
     </ml-map>
@@ -132,7 +137,25 @@
     const HWY_COLOR = steps("detour", DETOUR, [1.3, 1.5, 2, 3]);
     const ALL = ["border-line", "border-low", "crossing-point", "sample-line", "street-line",
                  "hwy-line", "hwy-low", "town-fill", "route-line", "route-straight", "route-cross",
-                 "route-point", "walk-line", "walk-circle", "route-hwy"];
+                 "route-point", "walk-line", "walk-circle", "route-hwy",
+                 "commute-line", "tract-fill", "tract-line", "tract-sel", "flow-line", "zip-fill", "zip-line", "zip-sel"];
+
+    // ---- Commutes (LODES) and friendships (Facebook SCI) -----------------------
+    // barrier = (expected - actual) / actual commutes crossing the line: positive = fewer than expected
+    const COMMUTE = [["#b2182b", "20% or more fewer commutes cross than expected"], ["#ef8a62", "5–20% fewer"],
+                     ["#d9d9d9", "Within 5% of expected"], ["#67a9cf", "5–20% more"],
+                     ["#2166ac", "20% or more more than expected"], ["dash", "Too few commutes to score"]];
+    const COMMUTE_COLOR = ["case", ["==", ["typeof", ["get", "barrier"]], "number"],
+      ["step", ["get", "barrier"], "#2166ac", -0.2, "#67a9cf", -0.05, "#d9d9d9", 0.05, "#ef8a62", 0.2, "#b2182b"],
+      "#9a9a9a"];
+    const OWN_TOWN = [["#f2f0f7", "Under 5% work in their own town"], ["#cbc9e2", "5–10%"], ["#9e9ac8", "10–20%"],
+                      ["#756bb1", "20–30%"], ["#54278f", "30% or more"]];
+    const DEST = [["#fde0c5", "1–4 workers"], ["#facba6", "5–19"], ["#f59e72", "20–49"], ["#e4573c", "50–99"],
+                  ["#a3201c", "100 or more"], ["#111", "The tract you picked"]];
+    const FRIENDS = [["#d73027", "Under half the friendships distance predicts"], ["#fc8d59", "0.5–0.8×"],
+                     ["#fee08b", "0.8–1.25×: about as expected"], ["#91cf60", "1.25–2×"],
+                     ["#1a9850", "Over twice what distance predicts"], ["#111", "The ZIP code you picked"]];
+    let tracts = null, flows = null, selTract = null, zipsData = null, sciTies = null, selZip = null;
     const ROUTE_NOTES = {
       route: "Click a starting point on the map, then a destination. The blue line is the shortest walk on the street and path network; the dashed line is the straight line. Red dots mark where the walk crosses a highway (bridge, underpass or crosswalk).",
       walkshed: "Click anywhere to see where you can walk in 5, 10 and 15 minutes (at 4.8 km/h). The dashed circle is how far 15 minutes would get you in a straight line: the more of it the walk fills, the more walkable the place.",
@@ -168,6 +191,30 @@
         layers: ["town-fill", "hwy-line", "hwy-low"], hwyDark: true,
         note: "How much each town&rsquo;s highways split its residents: 1 minus the sum of each piece&rsquo;s squared share of the population. 0 = no highway divides the town; higher = residents spread across more pieces cut off by highways.",
         legend: HFI, list: "hfi",
+      },
+      commute: {
+        layers: ["commute-line"],
+        note: "Census LODES links each New Jersey job to the census block where the worker lives. For every highway piece and town border, the count of home&ndash;work trips that cross it is compared with a random model that keeps each trip&rsquo;s length and sends it to job locations in proportion to their jobs (after Aiello et al.). Red = fewer trips cross than expected (a barrier); blue = more. Hover a line for its numbers.",
+        legend: COMMUTE,
+        info: `<p><b>Short trips are held back, long ones are not.</b> Trips under 500&nbsp;m cross 21% fewer highways than the random model expects; 0.5&ndash;2&nbsp;km, 3&ndash;6% fewer. Beyond 2.5&nbsp;km commuters cross <i>more</i> highways than expected (3&ndash;17%), because they drive along them to work.</p>
+          <p>Town borders that most hold back commutes: East Orange&ndash;Glen Ridge (34% fewer), Bloomfield&ndash;East Orange (26%), Bloomfield&ndash;Newark (24%), Belleville&ndash;Bloomfield (18%), Newark&ndash;South Orange (11%).</p>
+          <p class="route-hint">Commutes are any mode, mostly by car. LODES adds noise to where workers live.</p>`,
+      },
+      flows: {
+        layers: ["tract-fill", "tract-line", "tract-sel", "flow-line"],
+        note: () => selTract ? "Where the workers who live in the outlined tract have their jobs (New Jersey jobs only). Lines run to the 15 tracts with the most of them. Click another Essex tract to compare, or a tract outside Essex to reset."
+          : "Click any census tract in Essex County to see where its working residents have their jobs. Shaded by the share who work in their own town (New Jersey jobs only; work in New York is not in this file).",
+        legend: () => (selTract ? DEST : OWN_TOWN),
+        info: "<p>Share of working residents with a job in their own town: Newark 29%, Livingston and Fairfield 13%, Montclair 12%; Irvington, Orange and South Orange 5&ndash;6%. 17% of working residents in Irvington and East Orange have their job in Newark, compared with 9&ndash;10% in South Orange and Maplewood.</p>",
+      },
+      friends: {
+        layers: ["zip-fill", "zip-line", "zip-sel"],
+        note: () => selZip ? "Facebook friendships between the outlined ZIP code and every ZIP code within 30 km, as a multiple of what distance alone predicts (fitted on all these pairs). Click another Essex ZIP code to compare."
+          : "Click an Essex ZIP code to see which places its residents are Facebook friends with: more or fewer friendships than distance alone predicts. Meta&rsquo;s Social Connectedness Index.",
+        legend: () => (selZip ? FRIENDS : [["#efe9dd", "Essex ZIP code: click one"]]),
+        info: `<p><b>Town lines show up in friendships.</b> Comparing all 435 pairs of Essex ZIP codes, with distance and each ZIP code&rsquo;s overall Facebook use held fixed: ZIP codes in the same town have 2.8&times; the friendships, and each town border between them goes with 13% fewer. Once overall use is held fixed, highways show no extra effect (+13% per highway, borderline).</p>
+          <p>Next-door pairs: Maplewood&ndash;South Orange 7.8&times; what distance predicts, Maplewood&ndash;Irvington 0.7&times;; Glen Ridge&ndash;Montclair 5.4&times;, Glen Ridge&ndash;East Orange 0.45&times;.</p>
+          <p class="route-hint">The index is for ZIP codes, so it cannot see differences inside them. Facebook users are not everyone.</p>`,
       },
     };
 
@@ -224,9 +271,13 @@
       document.getElementById("route-result").hidden = !isRoute;
       document.getElementById("near-table").hidden = view !== "streets";
       const m = isBorders ? MEASURES[measure] : isRoute ? { note: ROUTE_NOTES[mode], legend: ROUTE_LEGEND[mode] } : v;
-      document.getElementById("measure-note").innerHTML = m.note;
+      const val = (x) => (typeof x === "function" ? x() : x);
+      document.getElementById("measure-note").innerHTML = val(m.note);
       document.getElementById("legend").replaceChildren(...legendItems(
-        isBorders ? [...m.legend, ["dash", DASH]] : m.legend));
+        isBorders ? [...m.legend, ["dash", DASH]] : val(m.legend)));
+      const info = document.getElementById("info");
+      info.hidden = !v.info;
+      if (v.info && info.dataset.view !== view) { info.innerHTML = v.info; info.dataset.view = view; }
       const list = document.getElementById("town-list");
       list.replaceChildren(...(v.list && towns.length ? townList(v.list) : []).map((t) => {
         const li = document.createElement("li");
@@ -236,7 +287,8 @@
       list.hidden = !v.list;
 
       if (!map) return;
-      map.getCanvas().style.cursor = isRoute ? "crosshair" : "";
+      map.getCanvas().style.cursor = isRoute ? "crosshair" : (view === "flows" || view === "friends") ? "pointer" : "";
+      if (view === "commute" || view === "flows" || view === "friends") loadExtra(view);
       const shown = new Set(v.layers);
       if (isBorders && samples) shown.add("sample-line");
       for (const id of ALL) {
@@ -458,6 +510,141 @@
           say("Now click a destination.");
         } else { showRoute(routeStart, p); routeStart = null; }
       });
+    }
+
+    // ---- Commutes and friendships: data and layers load on first use ----------
+    const V = "20261211e";
+    const loaded = {};
+    const infoBox = document.getElementById("info");
+    const setInfo = (html, owner) => { infoBox.innerHTML = html; infoBox.dataset.view = owner; };
+    const below = () => (map.getLayer("municipalities-line") ? "municipalities-line" : undefined);
+    const NONE = "rgba(0,0,0,0)";
+    // pairs: [key, value] -> a "match" fill colour on prop, bucketed by breaks
+    function bucketColor(prop, pairs, breaks, colours) {
+      const groups = colours.map(() => []);
+      for (const [k, v] of pairs) {
+        let i = 0; while (i < breaks.length && v >= breaks[i]) i++;
+        groups[i].push(k);
+      }
+      const arms = groups.flatMap((g, i) => (g.length ? [g, colours[i]] : []));
+      return arms.length ? ["match", ["get", prop], ...arms, NONE] : NONE;
+    }
+
+    async function loadExtra(which) {
+      if (loaded[which]) return;
+      loaded[which] = true;
+      if (which === "commute") {
+        map.addSource("commute", { type: "geojson", data: `data/essex-commute-barriers.geojson?v=${V}` });
+        map.addLayer({ id: "commute-line", type: "line", source: "commute", layout: { "line-cap": "round" },
+          paint: { "line-color": COMMUTE_COLOR,
+                   "line-width": ["interpolate", ["linear"], ["zoom"], 9, ["match", ["get", "kind"], "border", 3, 4],
+                                  14, ["match", ["get", "kind"], "border", 7, 10]] } });
+        map.on("mousemove", "commute-line", (e) => {
+          const p = e.features[0].properties;
+          setInfo(`<p><b>${p.label}</b> (${p.kind === "border" ? "town border" : "highway"})</p><p>${p.text}</p>`, "commute");
+        });
+      }
+      if (which === "flows") {
+        [tracts, flows] = await Promise.all([
+          fetch(`data/essex-commute-tracts.geojson?v=${V}`).then((r) => r.json()),
+          fetch(`data/essex-commute-flows.json?v=${V}`).then((r) => r.json())]);
+        for (const f of tracts.features) {   // rough centre: mean of the outer ring
+          const g = f.geometry, ring = g.type === "Polygon" ? g.coordinates[0] : g.coordinates[0][0];
+          f.properties.cx = ring.reduce((s, c) => s + c[0], 0) / ring.length;
+          f.properties.cy = ring.reduce((s, c) => s + c[1], 0) / ring.length;
+        }
+        map.addSource("tracts", { type: "geojson", data: tracts });
+        map.addSource("flows", { type: "geojson", data: fc([]) });
+        map.addLayer({ id: "tract-fill", type: "fill", source: "tracts", paint: { "fill-opacity": 0.75, "fill-color": NONE } }, below());
+        map.addLayer({ id: "tract-line", type: "line", source: "tracts", paint: { "line-color": "#fff", "line-width": 0.4 } }, below());
+        map.addLayer({ id: "tract-sel", type: "line", source: "tracts", filter: ["==", ["get", "id"], -1],
+          paint: { "line-color": "#111", "line-width": 3 } });
+        map.addLayer({ id: "flow-line", type: "line", source: "flows", layout: { "line-cap": "round" },
+          paint: { "line-color": "#111", "line-opacity": 0.6,
+                   "line-width": ["interpolate", ["linear"], ["get", "n"], 5, 1, 100, 6] } });
+        map.on("click", "tract-fill", (e) => {
+          if (view !== "flows") return;
+          const p = e.features[0].properties;
+          showTract(flows[p.GEOID] ? p.id : null);
+        });
+        showTract(null);
+      }
+      if (which === "friends") {
+        [zipsData, sciTies] = await Promise.all([
+          fetch(`data/essex-sci-zips.geojson?v=${V}`).then((r) => r.json()),
+          fetch(`data/essex-sci-ties.json?v=${V}`).then((r) => r.json())]);
+        map.addSource("zips", { type: "geojson", data: zipsData });
+        map.addLayer({ id: "zip-fill", type: "fill", source: "zips", paint: { "fill-opacity": 0.75, "fill-color": NONE } }, below());
+        map.addLayer({ id: "zip-line", type: "line", source: "zips",
+          paint: { "line-color": ["case", ["get", "essex"], "#6b6b6b", "#c8c8c8"], "line-width": ["case", ["get", "essex"], 1, 0.4] } }, below());
+        map.addLayer({ id: "zip-sel", type: "line", source: "zips", filter: ["==", ["get", "zip"], ""],
+          paint: { "line-color": "#111", "line-width": 3 } });
+        map.on("click", "zip-fill", (e) => {
+          if (view !== "friends") return;
+          const p = e.features[0].properties;
+          showZip(sciTies[p.zip] ? p.zip : null);
+        });
+        showZip(null);
+      }
+      render();
+    }
+
+    const placeName = (p) => (p.town ? p.town : `${p.county} County`);
+
+    function showTract(id) {
+      selTract = id;
+      if (!map.getLayer("tract-fill")) return;
+      if (id === null) {
+        const pairs = tracts.features.filter((f) => f.properties.in_essex && f.properties.own_town != null)
+          .map((f) => [f.properties.id, f.properties.own_town]);
+        map.setPaintProperty("tract-fill", "fill-color", bucketColor("id", pairs, [5, 10, 20, 30], OWN_TOWN.map((c) => c[0])));
+        map.setFilter("tract-sel", ["==", ["get", "id"], -1]);
+        setData("flows", fc([]));
+        setInfo(VIEWS.flows.info, "flows");
+        render();
+        return;
+      }
+      const home = tracts.features[id].properties, list = flows[home.GEOID].filter(([t]) => t !== id);
+      map.setPaintProperty("tract-fill", "fill-color", bucketColor("id", list, [5, 20, 50, 100], DEST.slice(0, 5).map((c) => c[0])));
+      map.setFilter("tract-sel", ["==", ["get", "id"], id]);
+      const top = [...list].sort((a, b) => b[1] - a[1]).slice(0, 15);
+      setData("flows", fc(top.map(([t, n]) => {
+        const q = tracts.features[t].properties;
+        return line([[home.cx, home.cy], [q.cx, q.cy]], { n });
+      })));
+      const byPlace = {};
+      for (const [t, n] of flows[home.GEOID]) {
+        const k = placeName(tracts.features[t].properties);
+        byPlace[k] = (byPlace[k] || 0) + n;
+      }
+      const places = Object.entries(byPlace).sort((a, b) => b[1] - a[1]).slice(0, 5)
+        .map(([k, n]) => `${k} ${Math.round((100 * n) / home.workers)}%`).join(", ");
+      setInfo(`<p class="route-big">${home.workers.toLocaleString()} <span>working residents, tract ${home.GEOID.slice(5)} (${home.town})</span></p>
+        <p>${home.own_town}% work in ${home.town}, ${home.essex}% in Essex County${home.town === "Newark" ? "" : `, ${home.newark}% in Newark`}.</p>
+        <p>Top places: ${places}.</p>`, "flows");
+      render();
+    }
+
+    function showZip(zip) {
+      selZip = zip;
+      if (!map.getLayer("zip-fill")) return;
+      if (zip === null) {
+        map.setPaintProperty("zip-fill", "fill-color", ["case", ["get", "essex"], "#efe9dd", NONE]);
+        map.setFilter("zip-sel", ["==", ["get", "zip"], ""]);
+        setInfo(VIEWS.friends.info, "friends");
+        render();
+        return;
+      }
+      const ties = sciTies[zip];
+      map.setPaintProperty("zip-fill", "fill-color", bucketColor("zip", Object.entries(ties), [0.5, 0.8, 1.25, 2], FRIENDS.slice(0, 5).map((c) => c[0])));
+      map.setFilter("zip-sel", ["==", ["get", "zip"], zip]);
+      const info = Object.fromEntries(zipsData.features.map((f) => [f.properties.zip, f.properties]));
+      const essexTies = Object.entries(ties).filter(([z]) => info[z]?.essex).sort((a, b) => b[1] - a[1]);
+      const fmt = ([z, r]) => `${info[z].town} ${z} (${r.toFixed(1)}×)`;
+      setInfo(`<p class="route-big">${zip} <span>${info[zip].town}</span></p>
+        <p>Most connected Essex ZIP codes, for their distance: ${essexTies.slice(0, 4).map(fmt).join(", ")}.</p>
+        <p>Least: ${essexTies.slice(-4).reverse().map(fmt).join(", ")}.</p>`, "friends");
+      render();
     }
 
     for (const b of document.querySelectorAll("#route-buttons button")) {
