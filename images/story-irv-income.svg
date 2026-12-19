@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 316" font-family="Calibri, Carlito, sans-serif" font-size="12">
+<rect width="560" height="316" fill="#fff"/>
+<text x="46" y="18" font-size="14" font-weight="700" fill="#222">Irvington: median income ÷ US median</text>
+<line x1="46" x2="410" y1="266.0" y2="266.0" stroke="#e5e5e5"/>
+<text x="40" y="270.0" text-anchor="end" fill="#666">0.0×</text>
+<line x1="46" x2="410" y1="208.0" y2="208.0" stroke="#e5e5e5"/>
+<text x="40" y="212.0" text-anchor="end" fill="#666">0.4×</text>
+<line x1="46" x2="410" y1="150.0" y2="150.0" stroke="#e5e5e5"/>
+<text x="40" y="154.0" text-anchor="end" fill="#666">0.8×</text>
+<line x1="46" x2="410" y1="92.0" y2="92.0" stroke="#e5e5e5"/>
+<text x="40" y="96.0" text-anchor="end" fill="#666">1.2×</text>
+<line x1="46" x2="410" y1="34.0" y2="34.0" stroke="#e5e5e5"/>
+<text x="40" y="38.0" text-anchor="end" fill="#666">1.6×</text>
+<text x="46.0" y="282" text-anchor="middle" fill="#666">1940</text>
+<text x="137.0" y="282" text-anchor="middle" fill="#666">1960</text>
+<text x="228.0" y="282" text-anchor="middle" fill="#666">1980</text>
+<text x="319.0" y="282" text-anchor="middle" fill="#666">2000</text>
+<text x="410.0" y="282" text-anchor="middle" fill="#666">2020</text>
+<line x1="114.2" x2="114.2" y1="34" y2="266" stroke="#999" stroke-dasharray="3 3"/>
+<text x="117.2" y="44" fill="#777" font-size="11">Parkway</text>
+<line x1="214.3" x2="214.3" y1="34" y2="266" stroke="#999" stroke-dasharray="3 3"/>
+<text x="217.3" y="44" fill="#777" font-size="11">I-78 done</text>
+<line x1="46" x2="410" y1="121.0" y2="121.0" stroke="#444" stroke-width="1"/>
+<text x="50" y="116.0" fill="#444" font-size="11">US median</text>
+<polyline points="137.0,102.9 182.5,129.7 228.0,147.4 273.5,119.5 319.0,148.8 364.5,166.5 410.0,170.5" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+<circle cx="137.0" cy="102.9" r="3" fill="#c2410c"/>
+<circle cx="182.5" cy="129.7" r="3" fill="#c2410c"/>
+<circle cx="228.0" cy="147.4" r="3" fill="#c2410c"/>
+<circle cx="273.5" cy="119.5" r="3" fill="#c2410c"/>
+<circle cx="319.0" cy="148.8" r="3" fill="#c2410c"/>
+<circle cx="364.5" cy="166.5" r="3" fill="#c2410c"/>
+<circle cx="410.0" cy="170.5" r="3" fill="#c2410c"/>
+<polyline points="137.0,90.4 182.5,110.4 228.0,133.3 273.5,119.2 319.0,129.1 364.5,145.5 410.0,158.3" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+<circle cx="137.0" cy="90.4" r="3" fill="#f59e0b"/>
+<circle cx="182.5" cy="110.4" r="3" fill="#f59e0b"/>
+<circle cx="228.0" cy="133.3" r="3" fill="#f59e0b"/>
+<circle cx="273.5" cy="119.2" r="3" fill="#f59e0b"/>
+<circle cx="319.0" cy="129.1" r="3" fill="#f59e0b"/>
+<circle cx="364.5" cy="145.5" r="3" fill="#f59e0b"/>
+<circle cx="410.0" cy="158.3" r="3" fill="#f59e0b"/>
+<text x="417.0" y="162.3" fill="#f59e0b" font-weight="700">rest of town</text>
+<text x="417.0" y="177.3" fill="#c2410c" font-weight="700">along the highways</text>
+<text x="46" y="308" fill="#777" font-size="11">Along = at least 60% of the tract within ¼ mile of the Parkway or I-78.</text>
+</svg>

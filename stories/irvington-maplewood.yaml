@@ -1,0 +1,502 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/scrollytelling.schema.json
+#
+# The Irvington–Maplewood story on essex-story.html (thesis step 2: history).
+# The map stays on screen while the chapters scroll over it; each chapter
+# moves the camera and shows or hides layers. Chapter text is HTML.
+#
+# Data: census tracts 1940–2020 (data/essex-tracts-YYYY.geojson), income as a
+# share of the US median (data/essex-income-YYYY.geojson), HOLC grades
+# (data/essex-redlining.geojson), dated highways
+# (data/essex-roads-opened.geojson). The charts (images/story-*.svg) and
+# data/story-majority.geojson come from atlas/HistoryStory/build_story_data.py.
+type: scrollytelling
+id: irvington-maplewood
+theme: light
+showMarkers: true
+markerColor: "#333333"
+
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.251, 40.733]
+  zoom: 12.6
+  interactive: false
+
+layers:
+  # ---- Fills (bottom) -------------------------------------------------------
+  - id: redlining
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-redlining.geojson?v=20261204k"
+    layout:
+      visibility: none
+    paint:
+      # Same colours as the redlining layer on essex-county.html.
+      fill-color:
+        - case
+        - ["==", ["get", "combined_s"], 1]
+        - "#4a7c45"
+        - ["==", ["get", "combined_s"], 1.5]
+        - "#2166ac"
+        - ["==", ["get", "combined_s"], 2]
+        - "#7ab3c1"
+        - ["==", ["get", "combined_s"], 2.5]
+        - "#b5efe6"
+        - ["==", ["get", "combined_s"], 3]
+        - "#ffff80"
+        - ["==", ["get", "combined_s"], 3.5]
+        - "#e0a46c"
+        - ["==", ["get", "combined_s"], 4]
+        - "#d4666a"
+        - "#e1e1e1"
+      fill-opacity: 0.75
+      fill-outline-color: "rgba(0,0,0,0)"
+
+  # Percent white by tract (same colours as Race by decade).
+  - id: race-1960
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-tracts-1960.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: &race
+        - step
+        - [get, pct_white]
+        - "#bdbdbd"
+        - 0
+        - "#f1eef6"
+        - 20
+        - "#bdc9e1"
+        - 40
+        - "#74a9cf"
+        - 60
+        - "#2b8cbe"
+        - 80
+        - "#045a8d"
+      fill-opacity: 0.8
+      fill-outline-color: "rgba(255,255,255,0.6)"
+
+  - id: race-1980
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-tracts-1980.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: *race
+      fill-opacity: 0.8
+      fill-outline-color: "rgba(255,255,255,0.6)"
+
+  - id: race-2020
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-tracts-2020.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: *race
+      fill-opacity: 0.8
+      fill-outline-color: "rgba(255,255,255,0.6)"
+
+  # The census year each 2020 tract first counted fewer than half its people
+  # as white (earlier years moved onto 2020 tracts by area overlap).
+  - id: majority
+    type: fill
+    source:
+      type: geojson
+      url: "data/story-majority.geojson?v=20261219a"
+    layout:
+      visibility: none
+    paint:
+      fill-color:
+        - match
+        - [coalesce, [get, first_year], 0]
+        - 1940
+        - "#3f007d"
+        - 1960
+        - "#3f007d"
+        - 1970
+        - "#54278f"
+        - 1980
+        - "#756bb1"
+        - 1990
+        - "#9e9ac8"
+        - 2000
+        - "#bcbddc"
+        - 2010
+        - "#dadaeb"
+        - 2020
+        - "#efedf5"
+        - "#f6efd6"
+      fill-opacity: 0.85
+      fill-outline-color: "rgba(120,120,120,0.4)"
+
+  # Income as a share of the US median (same colours as Income by decade).
+  - id: income-1970
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-income-1970.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: &income
+        - step
+        - [get, ratio]
+        - "#a3a3a3"
+        - 0
+        - "#8c510a"
+        - 0.5
+        - "#d8b365"
+        - 0.75
+        - "#f6e8c3"
+        - 0.9
+        - "#f5f5f5"
+        - 1.1
+        - "#c7eae5"
+        - 1.5
+        - "#5ab4ac"
+        - 2
+        - "#01665e"
+      fill-opacity: 0.85
+      fill-outline-color: "rgba(120,120,120,0.35)"
+
+  - id: income-2020
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-income-2020.geojson"
+    layout:
+      visibility: none
+    paint:
+      fill-color: *income
+      fill-opacity: 0.85
+      fill-outline-color: "rgba(120,120,120,0.35)"
+
+  # ---- Water, town lines ----------------------------------------------------
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(194, 200, 202)"
+      fill-opacity: 1
+
+  - id: town-lines
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    paint:
+      line-color: "#8a8a8a"
+      line-width: 0.8
+
+  - id: focus-towns
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    filter: ["in", ["get", "BASENAME"], ["literal", ["Irvington", "Maplewood"]]]
+    paint:
+      line-color: "#111111"
+      line-width: 2.6
+
+  # ---- Highways (drawn as they open) ----------------------------------------
+  - id: glow-parkway
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["==", ["get", "road"], "Garden State Parkway"]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#ffd23f"
+      line-width: 12
+      line-blur: 4
+      line-opacity: 0.9
+
+  - id: glow-i78
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["any", ["==", ["get", "road"], "Interstate 78"],
+             ["all", ["==", ["get", "kind"], "ramp"], ["in", "Interstate 78", ["get", "section"]]]]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#ffd23f"
+      line-width: 12
+      line-blur: 4
+      line-opacity: 0.9
+
+  - id: hw-1956
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["!=", ["get", "kind"], "arterial"],
+             ["<=", ["coalesce", ["get", "opened"], 0], 1956]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#222222"
+      line-width: ["case", ["==", ["get", "kind"], "ramp"], 1.2, 3]
+
+  - id: hw-1977
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["!=", ["get", "kind"], "arterial"],
+             ["<=", ["coalesce", ["get", "opened"], 0], 1977]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#222222"
+      line-width: ["case", ["==", ["get", "kind"], "ramp"], 1.2, 3]
+
+  # ---- Town names -----------------------------------------------------------
+  - id: town-names
+    type: symbol
+    source:
+      type: geojson
+      data:
+        type: FeatureCollection
+        features:
+          - type: Feature
+            properties: { name: IRVINGTON }
+            geometry: { type: Point, coordinates: [-74.2322, 40.7259] }
+          - type: Feature
+            properties: { name: MAPLEWOOD }
+            geometry: { type: Point, coordinates: [-74.2767, 40.7369] }
+    layout:
+      text-field: ["get", "name"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 17
+      text-letter-spacing: 0.15
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.9)"
+      text-halo-width: 2
+
+chapters:
+  - id: intro
+    title: "So close, yet so divided"
+    description: >-
+      <p>Irvington and Maplewood share a border about a mile and a half long. Many
+      streets run straight across it. In 1960 both towns were almost entirely
+      white, and Irvington's incomes were above the national median.</p>
+      <p>Sixty years later Irvington is 2&nbsp;percent white and earns 70&nbsp;percent
+      of the US median. Maplewood is about half white and earns two and a half
+      times the US median.</p>
+      <p>This story follows what happened in between: the 1930s grading of
+      neighbourhoods, the highways, and the census decade by decade. Scroll down.</p>
+    center: [-74.251, 40.733]
+    zoom: 12.5
+    alignment: left
+
+  - id: holc
+    title: "1930s: graded before the highways"
+    description: >-
+      <p>In the late 1930s the federal Home Owners' Loan Corporation graded
+      neighbourhoods for mortgage risk. A low grade made loans harder to get.</p>
+      <p><b>Irvington</b>: no area graded "Best". 52% "Declining", 25%
+      "Hazardous" (red).<br>
+      <b>Maplewood</b>: 47% "Best" (green), 21% "Still desirable", 13%
+      "Declining", none "Hazardous".</p>
+      <p>The line between green and red often follows the town border.</p>
+      <ul class="story-legend">
+        <li><span style="background:#4a7c45"></span>4 "Best"</li>
+        <li><span style="background:#7ab3c1"></span>3 "Still desirable"</li>
+        <li><span style="background:#ffff80"></span>2 "Declining"</li>
+        <li><span style="background:#d4666a"></span>1 "Hazardous"</li>
+      </ul>
+    center: [-74.251, 40.733]
+    zoom: 12.6
+    alignment: left
+    layers:
+      show: [redlining]
+      hide: [race-1960, hw-1956]
+
+  - id: white-1960
+    title: "1940–1960: both towns almost all white"
+    description: >-
+      <p>The census counted Irvington as 99.8% white in 1940, 1950 and 1960.
+      Maplewood was 98.6% white in 1940 and 99.1% in 1960. (The 1950 census
+      did not publish race figures for Maplewood.)</p>
+      <p>Darker blue means a higher share of white residents. In 1960 the
+      darker blue ran across both towns; the lighter tracts were in Newark, to
+      the east.</p>
+      <ul class="story-legend">
+        <li><span style="background:#045a8d"></span>80–100% white</li>
+        <li><span style="background:#2b8cbe"></span>60–80%</li>
+        <li><span style="background:#74a9cf"></span>40–60%</li>
+        <li><span style="background:#bdc9e1"></span>20–40%</li>
+        <li><span style="background:#f1eef6"></span>under 20%</li>
+      </ul>
+    center: [-74.235, 40.73]
+    zoom: 12.2
+    alignment: left
+    layers:
+      show: [race-1960]
+      hide: [redlining, hw-1956, glow-parkway]
+
+  - id: parkway
+    title: "1955: the Parkway cuts through Irvington"
+    description: >-
+      <p>The Garden State Parkway opened through Essex County in the mid-1950s.
+      It runs north–south through the middle of Irvington. It does not enter
+      Maplewood.</p>
+      <p>Highways open in 1956 are in black; the Parkway is highlighted.</p>
+    center: [-74.24, 40.727]
+    zoom: 12.9
+    alignment: left
+    layers:
+      show: [race-1960, hw-1956, glow-parkway]
+      hide: [hw-1977, glow-i78]
+
+  - id: i78
+    title: "1970s: I-78 along Irvington's southern edge"
+    description: >-
+      <p>Interstate 78 came next. The stretch from Route 24 to Springfield Avenue
+      opened in July 1974. The section through Irvington and Newark was still
+      unfinished in June 1976 and was complete by May 1977.</p>
+      <p>By then two limited-access highways crossed Irvington. None crosses
+      Maplewood.</p>
+    center: [-74.24, 40.722]
+    zoom: 12.9
+    alignment: left
+    layers:
+      show: [race-1960, hw-1977, glow-i78]
+      hide: [hw-1956, glow-parkway, race-1980]
+
+  - id: white-1980
+    title: "1980: Irvington changes, from the highways outward"
+    description: >-
+      <p>Between 1970 and 1980 Irvington went from 96% to 56% white. Maplewood
+      went from 98% to 94%.</p>
+      <p>Within Irvington the change was faster beside the highways. In 1980 the
+      nine tracts mostly within a quarter mile of the Parkway or I-78 were 44%
+      white; the six other tracts were 71% white.</p>
+      <p class="story-note">This compares census tracts, so it is coarse; it
+      shows a pattern, not a cause.</p>
+    image: "images/story-irv-white.svg"
+    center: [-74.245, 40.725]
+    zoom: 12.6
+    alignment: left
+    layers:
+      show: [race-1980, hw-1977]
+      hide: [race-1960, glow-i78, majority]
+
+  - id: majority
+    title: "When each place became majority non-white"
+    description: >-
+      <p>Each 2020 tract is coloured by the first census in which fewer than
+      half its residents were counted as white. Earlier decades are matched to
+      2020 tracts by area.</p>
+      <p>The change moved west from Newark. Irvington's eastern half, beside
+      Newark, crossed in 1980; its western half, beside Maplewood, in 1990. In
+      Maplewood the two tracts nearest Irvington crossed in 2000. The rest of
+      Maplewood was still majority white in 2020.</p>
+      <ul class="story-legend">
+        <li><span style="background:#3f007d"></span>by 1960</li>
+        <li><span style="background:#54278f"></span>1970</li>
+        <li><span style="background:#756bb1"></span>1980</li>
+        <li><span style="background:#9e9ac8"></span>1990</li>
+        <li><span style="background:#bcbddc"></span>2000</li>
+        <li><span style="background:#dadaeb"></span>2010</li>
+        <li><span style="background:#efedf5"></span>2020</li>
+        <li><span style="background:#f6efd6"></span>still majority white</li>
+      </ul>
+    center: [-74.25, 40.73]
+    zoom: 12.2
+    alignment: left
+    layers:
+      show: [majority, hw-1977]
+      hide: [race-1980, race-2020]
+
+  - id: white-2020
+    title: "2020: the border holds"
+    description: >-
+      <p>Irvington is 2.5% white. Maplewood is 53% white overall, but its two
+      tracts beside Irvington are 22% and 37% white, while the rest of
+      Maplewood is 66–81% white.</p>
+    image: "images/story-white.svg"
+    center: [-74.251, 40.733]
+    zoom: 12.5
+    alignment: left
+    layers:
+      show: [race-2020, hw-1977]
+      hide: [majority, income-1970]
+
+  - id: income-1970
+    title: "Income: 1970"
+    description: >-
+      <p>Colours show each tract's median income as a share of the US median.
+      In 1970 Irvington was right at the national median (1.0×). Maplewood was
+      at 1.8×.</p>
+      <ul class="story-legend">
+        <li><span style="background:#01665e"></span>2× or more</li>
+        <li><span style="background:#5ab4ac"></span>1.5–2×</li>
+        <li><span style="background:#c7eae5"></span>1.1–1.5×</li>
+        <li><span style="background:#f5f5f5"></span>about the US median</li>
+        <li><span style="background:#f6e8c3"></span>0.75–0.9×</li>
+        <li><span style="background:#d8b365"></span>0.5–0.75×</li>
+        <li><span style="background:#8c510a"></span>under half</li>
+      </ul>
+    center: [-74.251, 40.733]
+    zoom: 12.5
+    alignment: left
+    layers:
+      show: [income-1970, hw-1977]
+      hide: [race-2020, income-2020]
+
+  - id: income-2020
+    title: "Income: 2020"
+    description: >-
+      <p>By 2020 the gap had widened: Irvington 0.7× the US median, Maplewood
+      2.5×. In 1950, the earliest year with a figure, Irvington was at 1.5×.</p>
+      <p>Inside Irvington, tracts along the highways have had lower incomes
+      than the rest of the town in every census since 1960, except 1990,
+      when the two were equal.</p>
+    image: "images/story-income.svg"
+    center: [-74.251, 40.733]
+    zoom: 12.5
+    alignment: left
+    layers:
+      show: [income-2020, hw-1977]
+      hide: [income-1970]
+
+  - id: next
+    title: "Still to add"
+    description: >-
+      <p>Home values and vacant land by decade, from the census housing
+      tables, and a 1950 source for Maplewood.</p>
+      <p>The highways chapter of this site has every opening date, year by year:
+      <a href="essex-highways.html">Highways</a>.</p>
+    image: "images/story-irv-income.svg"
+    center: [-74.251, 40.733]
+    zoom: 12.5
+    alignment: left
+    layers:
+      show: [income-2020, hw-1977]
+
+footer: >-
+  <p>Data: US Census 1940–2020 (printed volumes for 1940 and 1950; NHGIS
+  tracts from 1960). HOLC grades: the 1930s HOLC maps of Newark and Essex County. Highways: the atlas's
+  selection from the NJ Road Centerline (NJOGIS), dated from the
+  <i>New York Times</i>, AARoads, NYCRoads and published histories. Basemap:
+  OpenFreeMap, © OpenStreetMap contributors.</p>

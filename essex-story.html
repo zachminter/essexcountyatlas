@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones lay the page out at desktop width and the story looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irvington and Maplewood | Essex County Atlas</title>
+  <meta name="description" content="Irvington and Maplewood, New Jersey, 1930s to 2020: redlining, highways, race and income on either side of one town border">
+
+  <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css?v=20261219h">
+  <!-- Tells the browser where "maplibre-gl" lives. The story's map needs it. -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <!-- Defines <ml-map> and <ml-scrollytelling>. "@0.10" loads the newest 0.10.x release. -->
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head>
+<!-- class="bleed": no page padding and no footer, for a page that is one big story. -->
+<body class="bleed">
+  <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="./">Essex County Atlas</a>
+      <nav class="site-nav">
+        <a href="essex-county.html">Essex County</a>
+        <a href="essex-story.html" aria-current="page">Irvington &amp; Maplewood</a>
+        <a href="essex-race.html">Race by decade</a>
+        <a href="essex-education.html">Education by decade</a>
+        <a href="essex-income.html">Income by decade</a>
+        <a href="essex-population.html">Population by decade</a>
+        <a href="essex-highways.html">Highways</a>
+        <a href="essex-borders.html">Borders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      The story is stories/irvington-maplewood.yaml: the map, its layers and
+      every chapter. Edit the YAML and reload the page.
+    -->
+    <ml-scrollytelling src="stories/irvington-maplewood.yaml?v=20261219b"></ml-scrollytelling>
+  </main>
+  <script type="module" src="js/basemap-font.js?v=2"></script>
+</body>
+</html>

@@ -503,3 +503,108 @@ html ml-scrollytelling {
 .near-table thead th:first-child, .near-table tbody th { text-align: left; font-weight: 400; }
 .near-table td { text-align: right; }
 .near-table td.worse { color: #b2182b; font-weight: 700; }
+
+/* Highways page: the timeline along the bottom of the map (play button, year
+   slider, one tick per opening, census years underneath) and its legend
+   swatches. */
+.hwy-heading { margin: 0.4rem 0 0.15rem; font-weight: 600; color: #111; }
+.hwy-list .when { color: #78716c; }
+.decade-legend span.glow { background: #ffd23f; border-color: #e0b52a; box-shadow: 0 0 4px #ffd23f; }
+.decade-legend span.thin { border: 0; height: 0; border-top: 2px solid #b5b5b5; vertical-align: 0.25rem; }
+.decade-legend span.thin.context { border-top-color: #8f8f8f; }
+.hwy-timeline {
+  position: fixed;
+  left: 0.75rem;
+  right: 3.25rem;
+  bottom: 1.75rem;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 3.4rem 1.25rem 0.5rem 0.75rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  font-size: 0.75rem;
+  color: #44403c;
+}
+.hwy-timeline #play {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: #045a8d;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.hwy-timeline #play:hover { background: #03466e; }
+.hwy-track { position: relative; flex: 1; height: 2.2rem; }
+.hwy-track input[type="range"] {
+  position: absolute;
+  left: 0; right: 0; top: 0.55rem;
+  width: 100%;
+  margin: 0;
+  accent-color: #045a8d;
+  cursor: pointer;
+}
+.hwy-ticks { position: absolute; inset: 0; pointer-events: none; }
+.hwy-tick {
+  position: absolute;
+  bottom: 1.3rem;
+  width: 0.5rem;
+  height: 1.1rem;
+  margin-left: -0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.15rem;
+  background: var(--c);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.hwy-tick-label {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: #333;
+}
+.hwy-census {
+  position: absolute;
+  bottom: -0.15rem;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  color: #78716c;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) {
+  .hwy-tick-label { display: none; }
+  .hwy-timeline { padding-top: 0.9rem; }
+}
+
+/* ---------------------------------------------- Irvington–Maplewood story -- */
+ml-scrollytelling .story-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem 0.75rem;
+  font-size: 0.85rem;
+}
+ml-scrollytelling .story-legend span {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.12rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+ml-scrollytelling .story-note {
+  font-size: 0.85rem;
+  color: #666;
+}

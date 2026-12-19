@@ -1,0 +1,33 @@
+year,group,pct_white,income_ratio,pop,n_tracts
+1940,Irvington,99.836,,55328.0,
+1940,Maplewood,98.613,,23139.0,
+1950,Irvington,99.784,1.48,59201.0,
+1950,Maplewood,,,,
+1960,Irvington,99.761,1.163,59379.0,
+1960,Maplewood,99.116,1.729,23977.0,
+1970,Irvington,95.685,1.001,59743.0,
+1970,Maplewood,97.983,1.776,24932.0,
+1980,Irvington,55.727,0.86,61493.0,
+1980,Maplewood,94.275,1.678,22950.0,
+1990,Irvington,22.402,1.011,60914.0,
+1990,Maplewood,83.738,2.032,21756.0,
+2000,Irvington,8.973,0.873,60695.0,
+2000,Maplewood,58.782,1.997,23868.0,
+2010,Irvington,5.641,0.757,53926.0,
+2010,Maplewood,56.27,2.374,23867.0,
+2020,Irvington,2.524,0.699,61176.0,
+2020,Maplewood,52.671,2.47,25684.0,
+1960,"Irvington, along the highways",99.683,1.125,32773.0,9.0
+1960,"Irvington, rest of town",99.857,1.211,26606.0,6.0
+1970,"Irvington, along the highways",96.636,0.94,32582.0,9.0
+1970,"Irvington, rest of town",94.544,1.073,27161.0,6.0
+1980,"Irvington, along the highways",43.96,0.818,34727.0,9.0
+1980,"Irvington, rest of town",70.993,0.915,26766.0,6.0
+1990,"Irvington, along the highways",15.814,1.011,34475.0,9.0
+1990,"Irvington, rest of town",30.992,1.013,26439.0,6.0
+2000,"Irvington, along the highways",7.12,0.808,31600.0,9.0
+2000,"Irvington, rest of town",10.985,0.944,29095.0,6.0
+2010,"Irvington, along the highways",4.137,0.686,27364.0,9.0
+2010,"Irvington, rest of town",7.191,0.831,26562.0,6.0
+2020,"Irvington, along the highways",2.417,0.659,31779.0,9.0
+2020,"Irvington, rest of town",2.64,0.743,29397.0,6.0

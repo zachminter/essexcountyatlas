@@ -1,70 +1,51 @@
 # yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
 #
-# New Jersey: when each section of the highways that run through Essex County
-# opened, followed across the whole state. Shown on essex-highways.html, whose
-# decade buttons filter these layers to the roads open by the end of each
-# decade (see the <script> there).
+# Essex County's highways, year by year. Shown on essex-highways.html, whose
+# timeline (play button and year slider) filters these layers to the roads
+# open in the chosen year (see the <script> there).
 #
-# Road shapes: OpenStreetMap (highway=motorway), clipped to New Jersey.
-# Opening dates: compiled from published highway histories (Wikipedia, NYCRoads);
-# each section's source is in its `source` property in data/nj-highways.geojson.
-# Each section has: road, section, opened (year; 9999 = unknown), decade,
-# date_text, confidence (exact / approx / unknown), source.
+# Roads: the atlas's own selection of Essex County roads from the NJ Road
+# Centerline (NJOGIS), with an opening date for every segment in
+# data/essex-roads-opened.geojson (made by atlas/Highways/build_highway_dates.py).
+# Each segment has: road, kind (highway / ramp / arterial), section, opened
+# (year; empty for arterials, which are older streets), date_text,
+# confidence (exact / announced / approx), source.
+# Beyond the county line: OpenStreetMap highways (data/nj-highways.geojson),
+# drawn faintly for context.
 type: map
-id: nj-highways
+id: essex-highways
 config:
   mapStyle: "https://tiles.openfreemap.org/styles/positron"
-  center: [-74.55, 40.12]
-  zoom: 7.4
-  # Keep the view on New Jersey: you can't zoom out past a small view of the
-  # whole state, or pan far away from it.
-  minZoom: 7.3
-  maxBounds: [[-77.0, 38.3], [-72.4, 42.0]]
+  center: [-74.245, 40.79]
+  zoom: 10.9
+  minZoom: 9.5
+  maxBounds: [[-75.2, 40.2], [-73.3, 41.4]]
 
 controls:
   navigation:
     enabled: true
-    position: bottom-right
+    position: top-right
 
 layers:
-  # Mutes everything outside New Jersey (neighbouring states, rivers, bays,
-  # the ocean, and their roads and labels) under a see-through grey layer, so
-  # New Jersey stands out. The boundary is NJDEP's Coastline (2012) of New
-  # Jersey (ShorelinePolygon), so it follows the real shoreline. It sits above
-  # the basemap and below the map's own layers.
-  - id: outside-nj-mute
-    type: fill
-    source:
-      type: geojson
-      url: "data/nj-mask.geojson?v=20261204b"
-    paint:
-      fill-color: "#b4b6b4"
-      fill-opacity: 0.55
-
-  # Essex County's 22 municipal borders and outline, for reference.
-  - id: municipalities-line
-    type: line
-    source:
-      type: geojson
-      url: "data/essex-municipalities.geojson"
-    minzoom: 9
-    paint:
-      line-color: "#9a9a9a"
-      line-width: 0.8
-
-  # Display only: hides the parts of the census and municipal layers that run
-  # past the NJDEP 2012 shoreline into the Passaic River and Newark Bay. It is
-  # filled with the colour the muted water around it shows (positron water
-  # under the 55% grey), so Essex appears to end at the real shoreline. The
-  # census and municipal data are unchanged.
+  # Display only: covers the municipal shapes where they run into the Passaic
+  # River and Newark Bay (see the other maps).
   - id: essex-water-cover
     type: fill
     source:
       type: geojson
       url: "data/essex-water-cover.geojson?v=20261204c"
     paint:
-      fill-color: "rgb(186,190,190)"
+      fill-color: "rgb(194, 200, 202)"
       fill-opacity: 1
+
+  - id: municipalities-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    paint:
+      line-color: "#a8a8a8"
+      line-width: 0.8
 
   - id: county-outline
     type: line
@@ -73,10 +54,10 @@ layers:
       url: "data/essex-county-shoreline.geojson?v=20261204c"
     paint:
       line-color: "#000000"
-      line-width: 2
+      line-width: 1.6
 
-  # A dark edge under every highway so the colours stand out.
-  - id: hwy-casing
+  # Highways beyond the county line, for context (filtered by year).
+  - id: context-highways
     type: line
     source:
       type: geojson
@@ -85,44 +66,76 @@ layers:
       line-cap: round
       line-join: round
     paint:
-      line-color: "#333333"
-      line-opacity: 0.55
-      line-width: ["interpolate", ["linear"], ["zoom"], 7, 3, 12, 7]
+      line-color: "#8f8f8f"
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 1, 13, 3]
 
-  # Sections with a confirmed opening date: solid lines.
-  - id: hwy-exact
+  # The older main streets kept in the layer (Springfield Ave, US 22, county
+  # roads): always drawn, thin and grey.
+  - id: arterials
     type: line
     source:
       type: geojson
-      url: "data/nj-highways.geojson"
-    filter: ["==", ["get", "confidence"], "exact"]
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["==", ["get", "kind"], "arterial"]
     layout:
       line-cap: round
       line-join: round
     paint:
-      # Colour by the decade the section opened. Keep in step with the legend
-      # in essex-highways.html (and with hwy-approx below).
-      line-color:
-        - step
-        - [get, opened]
-        - "#0d0887"      # before 1930
-        - 1930
-        - "#5302a3"      # 1930s
-        - 1940
-        - "#8b0aa5"      # 1940s
-        - 1950
-        - "#b83289"      # 1950s
-        - 1960
-        - "#db5c68"      # 1960s
-        - 1970
-        - "#f48849"      # 1970s
-        - 1980
-        - "#febc2a"      # 1980s
-        - 1990
-        - "#d4e157"      # 1990s and later
-        - 9999
-        - "#9e9e9e"      # opening date not found
-      line-width: ["interpolate", ["linear"], ["zoom"], 7, 1.6, 12, 4]
+      line-color: "#b5b5b5"
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 0.6, 14, 2.2]
+
+  # A soft glow under the roads that opened most recently (set by the page).
+  - id: roads-new-glow
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["==", ["get", "opened"], -1]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#ffd23f"
+      line-opacity: 0.85
+      line-blur: 3
+      line-width: ["interpolate", ["linear"], ["zoom"], 9, 9, 14, 22]
+
+  # A dark edge under every open highway and ramp so the colours stand out.
+  - id: roads-casing
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["!=", ["get", "kind"], "arterial"]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#2b2b2b"
+      line-opacity: 0.6
+      line-width: ["interpolate", ["linear"], ["zoom"],
+        9, ["case", ["==", ["get", "kind"], "ramp"], 1.4, 3.6],
+        14, ["case", ["==", ["get", "kind"], "ramp"], 3.5, 9]]
+
+  # Open highways and ramps with a firm (or announced) date: solid, coloured
+  # by the decade they opened. Keep the colours in step with the legend in
+  # essex-highways.html and with roads-approx below.
+  - id: roads-exact
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["!=", ["get", "kind"], "arterial"], ["!=", ["get", "confidence"], "approx"]]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: ["step", ["get", "opened"], "#0d0887",
+        1930, "#5302a3", 1940, "#8b0aa5", 1950, "#b83289",
+        1960, "#db5c68", 1970, "#f48849", 1980, "#febc2a"]
+      line-width: ["interpolate", ["linear"], ["zoom"],
+        9, ["case", ["==", ["get", "kind"], "ramp"], 0.8, 2.2],
+        14, ["case", ["==", ["get", "kind"], "ramp"], 2.2, 6]]
     interactive:
       hover:
         cursor: pointer
@@ -134,40 +147,27 @@ layers:
           - p:
               - str: "Opened: "
               - property: date_text
+          - p:
+              - str: "Source: "
+              - property: source
 
-  # Sections with an approximate date (a range, or "by" a year): dashed.
-  - id: hwy-approx
+  # Open highways and ramps whose date is approximate: dashed, same colours.
+  - id: roads-approx
     type: line
     source:
       type: geojson
-      url: "data/nj-highways.geojson"
-    filter: ["!=", ["get", "confidence"], "exact"]
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["!=", ["get", "kind"], "arterial"], ["==", ["get", "confidence"], "approx"]]
     layout:
       line-join: round
     paint:
-      # Same colours as hwy-exact above.
-      line-color:
-        - step
-        - [get, opened]
-        - "#0d0887"
-        - 1930
-        - "#5302a3"
-        - 1940
-        - "#8b0aa5"
-        - 1950
-        - "#b83289"
-        - 1960
-        - "#db5c68"
-        - 1970
-        - "#f48849"
-        - 1980
-        - "#febc2a"
-        - 1990
-        - "#d4e157"
-        - 9999
-        - "#9e9e9e"
-      line-width: ["interpolate", ["linear"], ["zoom"], 7, 1.6, 12, 4]
-      line-dasharray: [1.5, 1]
+      line-color: ["step", ["get", "opened"], "#0d0887",
+        1930, "#5302a3", 1940, "#8b0aa5", 1950, "#b83289",
+        1960, "#db5c68", 1970, "#f48849", 1980, "#febc2a"]
+      line-width: ["interpolate", ["linear"], ["zoom"],
+        9, ["case", ["==", ["get", "kind"], "ramp"], 0.8, 2.2],
+        14, ["case", ["==", ["get", "kind"], "ramp"], 2.2, 6]]
+      line-dasharray: [1.6, 0.9]
     interactive:
       hover:
         cursor: pointer
@@ -179,3 +179,6 @@ layers:
           - p:
               - str: "Opened: "
               - property: date_text
+          - p:
+              - str: "Source: "
+              - property: source

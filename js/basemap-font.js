@@ -22,15 +22,34 @@ function carlito(fonts) {
   return ["Carlito Regular"];
 }
 
-await customElements.whenDefined("ml-map");
-for (const el of document.querySelectorAll("ml-map")) {
-  el.mapReady().then((map) => {
-    map.setGlyphs(glyphs);
-    for (const layer of map.getStyle().layers) {
-      const fonts = layer.layout && layer.layout["text-font"];
-      if (Array.isArray(fonts) && fonts.every((f) => typeof f === "string")) {
-        map.setLayoutProperty(layer.id, "text-font", carlito(fonts));
-      }
+function useCarlito(map) {
+  if (map.getStyle().glyphs !== glyphs) map.setGlyphs(glyphs);
+  for (const layer of map.getStyle().layers) {
+    const fonts = layer.layout && layer.layout["text-font"];
+    if (Array.isArray(fonts) && fonts.every((f) => typeof f === "string") &&
+        !fonts[0].startsWith("Carlito")) {
+      map.setLayoutProperty(layer.id, "text-font", carlito(fonts));
     }
+  }
+}
+
+if (document.querySelector("ml-map")) {
+  await customElements.whenDefined("ml-map");
+  for (const el of document.querySelectorAll("ml-map")) el.mapReady().then(useCarlito);
+}
+
+// A story (<ml-scrollytelling>) has no mapReady(); wait for its map to exist
+// and finish loading, then swap the fonts the same way.
+for (const el of document.querySelectorAll("ml-scrollytelling")) {
+  customElements.whenDefined("ml-scrollytelling").then(() => {
+    const wait = setInterval(() => {
+      const map = el.getMap && el.getMap();
+      if (!map) return;
+      clearInterval(wait);
+      // The story adds its own layers after the basemap loads, so check again
+      // whenever the style changes (useCarlito skips layers already done).
+      map.on("styledata", () => useCarlito(map));
+      if (map.isStyleLoaded()) useCarlito(map);
+    }, 100);
   });
 }
