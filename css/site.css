@@ -637,3 +637,8 @@ ml-scrollytelling .story-note {
 /* The header is as tall as its links need (js/header-height.js then sets
    --header-h to its real height, so maps start right below it). */
 .site-header { height: auto; min-height: 4rem; padding: 0.55rem 0; }
+
+/* Car and walk access page: four kind buttons in one row. */
+.view-buttons.four { grid-template-columns: repeat(4, 1fr); }
+.view-buttons.four button { padding: 0.25rem 0.1rem; font-size: 0.8rem; }
+.view-buttons[hidden] { display: none; }

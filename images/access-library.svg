@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 254" font-family="Carlito, Calibri, sans-serif" font-size="12">
+<text x="0" y="13" font-weight="bold">Car-free households more than a</text>
+<text x="0" y="26" font-weight="bold">15-minute walk from their town's library</text>
+<text x="62" y="54" text-anchor="end">Newark</text>
+<rect x="68" y="44" width="73.3" height="11" fill="#b2182b"/>
+<text x="145.3" y="54">15,221 <tspan fill="#666">(34%)</tspan></text>
+<text x="62" y="73" text-anchor="end">Irvington</text>
+<rect x="68" y="63" width="13.7" height="11" fill="#b2182b"/>
+<text x="85.7" y="73">2,850 <tspan fill="#666">(24%)</tspan></text>
+<text x="62" y="92" text-anchor="end">East Orange</text>
+<rect x="68" y="82" width="12.2" height="11" fill="#b2182b"/>
+<text x="84.2" y="92">2,535 <tspan fill="#666">(33%)</tspan></text>
+<text x="62" y="111" text-anchor="end">Bloomfield</text>
+<rect x="68" y="101" width="6.7" height="11" fill="#878787"/>
+<text x="78.7" y="111">1,388 <tspan fill="#666">(10%)</tspan></text>
+<text x="62" y="130" text-anchor="end">Orange</text>
+<rect x="68" y="120" width="6.4" height="11" fill="#b2182b"/>
+<text x="78.4" y="130">1,339 <tspan fill="#666">(28%)</tspan></text>
+<text x="62" y="149" text-anchor="end">West Orange</text>
+<rect x="68" y="139" width="4.5" height="11" fill="#878787"/>
+<text x="76.5" y="149">943 <tspan fill="#666">(7%)</tspan></text>
+<text x="62" y="168" text-anchor="end">Belleville</text>
+<rect x="68" y="158" width="3.6" height="11" fill="#878787"/>
+<text x="75.6" y="168">747 <tspan fill="#666">(8%)</tspan></text>
+<text x="62" y="187" text-anchor="end">Montclair</text>
+<rect x="68" y="177" width="1.9" height="11" fill="#878787"/>
+<text x="73.9" y="187">394 <tspan fill="#666">(9%)</tspan></text>
+<text x="62" y="206" text-anchor="end">Nutley</text>
+<rect x="68" y="196" width="1.6" height="11" fill="#878787"/>
+<text x="73.6" y="206">327 <tspan fill="#666">(5%)</tspan></text>
+<text x="62" y="225" text-anchor="end">Livingston</text>
+<rect x="68" y="215" width="1.6" height="11" fill="#878787"/>
+<text x="73.6" y="225">326 <tspan fill="#666">(3%)</tspan></text>
+<text x="0" y="248" fill="#666" font-size="10">Red: a quarter or more have no car. (%): share car-free.</text>
+</svg>

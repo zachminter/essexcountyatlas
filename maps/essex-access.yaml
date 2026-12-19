@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+#
+# Car access and walking access (thesis step 5), shown on essex-access.html.
+#
+# Block groups (data/essex-access-bg.geojson), one fill layer whose colour the
+# page's buttons change (see the script in essex-access.html):
+#   Cars                 nocar: % of households with no vehicle (ACS 2020-24, B25044)
+#   Walk times           <kind>_own: walking minutes to the nearest library /
+#                        school / park / pool in the block group's own town
+#                        (own school district for schools); 100 = none in reach
+#   Car-free and far     <kind>_cls: 0 cars common & near, 1 cars common & far,
+#                        2 car-free 20%+ & near, 3 car-free 20%+ & far (over 15 min)
+#   Across the border    <kind>_across: the nearest one is in a richer / similar /
+#                        poorer town ("" = own town)
+# Destinations: data/essex-access-points.geojson (filtered by kind).
+# Made by atlas/Access/walk_access.py and export_access_for_site.py.
+type: map
+id: essex-access
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.245, 40.79]
+  zoom: 10.9
+  minZoom: 9.5
+  maxBounds: [[-75.2, 40.2], [-73.3, 41.4]]
+
+controls:
+  navigation:
+    enabled: true
+    position: top-right
+
+layers:
+  - id: bg-fill
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-access-bg.geojson?v=20261219b"
+    paint:
+      fill-color:
+        - step
+        - [get, nocar]
+        - "#f2f0f7"
+        - 5
+        - "#dadaeb"
+        - 10
+        - "#bcbddc"
+        - 20
+        - "#9e9ac8"
+        - 30
+        - "#756bb1"
+        - 45
+        - "#54278f"
+      fill-opacity: 0.85
+      fill-outline-color: "rgba(255,255,255,0.35)"
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - property: cars
+          - p:
+              - property: walks
+
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(194, 200, 202)"
+      fill-opacity: 1
+
+  - id: county-outline
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-county-shoreline.geojson?v=20261204c"
+    paint:
+      line-color: "#000000"
+      line-width: 1.4
+
+  - id: town-lines
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    paint:
+      line-color: "#333333"
+      line-width: 1
+
+  # Across the border: the borders where the town next door earns 25%+ more.
+  - id: rich-borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-canopy-borders.geojson?v=20261219b"
+    filter: ["!=", ["get", "rich_town"], ""]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#111111"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6]
+      line-dasharray: [1.5, 1]
+
+  - id: places
+    type: circle
+    source:
+      type: geojson
+      url: "data/essex-access-points.geojson?v=20261219a"
+    filter: ["==", ["get", "kind"], "library"]
+    layout:
+      visibility: none
+    paint:
+      circle-radius: ["interpolate", ["linear"], ["zoom"], 10, 3.5, 14, 7]
+      circle-color: "#111111"
+      circle-stroke-color: "#ffffff"
+      circle-stroke-width: 1.5
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: town
+
+  - id: towns-labels
+    type: symbol
+    source:
+      type: geojson
+      url: "data/essex-canopy-towns.geojson?v=20261219a"
+    layout:
+      text-field: ["get", "town"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.9)"
+      text-halo-width: 1.6

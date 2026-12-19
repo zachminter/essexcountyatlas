@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones lay the page out at desktop width and the map looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car and walking access | Essex County Atlas</title>
+  <meta name="description" content="Households without a car in Essex County, New Jersey, and how far they walk to a library, public school, park or pool, inside their own town and across its borders">
+
+  <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css?v=20261219l">
+  <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <!-- Defines <ml-map> and <ml-scrollytelling>. "@0.10" loads the newest 0.10.x release. -->
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head>
+<!-- class="bleed": no page padding and no footer, for a page that is one big map. -->
+<body class="bleed">
+  <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="./">Essex County Atlas</a>
+      <nav class="site-nav">
+        <a href="essex-county.html">Essex County</a>
+        <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-race.html">Race by decade</a>
+        <a href="essex-education.html">Education by decade</a>
+        <a href="essex-income.html">Income by decade</a>
+        <a href="essex-population.html">Population by decade</a>
+        <a href="essex-highways.html">Highways</a>
+        <a href="essex-barriers.html">Borders vs highways</a>
+        <a href="essex-canopy.html">Tree canopy</a>
+        <a href="essex-access.html" aria-current="page">Car &amp; walk access</a>
+        <a href="essex-borders.html">Borders</a>
+      </nav>
+    </div>
+  </header>
+  <script src="js/header-height.js"></script>
+
+  <main>
+    <!--
+      The map is maps/essex-access.yaml. The numbers below come from
+      atlas/Access/walk_access.py (output/access_towns.csv, access_bg.gpkg,
+      access_pairs.csv and access_log.txt).
+    -->
+    <ml-map src="maps/essex-access.yaml?v=20261219b" class="full-page-map">
+      <div slot="top-left" class="map-note barrier-note">
+        <strong>Car access and walking access</strong>
+        <div class="view-buttons" id="access-views">
+          <button type="button" data-view="cars" aria-pressed="true">Households without a car</button>
+          <button type="button" data-view="walk" aria-pressed="false">Walk times</button>
+          <button type="button" data-view="far" aria-pressed="false">Car-free and far</button>
+          <button type="button" data-view="across" aria-pressed="false">Nearest is across the border</button>
+        </div>
+        <div class="view-buttons four" id="access-kinds" hidden>
+          <button type="button" data-kind="library" aria-pressed="true">Library</button>
+          <button type="button" data-kind="school" aria-pressed="false">School</button>
+          <button type="button" data-kind="park" aria-pressed="false">Park</button>
+          <button type="button" data-kind="pool" aria-pressed="false">Pool</button>
+        </div>
+
+        <section data-for="cars">
+          <p>Share of households with no car, by block group. In Essex County
+          as a whole it is 21% (67,000 households).</p>
+          <ul class="canopy-list">
+            <li><b>Newark</b> 34%, <b>East Orange</b> 33%, <b>Orange</b> 28%,
+            <b>Irvington</b> 24%.</li>
+            <li>Every other town: 10% or less. Maplewood and South Orange 9%,
+            Millburn and Livingston 3%.</li>
+          </ul>
+          <p>Those four towns hold 85% of the county's car-free households.
+          Within towns it varies too: block groups with lower incomes have
+          more households without a car (rank correlation &minus;0.69).</p>
+          <p>Where most households have a car, a long walk matters less. The
+          other views ask where people without one would have to walk.</p>
+          <ul class="decade-legend">
+            <li><span style="background:#54278f"></span>45%+</li>
+            <li><span style="background:#756bb1"></span>30&ndash;45%</li>
+            <li><span style="background:#9e9ac8"></span>20&ndash;30%</li>
+            <li><span style="background:#bcbddc"></span>10&ndash;20%</li>
+            <li><span style="background:#dadaeb"></span>5&ndash;10%</li>
+            <li><span style="background:#f2f0f7"></span>under 5%</li>
+          </ul>
+        </section>
+
+        <section data-for="walk" hidden>
+          <p>Walking minutes from each block group to the nearest
+          <span class="kind-name">library</span> run by its own town (for
+          schools: a public school of its own district). Dots are the
+          places.</p>
+          <p><b>Libraries</b>: the inner towns have short walks (East Orange
+          12 minutes on average, Newark 14, Orange 16, Irvington 17); the
+          suburbs have long ones (Livingston 33, West Orange 42). Essex Fells
+          and North Caldwell have no public library of their own.</p>
+          <p><b>Public schools</b> are 6&ndash;9 minutes away in most towns,
+          longer in the outer suburbs (Fairfield and Roseland over 20). <b>Parks
+          and playgrounds</b> are 4&ndash;8 minutes away in most towns, 10&ndash;13 in
+          the outer suburbs.</p>
+          <ul class="decade-legend">
+            <li><span style="background:#1a9850"></span>under 5 min</li>
+            <li><span style="background:#91cf60"></span>5&ndash;10</li>
+            <li><span style="background:#d9ef8b"></span>10&ndash;15</li>
+            <li><span style="background:#fee08b"></span>15&ndash;20</li>
+            <li><span style="background:#fc8d59"></span>20&ndash;30</li>
+            <li><span style="background:#d73027"></span>30+ or none in town</li>
+          </ul>
+        </section>
+
+        <section data-for="far" hidden>
+          <p>Both together: red block groups have many households without a
+          car (20% or more) <i>and</i> are more than a 15-minute walk from
+          their own town's <span class="kind-name">library</span>.</p>
+          <p><b>27,000 car-free households</b> live more than 15 minutes on
+          foot from their town's library. 80% of them are in Newark (15,200),
+          Irvington (2,900), East Orange (2,500) and Orange (1,300). The suburbs
+          have longer walks but few households without a car.</p>
+          <img src="images/access-library.svg?v=20261219c" alt="Bar chart of car-free households more than a 15-minute walk from their town's library, by town: Newark highest" class="panel-chart">
+          <p>For public schools it is 3,200 households (1,400 in Newark), for
+          parks fewer than 500.</p>
+          <ul class="decade-legend">
+            <li><span style="background:#b2182b"></span>20%+ car-free, over 15 min</li>
+            <li><span style="background:#4393c3"></span>20%+ car-free, within 15 min</li>
+            <li><span style="background:#bdbdbd"></span>most have cars, over 15 min</li>
+            <li><span style="background:#f0f0f0"></span>most have cars, within 15 min</li>
+          </ul>
+        </section>
+
+        <section data-for="across" hidden>
+          <p>Block groups whose nearest <span class="kind-name">library</span>
+          is in another town, coloured by whether that town is richer or poorer
+          (median household income 25% higher or lower). Dashed: borders with a
+          wealthier town.</p>
+          <p>When the nearest library is over the line, it is more often in a
+          richer town: 15,400 households (2,500 without a car) against 13,800
+          (1,100) for a poorer one. Examples:</p>
+          <ul class="canopy-list">
+            <li><b>Irvington beside Maplewood</b>: 2,000 households (460 without
+            a car) are nearer Maplewood's library than Irvington's, 20 minutes
+            against 25.</li>
+            <li><b>Newark beside South Orange</b>: 3,000 households (900 without
+            a car), 22 minutes against 34.</li>
+            <li><b>Pools</b>: 6,700 Irvington households (1,400 without a car)
+            are nearer a Maplewood pool, 16 minutes against 27.</li>
+          </ul>
+          <p>Being near is not the same as being let in. School places go by
+          district, and town pools and library cards can be limited to
+          residents or cost more for everyone else. The walk is short; the
+          border is in the rules.</p>
+          <ul class="decade-legend">
+            <li><span style="background:#7c3aed"></span>nearest is in a richer town</li>
+            <li><span style="background:#bdbdbd"></span>in a town of similar income</li>
+            <li><span style="background:#e08214"></span>in a poorer town</li>
+          </ul>
+        </section>
+
+        <p class="decade-source">Cars: ACS 2020&ndash;24 5-year, table B25044
+        (via NHGIS), by block group. Walking: OpenStreetMap street and path
+        network at 4.8&nbsp;km/h. Libraries: IMLS Public Libraries Survey
+        FY2023 (main libraries and branches). Schools: NCES public school
+        locations 2023&ndash;24, matched to TIGER 2024 school districts.
+        Parks, playgrounds and pools: OpenStreetMap; pools are the least
+        complete layer and mix town pools with swim clubs, so treat pool
+        numbers as rough. Hover the map for each block group.</p>
+      </div>
+    </ml-map>
+  </main>
+  <script type="module">
+    // View and kind buttons: one fill layer, recoloured for each view and kind.
+    const NAMES = { library: "library", school: "public school", park: "park or playground", pool: "pool" };
+    const fill = (view, k) => ({
+      cars: ["step", ["get", "nocar"], "#f2f0f7", 5, "#dadaeb", 10, "#bcbddc", 20, "#9e9ac8", 30, "#756bb1", 45, "#54278f"],
+      walk: ["step", ["get", `${k}_own`], "#1a9850", 5, "#91cf60", 10, "#d9ef8b", 15, "#fee08b", 20, "#fc8d59", 30, "#d73027"],
+      far: ["match", ["get", `${k}_cls`], 3, "#b2182b", 2, "#4393c3", 1, "#bdbdbd", "#f0f0f0"],
+      across: ["match", ["get", `${k}_across`], "richer", "#7c3aed", "similar", "#bdbdbd", "poorer", "#e08214", "rgba(0,0,0,0)"],
+    })[view];
+    const el = document.querySelector("ml-map");
+    const viewButtons = [...document.querySelectorAll("#access-views button")];
+    const kindButtons = [...document.querySelectorAll("#access-kinds button")];
+    const kinds = document.getElementById("access-kinds");
+    await customElements.whenDefined("ml-map");
+    const map = await el.mapReady();
+    let view = "cars", kind = "library";
+    function draw() {
+      map.setPaintProperty("bg-fill", "fill-color", fill(view, kind));
+      map.setLayoutProperty("places", "visibility", view === "cars" ? "none" : "visible");
+      map.setFilter("places", ["==", ["get", "kind"], kind]);
+      map.setLayoutProperty("rich-borders", "visibility", view === "across" ? "visible" : "none");
+      kinds.hidden = view === "cars";
+      for (const b of viewButtons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+      for (const b of kindButtons) b.setAttribute("aria-pressed", String(b.dataset.kind === kind));
+      for (const sec of document.querySelectorAll("[data-for]")) sec.hidden = sec.dataset.for !== view;
+      for (const s of document.querySelectorAll(".kind-name")) s.textContent = NAMES[kind];
+    }
+    for (const b of viewButtons) b.addEventListener("click", () => { view = b.dataset.view; draw(); });
+    for (const b of kindButtons) b.addEventListener("click", () => { kind = b.dataset.kind; draw(); });
+    draw();
+  </script>
+  <script type="module" src="js/basemap-font.js?v=2"></script>
+</body>
+</html>
