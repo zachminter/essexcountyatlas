@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+#
+# Borders vs highways (thesis step 3), shown on essex-barriers.html.
+#
+# Every town border inside Essex County and every highway in the atlas's
+# MajorRoadways selection, cut into ~400 m pieces. Colour = how much longer a
+# walk across the piece is than the same walk 550 m to either side, where it
+# crosses nothing (property "excess"; -1 = too few streets to measure).
+# Made by atlas/BorderConnectivity/barrier_compare.py and
+# export_barriers_for_site.py.
+type: map
+id: essex-barriers
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.245, 40.79]
+  zoom: 10.9
+  minZoom: 9.5
+  maxBounds: [[-75.2, 40.2], [-73.3, 41.4]]
+
+controls:
+  navigation:
+    enabled: true
+    position: top-right
+
+layers:
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(194, 200, 202)"
+      fill-opacity: 1
+
+  - id: county-outline
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-county-shoreline.geojson?v=20261204c"
+    paint:
+      line-color: "#000000"
+      line-width: 1.4
+
+  # Pieces with too few streets on both sides to measure: thin grey.
+  - id: unmeasured
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["<", ["get", "excess"], 0]
+    layout:
+      line-cap: round
+    paint:
+      line-color: "#b0b0b0"
+      line-width: ["case", ["==", ["get", "kind"], "highway"], 2, 1]
+      line-dasharray: [2, 1.5]
+
+  # Town borders: thinner lines.
+  - id: borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["all", ["==", ["get", "kind"], "border"], [">=", ["get", "excess"], 0]]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: &excess
+        - step
+        - [get, excess]
+        - "#74add1"      # under 0.95: no harder than nearby streets
+        - 0.95
+        - "#fee090"      # 0.95-1.1
+        - 1.1
+        - "#fdae61"      # 1.1-1.3
+        - 1.3
+        - "#f46d43"      # 1.3-1.6
+        - 1.6
+        - "#a50026"      # 1.6 or more
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - property: display
+          - p:
+              - property: detail
+
+  # Highways: thicker, with a dark casing so they read as roads.
+  - id: highways-casing
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["all", ["==", ["get", "kind"], "highway"], [">=", ["get", "excess"], 0]]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#333333"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 6, 14, 13]
+
+  - id: highways
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["all", ["==", ["get", "kind"], "highway"], [">=", ["get", "excess"], 0]]
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: *excess
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 4, 14, 10]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - property: display
+          - p:
+              - property: detail

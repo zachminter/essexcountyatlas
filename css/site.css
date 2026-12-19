@@ -608,3 +608,11 @@ ml-scrollytelling .story-note {
   font-size: 0.85rem;
   color: #666;
 }
+
+/* ---------------------------------------------------- Borders vs highways -- */
+.barrier-note { max-width: 22rem; }
+.barrier-note p { margin: 0.45rem 0; }
+.barrier-table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 0.25rem; font-size: 0.85rem; }
+.barrier-table th, .barrier-table td { padding: 0.2rem 0.3rem; border-bottom: 1px solid #e5e5e5; text-align: right; vertical-align: top; }
+.barrier-table th:first-child, .barrier-table td:first-child { text-align: left; color: #555; }
+.barrier-table th { font-weight: 600; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones lay the page out at desktop width and the map looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borders vs highways | Essex County Atlas</title>
+  <meta name="description" content="Are highways harsher barriers than town borders in Essex County, New Jersey? Walking detours, street crossings, commutes and friendships across each">
+
+  <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css?v=20261219i">
+  <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <!-- Defines <ml-map> and <ml-scrollytelling>. "@0.10" loads the newest 0.10.x release. -->
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head>
+<!-- class="bleed": no page padding and no footer, for a page that is one big map. -->
+<body class="bleed">
+  <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="./">Essex County Atlas</a>
+      <nav class="site-nav">
+        <a href="essex-county.html">Essex County</a>
+        <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-race.html">Race by decade</a>
+        <a href="essex-education.html">Education by decade</a>
+        <a href="essex-income.html">Income by decade</a>
+        <a href="essex-population.html">Population by decade</a>
+        <a href="essex-highways.html">Highways</a>
+        <a href="essex-barriers.html" aria-current="page">Borders vs highways</a>
+        <a href="essex-borders.html">Borders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      The map is maps/essex-barriers.yaml. The numbers in the panel come from
+      atlas/BorderConnectivity/barrier_compare.py (output/barrier_compare_summary.csv,
+      barrier_compare_places.csv), sci_barrier.py and lodes_barrier.py.
+    -->
+    <ml-map src="maps/essex-barriers.yaml?v=20261219a" class="full-page-map">
+      <div slot="top-left" class="map-note barrier-note">
+        <strong>Borders vs highways</strong>
+        <p>Is a highway harder to get across than a town border? Every town
+        border in Essex County and every highway is measured the same way:
+        walks of about 400&nbsp;m straight across, every 100&nbsp;m, compared
+        with the same walks 550&nbsp;m to either side that cross nothing.</p>
+
+        <table class="barrier-table">
+          <thead>
+            <tr><th></th><th>Town border</th><th>Highway</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Walk across, vs nearby walks</td><td>+10%</td><td><b>+26%</b></td></tr>
+            <tr><td>Streets or paths crossing, per km</td><td><b>5.5</b></td><td>2.2</td></tr>
+            <tr><td>Facebook friendships across</td><td><b>&minus;13%</b></td><td>no extra effect</td></tr>
+            <tr><td>Commutes under &frac12;&nbsp;km across</td><td>&ndash;</td><td><b>&minus;17%</b></td></tr>
+          </tbody>
+        </table>
+        <p class="decade-source">Where a highway runs along a border, walks
+        across are 64% longer. 95% ranges: border +5 to +15%, highway +16 to
+        +43%, both +24 to +161%. Walks that also cross a river are left out.</p>
+
+        <p><b>Irvington</b>: crossing the Parkway adds 20%. Crossing into
+        Maplewood adds 2%; crossing into Newark is no harder than nearby
+        streets. <b>East Orange</b>: the Parkway adds 22%.</p>
+        <p>So the two block different things. Highways are the harder walk;
+        town borders cut social ties more.</p>
+
+        <ul class="decade-legend">
+          <li><span style="background:#a50026"></span>+60% or more</li>
+          <li><span style="background:#f46d43"></span>+30 to 60%</li>
+          <li><span style="background:#fdae61"></span>+10 to 30%</li>
+          <li><span style="background:#fee090"></span>&minus;5 to +10%</li>
+          <li><span style="background:#74add1"></span>easier than nearby</li>
+          <li><span class="thin"></span>too few streets to measure</li>
+        </ul>
+        <p class="decade-source">Thick lines: highways. Thin lines: town
+        borders. Hover a piece for its numbers. Walk network: OpenStreetMap.
+        Friendships: Facebook Social Connectedness Index, ZIP pairs, with ZIP
+        fixed effects. Commutes: Census LODES 2024, compared with commutes of
+        the same length redrawn at random. This shows where crossing is
+        harder; it does not show why.</p>
+      </div>
+    </ml-map>
+  </main>
+  <script type="module" src="js/basemap-font.js?v=2"></script>
+</body>
+</html>
