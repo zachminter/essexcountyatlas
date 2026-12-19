@@ -9,7 +9,7 @@
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=20261219f">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -133,5 +133,6 @@
     map = await el.mapReady();
     show(current);
   </script>
+  <script type="module" src="js/basemap-font.js"></script>
 </body>
 </html>

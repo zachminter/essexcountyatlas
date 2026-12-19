@@ -9,7 +9,7 @@
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=20261219f">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -497,7 +497,7 @@
       map.addLayer({ id: "route-cross", type: "circle", source: "route-points", filter: ["==", ["get", "kind"], "cross"],
         paint: { "circle-color": "#d73027", "circle-radius": 6, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
       map.addLayer({ id: "route-point", type: "symbol", source: "route-points", filter: ["!=", ["get", "kind"], "cross"],
-        layout: { "text-field": ["get", "kind"], "text-size": 13, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
+        layout: { "text-field": ["get", "kind"], "text-size": 13, "text-font": ["Carlito Bold"], "text-allow-overlap": true },
         paint: { "text-color": "#fff", "text-halo-color": "#111", "text-halo-width": 3 } });
       map.on("click", async (ev) => {
         if (view !== "route") return;
@@ -673,5 +673,6 @@
     addToolLayers();
     render();
   </script>
+  <script type="module" src="js/basemap-font.js"></script>
 </body>
 </html>

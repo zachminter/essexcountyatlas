@@ -7,42 +7,46 @@
 */
 
 /* ---------------------------------------------------------------- Fonts --
-   Inter (headings, links, interface) and Lora (body text), both under the
-   SIL Open Font License (fonts/LICENSE-*.txt). The paths start at this file,
-   so ../fonts/ is the fonts/ folder. */
+   All text is Calibri. Calibri can't be put on a website (Microsoft's
+   licence), so the site asks for the copy already on the visitor's computer
+   (Windows and Office have it) and otherwise uses Carlito, a free font with
+   the same letter widths, made to stand in for Calibri. Carlito is under the
+   SIL Open Font License (fonts/LICENSE-Carlito.txt). The paths start at this
+   file, so ../fonts/ is the fonts/ folder.
+   The map labels use Carlito too: see js/basemap-font.js. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Carlito";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/carlito-latin-regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Inter";
+  font-family: "Carlito";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 600 700;
   font-display: swap;
-  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  src: url("../fonts/carlito-latin-bold.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Lora";
-  font-style: normal;
+  font-family: "Carlito";
+  font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/lora-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/carlito-latin-italic.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Lora";
-  font-style: normal;
-  font-weight: 600;
+  font-family: "Carlito";
+  font-style: italic;
+  font-weight: 600 700;
   font-display: swap;
-  src: url("../fonts/lora-latin-600-normal.woff2") format("woff2");
+  src: url("../fonts/carlito-latin-bolditalic.woff2") format("woff2");
 }
 
 /* ------------------------------------------------------- Colours, sizes -- */
 :root {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-sans: Calibri, "Carlito", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Calibri, "Carlito", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --page-bg: #f5f5f4;          /* warm light grey */
@@ -266,6 +270,12 @@ article iframe {
    in a style="height: …" attribute). */
 ml-map {
   display: block;
+}
+
+/* MapLibre's own stylesheet sets Helvetica/Arial on the whole map, which the
+   panels, legends and popups inside it inherit; use the site font instead. */
+ml-map .maplibregl-map {
+  font-family: var(--font-sans);
 }
 
 /* A map in an article: a thin border, rounded corners, space around it. */
