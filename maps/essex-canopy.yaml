@@ -1,0 +1,262 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+#
+# Tree canopy across town borders (thesis step 4), shown on essex-canopy.html.
+#
+# Green overlay: share of land under tree canopy (3 m or taller) on a ~11 m
+# grid, from the Meta / WRI 1 m canopy height map (imagery mostly 2018-2020).
+# Border lines: the gap in canopy between the two sides, 0-200 m from the
+# border (property "gap", percentage points), with popups.
+# Three views (buttons on essex-canopy.html show and hide these layers):
+#   Along the borders  canopy, borders
+#   Whole towns        towns-fill, towns-labels, borders-town
+#   Inside the towns   cells (canopy outside parks, 200 m grid), highways, rich-borders
+# Made by atlas/BorderConnectivity/canopy_borders.py, canopy_years.py,
+# canopy_gradient.py, export_canopy_for_site.py and export_canopy_views.py
+# (run the two exports in that order).
+type: map
+id: essex-canopy
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.245, 40.79]
+  zoom: 10.9
+  minZoom: 9.5
+  maxBounds: [[-75.2, 40.2], [-73.3, 41.4]]
+
+controls:
+  navigation:
+    enabled: true
+    position: top-right
+
+layers:
+  - id: canopy
+    type: raster
+    source:
+      type: image
+      url: "images/canopy-essex.png?v=20261219a"
+      # top-left, top-right, bottom-right, bottom-left (printed by the export script)
+      coordinates:
+        - [-74.390885, 40.919155]
+        - [-74.099404, 40.919155]
+        - [-74.099404, 40.664152]
+        - [-74.390885, 40.664152]
+    paint:
+      raster-opacity: 0.9
+      raster-resampling: nearest
+
+  # Whole towns: each town shaded by its share of land under trees.
+  - id: towns-fill
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-canopy-towns.geojson?v=20261219a"
+    layout:
+      visibility: none
+    paint:
+      fill-color:
+        - step
+        - [get, pct]
+        - "#edf8e9"
+        - 10
+        - "#c7e9c0"
+        - 20
+        - "#a1d99b"
+        - 30
+        - "#74c476"
+        - 40
+        - "#41ab5d"
+        - 50
+        - "#238b45"
+        - 60
+        - "#005a32"
+      fill-opacity: 0.85
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: town
+          - p:
+              - property: display
+          - p:
+              - property: detail
+
+  # Inside the towns: canopy outside parks on a 200 m grid.
+  - id: cells
+    type: raster
+    source:
+      type: image
+      url: "images/canopy-cells.png?v=20261219a"
+      coordinates:
+        - [-74.390885, 40.919155]
+        - [-74.100562, 40.919155]
+        - [-74.100562, 40.665389]
+        - [-74.390885, 40.665389]
+    layout:
+      visibility: none
+    paint:
+      raster-opacity: 0.9
+      raster-resampling: nearest
+
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(194, 200, 202)"
+      fill-opacity: 1
+
+  - id: county-outline
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-county-shoreline.geojson?v=20261204c"
+    paint:
+      line-color: "#000000"
+      line-width: 1.4
+
+  - id: town-lines
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#555555"
+      line-width: 0.8
+
+  # Inside the towns: highways, and the borders where one side earns 25%+ more.
+  - id: highways
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["==", ["get", "kind"], "highway"]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#222222"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 1.5, 14, 4]
+
+  - id: rich-borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-canopy-borders.geojson?v=20261219b"
+    filter: ["!=", ["get", "rich_town"], ""]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#7c3aed"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3, 14, 7]
+      line-dasharray: [1.5, 1]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - str: "Wealthier side: "
+              - property: rich_town
+
+  - id: borders-casing
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-canopy-borders.geojson?v=20261219b"
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#ffffff"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 5, 14, 11]
+
+  - id: borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-canopy-borders.geojson?v=20261219b"
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - step
+        - [get, gap]
+        - "#bdbdbd"      # under 5 points: about the same on both sides
+        - 5
+        - "#c994c7"      # 5-10
+        - 10
+        - "#df65b0"      # 10-20
+        - 20
+        - "#980043"      # 20 or more
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3, 14, 7]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - property: display
+          - p:
+              - property: yards
+          - p:
+              - property: line
+          - p:
+              - property: whole
+          - p:
+              - property: trend
+
+  # Whole towns: borders coloured by the difference between the two towns as a whole.
+  - id: borders-town
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-canopy-borders.geojson?v=20261219b"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - step
+        - [get, town_gap]
+        - "#bdbdbd"
+        - 5
+        - "#c994c7"
+        - 10
+        - "#df65b0"
+        - 20
+        - "#980043"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3, 14, 7]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - property: whole
+          - p:
+              - property: display
+
+  - id: towns-labels
+    type: symbol
+    source:
+      type: geojson
+      url: "data/essex-canopy-towns.geojson?v=20261219a"
+    layout:
+      visibility: none
+      text-field: ["get", "label"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 14
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.9)"
+      text-halo-width: 1.8

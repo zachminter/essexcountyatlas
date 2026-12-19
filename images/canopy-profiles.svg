@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" font-family="Calibri, Carlito, sans-serif" font-size="11">
+<rect width="560" height="420" fill="#fff"/>
+<text x="10" y="18" font-size="14" font-weight="700" fill="#222">Tree canopy by distance from the border</text>
+<text x="10" y="33" fill="#666">Share of land under trees in each 25 m band, each side (Meta 1 m map)</text>
+<text x="40" y="52" font-weight="700" fill="#222">Irvington | Maplewood</text>
+<line x1="40" x2="275" y1="198.0" y2="198.0" stroke="#eee"/>
+<text x="36" y="202.0" text-anchor="end" fill="#888">0%</text>
+<line x1="40" x2="275" y1="163.0" y2="163.0" stroke="#eee"/>
+<text x="36" y="167.0" text-anchor="end" fill="#888">25%</text>
+<line x1="40" x2="275" y1="128.0" y2="128.0" stroke="#eee"/>
+<text x="36" y="132.0" text-anchor="end" fill="#888">50%</text>
+<line x1="40" x2="275" y1="93.0" y2="93.0" stroke="#eee"/>
+<text x="36" y="97.0" text-anchor="end" fill="#888">75%</text>
+<line x1="40" x2="275" y1="58.0" y2="58.0" stroke="#eee"/>
+<text x="36" y="62.0" text-anchor="end" fill="#888">100%</text>
+<line x1="157.5" x2="157.5" y1="58" y2="198" stroke="#111" stroke-width="1.5"/>
+<polyline points="153.8,176.5 146.5,180.9 139.1,180.8 131.8,177.5 124.5,178.2 117.1,177.9 109.8,174.3 102.4,164.9 95.1,167.9 87.7,174.1 80.4,174.3 73.0,173.9 65.7,171.0 58.4,176.8 51.0,177.3 43.7,179.2" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+<text x="43" y="70" text-anchor="start" fill="#c2410c" font-weight="700">Irvington</text>
+<polyline points="161.2,154.5 168.5,168.2 175.9,172.5 183.2,173.6 190.5,161.5 197.9,150.8 205.2,158.4 212.6,171.5 219.9,168.2 227.3,164.5 234.6,159.1 242.0,163.1 249.3,167.4 256.6,165.3 264.0,150.7 271.3,154.9" fill="none" stroke="#1d6b34" stroke-width="2.2"/>
+<text x="272" y="70" text-anchor="end" fill="#1d6b34" font-weight="700">Maplewood</text>
+<text x="40.0" y="211" text-anchor="middle" fill="#888">400 m</text>
+<text x="98.8" y="211" text-anchor="middle" fill="#888">200 m</text>
+<text x="157.5" y="211" text-anchor="middle" fill="#888">0 m</text>
+<text x="216.2" y="211" text-anchor="middle" fill="#888">200 m</text>
+<text x="275.0" y="211" text-anchor="middle" fill="#888">400 m</text>
+<text x="335" y="52" font-weight="700" fill="#222">East Orange | South Orange</text>
+<line x1="335" x2="570" y1="198.0" y2="198.0" stroke="#eee"/>
+<text x="331" y="202.0" text-anchor="end" fill="#888">0%</text>
+<line x1="335" x2="570" y1="163.0" y2="163.0" stroke="#eee"/>
+<text x="331" y="167.0" text-anchor="end" fill="#888">25%</text>
+<line x1="335" x2="570" y1="128.0" y2="128.0" stroke="#eee"/>
+<text x="331" y="132.0" text-anchor="end" fill="#888">50%</text>
+<line x1="335" x2="570" y1="93.0" y2="93.0" stroke="#eee"/>
+<text x="331" y="97.0" text-anchor="end" fill="#888">75%</text>
+<line x1="335" x2="570" y1="58.0" y2="58.0" stroke="#eee"/>
+<text x="331" y="62.0" text-anchor="end" fill="#888">100%</text>
+<line x1="452.5" x2="452.5" y1="58" y2="198" stroke="#111" stroke-width="1.5"/>
+<polyline points="448.8,187.5 441.5,174.7 434.1,194.2 426.8,197.2 419.5,198.0 412.1,195.4 404.8,198.0 397.4,198.0" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+<text x="338" y="70" text-anchor="start" fill="#c2410c" font-weight="700">East Orange</text>
+<polyline points="456.2,177.6 463.5,141.0 470.9,177.0 478.2,164.1 485.5,143.8 492.9,110.9 500.2,109.0 507.6,108.5 514.9,110.2 522.3,92.2 529.6,171.1" fill="none" stroke="#1d6b34" stroke-width="2.2"/>
+<text x="567" y="70" text-anchor="end" fill="#1d6b34" font-weight="700">South Orange</text>
+<text x="335.0" y="211" text-anchor="middle" fill="#888">400 m</text>
+<text x="393.8" y="211" text-anchor="middle" fill="#888">200 m</text>
+<text x="452.5" y="211" text-anchor="middle" fill="#888">0 m</text>
+<text x="511.2" y="211" text-anchor="middle" fill="#888">200 m</text>
+<text x="570.0" y="211" text-anchor="middle" fill="#888">400 m</text>
+<text x="40" y="248" font-weight="700" fill="#222">Glen Ridge | Bloomfield</text>
+<line x1="40" x2="275" y1="394.0" y2="394.0" stroke="#eee"/>
+<text x="36" y="398.0" text-anchor="end" fill="#888">0%</text>
+<line x1="40" x2="275" y1="359.0" y2="359.0" stroke="#eee"/>
+<text x="36" y="363.0" text-anchor="end" fill="#888">25%</text>
+<line x1="40" x2="275" y1="324.0" y2="324.0" stroke="#eee"/>
+<text x="36" y="328.0" text-anchor="end" fill="#888">50%</text>
+<line x1="40" x2="275" y1="289.0" y2="289.0" stroke="#eee"/>
+<text x="36" y="293.0" text-anchor="end" fill="#888">75%</text>
+<line x1="40" x2="275" y1="254.0" y2="254.0" stroke="#eee"/>
+<text x="36" y="258.0" text-anchor="end" fill="#888">100%</text>
+<line x1="157.5" x2="157.5" y1="254" y2="394" stroke="#111" stroke-width="1.5"/>
+<polyline points="153.8,345.4 146.5,344.2 139.1,338.5 131.8,343.9 124.5,339.9 117.1,342.6 109.8,329.6 102.4,346.6 95.1,344.2 87.7,342.4 80.4,328.7 73.0,338.5 65.7,341.1 58.4,341.3 51.0,341.6 43.7,343.3" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+<text x="43" y="266" text-anchor="start" fill="#c2410c" font-weight="700">Glen Ridge</text>
+<polyline points="161.2,358.1 168.5,353.4 175.9,356.6 183.2,359.9 190.5,357.7 197.9,347.3 205.2,350.5 212.6,359.7 219.9,364.4 227.3,362.9 234.6,352.7 242.0,353.8 249.3,360.4 256.6,364.4 264.0,364.7 271.3,360.0" fill="none" stroke="#1d6b34" stroke-width="2.2"/>
+<text x="272" y="266" text-anchor="end" fill="#1d6b34" font-weight="700">Bloomfield</text>
+<text x="40.0" y="407" text-anchor="middle" fill="#888">400 m</text>
+<text x="98.8" y="407" text-anchor="middle" fill="#888">200 m</text>
+<text x="157.5" y="407" text-anchor="middle" fill="#888">0 m</text>
+<text x="216.2" y="407" text-anchor="middle" fill="#888">200 m</text>
+<text x="275.0" y="407" text-anchor="middle" fill="#888">400 m</text>
+<text x="335" y="248" font-weight="700" fill="#222">Millburn | Maplewood</text>
+<line x1="335" x2="570" y1="394.0" y2="394.0" stroke="#eee"/>
+<text x="331" y="398.0" text-anchor="end" fill="#888">0%</text>
+<line x1="335" x2="570" y1="359.0" y2="359.0" stroke="#eee"/>
+<text x="331" y="363.0" text-anchor="end" fill="#888">25%</text>
+<line x1="335" x2="570" y1="324.0" y2="324.0" stroke="#eee"/>
+<text x="331" y="328.0" text-anchor="end" fill="#888">50%</text>
+<line x1="335" x2="570" y1="289.0" y2="289.0" stroke="#eee"/>
+<text x="331" y="293.0" text-anchor="end" fill="#888">75%</text>
+<line x1="335" x2="570" y1="254.0" y2="254.0" stroke="#eee"/>
+<text x="331" y="258.0" text-anchor="end" fill="#888">100%</text>
+<line x1="452.5" x2="452.5" y1="254" y2="394" stroke="#111" stroke-width="1.5"/>
+<polyline points="448.8,295.1 441.5,294.9 434.1,289.0 426.8,298.3 419.5,299.1 412.1,299.2 404.8,299.9 397.4,299.6 390.1,305.1 382.7,301.7 375.4,299.0 368.0,299.1 360.7,295.0 353.4,295.5 346.0,300.4 338.7,298.9" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+<text x="338" y="266" text-anchor="start" fill="#c2410c" font-weight="700">Millburn</text>
+<polyline points="456.2,290.8 463.5,289.2 470.9,293.4 478.2,296.3 485.5,297.8 492.9,297.5 500.2,300.8 507.6,302.2 514.9,301.9 522.3,298.8 529.6,300.6 537.0,297.4 544.3,300.1 551.6,303.5 559.0,306.2 566.3,310.7" fill="none" stroke="#1d6b34" stroke-width="2.2"/>
+<text x="567" y="266" text-anchor="end" fill="#1d6b34" font-weight="700">Maplewood</text>
+<text x="335.0" y="407" text-anchor="middle" fill="#888">400 m</text>
+<text x="393.8" y="407" text-anchor="middle" fill="#888">200 m</text>
+<text x="452.5" y="407" text-anchor="middle" fill="#888">0 m</text>
+<text x="511.2" y="407" text-anchor="middle" fill="#888">200 m</text>
+<text x="570.0" y="407" text-anchor="middle" fill="#888">400 m</text>
+</svg>

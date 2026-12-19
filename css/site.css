@@ -616,3 +616,24 @@ ml-scrollytelling .story-note {
 .barrier-table th, .barrier-table td { padding: 0.2rem 0.3rem; border-bottom: 1px solid #e5e5e5; text-align: right; vertical-align: top; }
 .barrier-table th:first-child, .barrier-table td:first-child { text-align: left; color: #555; }
 .barrier-table th { font-weight: 600; }
+
+/* ------------------------------------------------------------ Tree canopy -- */
+.panel-chart { display: block; width: 100%; height: auto; margin: 0.5rem 0; border: 1px solid #eee; }
+.canopy-list { margin: 0.25rem 0 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; }
+.canopy-list li { margin: 0.2rem 0; }
+
+/* ------------------------------------------------- Header with many links -- */
+/* Ten links no longer fit beside the site name in the 64rem text column, so
+   the header uses more of the width, and grows (two or three rows) on
+   narrower screens instead of overlapping the map. */
+.site-header .container { max-width: 84rem; }
+.site-nav { gap: 0.25rem 0.9rem; }
+@media (max-width: 1360px) { :root { --header-h: 5.25rem; } }
+@media (max-width: 900px)  { :root { --header-h: 6.75rem; } }
+@media (max-width: 639px)  { :root { --header-h: 8rem; } }
+.view-buttons.three { grid-template-columns: 1fr 1fr 1fr; }
+.view-buttons.three button { padding: 0.3rem 0.15rem; line-height: 1.2; font-size: 0.8rem; }
+
+/* The header is as tall as its links need (js/header-height.js then sets
+   --header-h to its real height, so maps start right below it). */
+.site-header { height: auto; min-height: 4rem; padding: 0.55rem 0; }
