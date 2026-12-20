@@ -51,9 +51,9 @@ layers:
     layout:
       line-cap: round
     paint:
-      line-color: "#b0b0b0"
-      line-width: ["case", ["==", ["get", "kind"], "highway"], 2, 1]
-      line-dasharray: [2, 1.5]
+      line-color: "#5f5f5f"
+      line-width: ["case", ["==", ["get", "kind"], "highway"], 3, 2]
+      line-dasharray: [1.5, 1.2]
 
   # Town borders: thinner lines.
   - id: borders

@@ -105,6 +105,22 @@ layers:
       line-width: 0.9
 
   # ---- Walking: town borders (thin) and highways (thick) --------------------
+  # Pieces with too few streets on one or both sides to measure (parks,
+  # rivers, rail yards, interchanges): dashed grey, as on Borders vs highways.
+  - id: walk-unmeasured
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["<", ["get", "excess"], 0]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#5f5f5f"
+      line-width: ["case", ["==", ["get", "kind"], "highway"], 3, 2]
+      line-dasharray: [1.5, 1.2]
+
   - id: walk-borders
     type: line
     source:
@@ -356,14 +372,18 @@ chapters:
         <li><span style="background:#fdae61"></span>+10 to 30%</li>
         <li><span style="background:#fee090"></span>&minus;5 to +10%</li>
         <li><span style="background:#74add1"></span>no harder than nearby streets</li>
+        <li><span style="background:repeating-linear-gradient(90deg,#5f5f5f 0 5px,transparent 5px 8px)"></span>too few streets to measure</li>
       </ul>
-      <p class="story-note">Thick lines: highways. Thin: town borders.
+      <p class="story-note">Thick lines: highways. Thin: town borders. Dashed
+      grey: stretches through parks, along rivers or past interchanges, where
+      there are too few streets on one side to compare walks (29% of town
+      border length, 56% of highway length).
       More on the <a href="essex-barriers.html">Borders vs highways</a> page.</p>
     center: [-74.22, 40.79]
     zoom: 10.8
     alignment: left
     layers:
-      show: [walk-borders, walk-highways-casing, walk-highways]
+      show: [walk-unmeasured, walk-borders, walk-highways-casing, walk-highways]
       hide: [commute-borders]
 
   - id: work
@@ -389,7 +409,7 @@ chapters:
     alignment: left
     layers:
       show: [commute-borders]
-      hide: [walk-borders, walk-highways-casing, walk-highways, friends-fill]
+      hide: [walk-unmeasured, walk-borders, walk-highways-casing, walk-highways, friends-fill]
 
   - id: friends
     title: "3. Friendship: it stops at the line"
