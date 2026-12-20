@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 232" font-family="Carlito, Calibri, sans-serif" font-size="11">
+<rect width="310" height="232" fill="#fff"/>
+<text x="0" y="14" font-size="13" font-weight="700" fill="#222222">Property value gap, 2004–2026</text>
+<text x="0" y="29" fill="#666666">Taxable property value per resident, richer ÷ poorer</text>
+<line x1="30" x2="206" y1="198.0" y2="198.0" stroke="#e5e5e5"/>
+<text x="25" y="202.0" text-anchor="end" fill="#666666">1×</text>
+<line x1="30" x2="206" y1="167.6" y2="167.6" stroke="#e5e5e5"/>
+<text x="25" y="171.6" text-anchor="end" fill="#666666">2×</text>
+<line x1="30" x2="206" y1="137.2" y2="137.2" stroke="#e5e5e5"/>
+<text x="25" y="141.2" text-anchor="end" fill="#666666">3×</text>
+<line x1="30" x2="206" y1="106.8" y2="106.8" stroke="#e5e5e5"/>
+<text x="25" y="110.8" text-anchor="end" fill="#666666">4×</text>
+<line x1="30" x2="206" y1="76.4" y2="76.4" stroke="#e5e5e5"/>
+<text x="25" y="80.4" text-anchor="end" fill="#666666">5×</text>
+<line x1="30" x2="206" y1="46.0" y2="46.0" stroke="#e5e5e5"/>
+<text x="25" y="50.0" text-anchor="end" fill="#666666">6×</text>
+<text x="30.0" y="213" text-anchor="middle" fill="#666666">2004</text>
+<text x="78.0" y="213" text-anchor="middle" fill="#666666">2010</text>
+<text x="126.0" y="213" text-anchor="middle" fill="#666666">2016</text>
+<text x="174.0" y="213" text-anchor="middle" fill="#666666">2022</text>
+<polyline points="30.0,58.4 38.0,74.0 46.0,89.2 54.0,99.4 62.0,106.9 70.0,110.8 78.0,115.1 86.0,122.6 94.0,117.2 102.0,97.1 110.0,86.5 118.0,75.3 126.0,66.9 134.0,76.3 142.0,73.8 150.0,72.5 158.0,79.7 166.0,89.5 174.0,109.1 182.0,100.9 190.0,94.6 198.0,91.4 206.0,76.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30.0,111.5 38.0,119.6 46.0,122.6 54.0,135.6 62.0,138.8 70.0,141.6 78.0,148.1 86.0,141.6 94.0,142.5 102.0,132.2 110.0,117.1 118.0,107.2 126.0,94.8 134.0,78.6 142.0,78.2 150.0,75.2 158.0,90.0 166.0,98.0 174.0,107.7 182.0,120.1 190.0,126.0 198.0,136.1 206.0,123.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30.0,139.0 38.0,140.1 46.0,141.5 54.0,143.9 62.0,147.4 70.0,148.4 78.0,138.1 86.0,141.4 94.0,138.6 102.0,134.2 110.0,129.4 118.0,125.2 126.0,125.5 134.0,129.8 142.0,125.4 150.0,117.0 158.0,116.2 166.0,109.5 174.0,106.0 182.0,136.3 190.0,142.5 198.0,150.2 206.0,157.5" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30.0,135.7 38.0,138.8 46.0,145.7 54.0,145.6 62.0,143.3 70.0,146.0 78.0,142.1 86.0,141.8 94.0,138.7 102.0,135.8 110.0,131.1 118.0,133.2 126.0,138.1 134.0,138.9 142.0,139.0 150.0,146.6 158.0,145.3 166.0,149.9 174.0,152.7 182.0,150.0 190.0,155.7 198.0,150.9 206.0,153.3" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="209.0" x2="217.0" y1="73.5" y2="73.5" stroke="#257de0" stroke-width="3"/>
+<text x="220.0" y="76.5" fill="#222222">East Orange |</text>
+<text x="220.0" y="87.5" fill="#222222">Glen Ridge <tspan fill="#666666">5.0×</tspan></text>
+<line x1="209.0" x2="217.0" y1="120.2" y2="120.2" stroke="#f47230" stroke-width="3"/>
+<text x="220.0" y="123.2" fill="#222222">Irvington |</text>
+<text x="220.0" y="134.2" fill="#222222">Maplewood <tspan fill="#666666">3.5×</tspan></text>
+<line x1="209.0" x2="217.0" y1="150.3" y2="150.3" stroke="#6a4ce2" stroke-width="3"/>
+<text x="220.0" y="153.3" fill="#222222">Maplewood |</text>
+<text x="220.0" y="164.3" fill="#222222">Millburn <tspan fill="#666666">2.5×</tspan></text>
+<line x1="209.0" x2="217.0" y1="174.3" y2="174.3" stroke="#00b894" stroke-width="3"/>
+<text x="220.0" y="177.3" fill="#222222">Newark |</text>
+<text x="220.0" y="188.3" fill="#222222">South Orange <tspan fill="#666666">2.3×</tspan></text>
+<text x="0" y="228" fill="#666666" font-size="10">NJ Tables of Equalized Valuations; Census population.</text>
+</svg>

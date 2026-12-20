@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones lay the page out at desktop width and the map looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The fiscal gap over time | Essex County Atlas</title>
+  <meta name="description" content="How the gap in property value and income across each Essex County town border changed from 1950 to 2026, and what crosses each border versus what stays on one side">
+
+  <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css?v=20261219n">
+  <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <!-- Defines <ml-map> and <ml-scrollytelling>. "@0.10" loads the newest 0.10.x release. -->
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head>
+<!-- class="bleed": no page padding and no footer, for a page that is one big map. -->
+<body class="bleed">
+  <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="./">Essex County Atlas</a>
+      <nav class="site-nav">
+        <a href="essex-county.html">Essex County</a>
+        <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-race.html">Race by decade</a>
+        <a href="essex-education.html">Education by decade</a>
+        <a href="essex-income.html">Income by decade</a>
+        <a href="essex-population.html">Population by decade</a>
+        <a href="essex-highways.html">Highways</a>
+        <a href="essex-barriers.html">Borders vs highways</a>
+        <a href="essex-canopy.html">Tree canopy</a>
+        <a href="essex-access.html">Car &amp; walk access</a>
+        <a href="essex-fiscal.html" aria-current="page">Fiscal gap</a>
+        <a href="essex-borders.html">Borders</a>
+      </nav>
+    </div>
+  </header>
+  <script src="js/header-height.js"></script>
+
+  <main>
+    <!--
+      The map is maps/essex-fiscal.yaml. The numbers below come from
+      atlas/BorderConnectivity/fiscal_over_time.py (output/fiscal_years_towns.csv,
+      fiscal_years_borders.csv, border_ledger.csv, fiscal_years_log.txt).
+    -->
+    <ml-map src="maps/essex-fiscal.yaml?v=20261219a" class="full-page-map">
+      <div slot="top-left" class="map-note barrier-note wide-note">
+        <strong>The fiscal gap across town borders</strong>
+        <div class="view-buttons three" id="fiscal-views">
+          <button type="button" data-view="value" aria-pressed="true">Property value, 2004&ndash;2026</button>
+          <button type="button" data-view="income" aria-pressed="false">Income, 1950&ndash;2020</button>
+          <button type="button" data-view="ledger" aria-pressed="false">What crosses, what stays</button>
+        </div>
+        <div class="year-slider" id="year-box">
+          <label for="year">Year <output id="year-out">2026</output></label>
+          <input type="range" id="year" min="2004" max="2026" step="1" value="2026">
+        </div>
+
+        <section data-for="value">
+          <p>Each border between two Essex towns, coloured by how much more
+          taxable property there is per resident on the richer side. Drag the
+          slider to see each year.</p>
+          <ul class="canopy-list">
+            <li><b>East Orange | Glen Ridge</b> has the widest gap in 19 of the
+            23 years: 5.6&times; in 2004, 5.0&times; in 2026.</li>
+            <li><b>Irvington | Maplewood</b> widened from 3.9&times; in 2004
+            to 5.0&times; in 2019, then fell back to 3.5&times;.</li>
+            <li><b>Newark | South Orange</b>: 2.9&times; in 2004, 4.0&times;
+            in 2022, 2.3&times; in 2026.</li>
+          </ul>
+          <p>Most gaps peaked around 2020 and have narrowed since, as property
+          values in the inner towns rose fast (Irvington's more than doubled
+          from 2020 to 2026). Across all 48 borders the typical gap was
+          1.7&times; in 2004 and 1.5&times; in 2026.</p>
+          <img src="images/fiscal-value-gap.svg?v=20261219b" alt="Line chart of the property value gap from 2004 to 2026 for four borders: East Orange and Glen Ridge, Irvington and Maplewood, Newark and South Orange, Maplewood and Millburn" class="panel-chart">
+          <p>The poorer side usually also pays a higher tax rate on what it
+          has: Irvington's effective rate is 20% above Maplewood's, East
+          Orange's 28% above Glen Ridge's. Newark is the exception, with a
+          rate about a quarter lower than South Orange's or Maplewood's.</p>
+        </section>
+
+        <section data-for="income" hidden>
+          <p>The same borders, coloured by the gap in median income between
+          the two towns, one census at a time (1950&ndash;2020). Light grey:
+          no figure for one of the towns that year.</p>
+          <p>The income gap <b>widened at 32 of the 37 borders</b> with figures
+          for both 1970 and 2020. On the inner borders it more than doubled:</p>
+          <ul class="canopy-list">
+            <li><b>East Orange | Glen Ridge</b>: 1.5&times; in 1950, 4.2&times;
+            in 2020.</li>
+            <li><b>Newark | South Orange</b>: 1.5&times; to 3.9&times;.</li>
+            <li><b>Irvington | Maplewood</b>: 1.5&times; in 1960 to 3.5&times;
+            in 2020.</li>
+            <li><b>Maplewood | Millburn</b> stayed between 1.3&times; and
+            1.8&times; throughout.</li>
+          </ul>
+          <img src="images/fiscal-income-gap.svg?v=20261219b" alt="Line chart of the income gap by census decade from 1950 to 2020 for four borders: East Orange and Glen Ridge, Irvington and Maplewood, Newark and South Orange, Maplewood and Millburn" class="panel-chart">
+        </section>
+
+        <section data-for="ledger" hidden>
+          <p>The question behind translucent borders: what crosses the line,
+          and what stays on one side? Borders are coloured by the chart's
+          four groups.</p>
+          <p><b>Crosses</b>: people. Walking (detour against nearby streets)
+          and short commutes (against what distance alone predicts), as a
+          share of the level with no border. <b>Stays</b>: property value per
+          resident, locally raised school money per pupil, median income and
+          tree canopy, as the typical gap between the two sides.</p>
+          <img src="images/fiscal-crosses-stays.svg?v=20261219c" alt="Scatter chart of 48 Essex borders: how freely people cross against how far apart the two sides are. Fourteen are translucent, crossed freely with large gaps." class="panel-chart">
+          <p>The two are unrelated (correlation 0.08). <b>14 borders are
+          translucent</b>: people cross as freely as anywhere, yet the gaps
+          stay. Irvington | Maplewood: walking 98%, commuting 101%; property
+          3.1&times;, local school money 6.9&times;, income 2.8&times;.
+          East Orange | South Orange has the largest gaps (4.0&times;) and
+          commuting at 101%.</p>
+          <p><b>5 are walled and unequal</b>: fewer people cross <i>and</i>
+          the gaps are large, among them East Orange | Glen Ridge (80%) and
+          Newark | South Orange (86%).</p>
+          <p>Some money does cross, through the state: on the poorer side of
+          the inner borders 83&ndash;87% of school revenue is state aid,
+          against about 25% on the richer side.</p>
+          <ul class="decade-legend">
+            <li><span style="background:#6a4ce2"></span>translucent</li>
+            <li><span style="background:#f47230"></span>walled and unequal</li>
+            <li><span style="background:#00b894"></span>open, similar</li>
+            <li><span style="background:#9e9e9e"></span>closed, similar</li>
+          </ul>
+        </section>
+
+        <ul class="decade-legend" id="gap-legend">
+          <li><span style="background:#980043"></span>3&times;+ richer side</li>
+          <li><span style="background:#df65b0"></span>2&ndash;3&times;</li>
+          <li><span style="background:#c994c7"></span>1.5&ndash;2&times;</li>
+          <li><span style="background:#d4b9da"></span>1.25&ndash;1.5&times;</li>
+          <li><span style="background:#d9d9d9"></span>under 1.25&times;</li>
+        </ul>
+
+        <p class="decade-source">Property value: NJ Division of Taxation,
+        Tables of Equalized Valuations 2004&ndash;2026 (2004&ndash;2017 via the
+        Internet Archive), divided by Census population estimates. Tax rates:
+        NJ Division of Taxation, effective rates 2025. Income: census tracts
+        1960&ndash;2020 and the 1950 town table, as a share of the US median.
+        The richer side is the one with more property value per resident in
+        2025. Walking: the Borders vs highways page; commuting: LODES 2024;
+        school money and state aid: NJ DOE Taxpayers' Guide 2026; canopy: the
+        Tree canopy page. This describes the gaps; it does not show what
+        caused them. Hover a border for its numbers.</p>
+      </div>
+    </ml-map>
+  </main>
+  <script type="module">
+    // View buttons and the year slider recolour the one "borders" layer.
+    const STEPS = (field) => ["step", ["coalesce", ["get", field], 0], "#d9d9d9", 1.25, "#d4b9da", 1.5, "#c994c7", 2, "#df65b0", 3, "#980043"];
+    const QUAD = ["match", ["get", "quadrant"], "translucent", "#6a4ce2", "closed, unequal", "#f47230",
+                  "open, similar", "#00b894", "#9e9e9e"];
+    const RANGE = { value: [2004, 2026, 1, 2026], income: [1950, 2020, 10, 2020] };
+    const el = document.querySelector("ml-map");
+    const buttons = [...document.querySelectorAll("#fiscal-views button")];
+    const slider = document.getElementById("year"), out = document.getElementById("year-out");
+    const box = document.getElementById("year-box"), legend = document.getElementById("gap-legend");
+    await customElements.whenDefined("ml-map");
+    const map = await el.mapReady();
+    let view = "value";
+    function draw() {
+      const y = +slider.value;
+      out.textContent = y;
+      if (view === "ledger") {
+        map.setPaintProperty("borders", "line-color", QUAD);
+      } else {
+        const f = view === "value" ? `ev_${y}` : `inc_${y}`;
+        map.setPaintProperty("borders", "line-color", ["case", ["==", ["get", f], null], "#bdbdbd", STEPS(f)]);
+      }
+      box.hidden = legend.hidden = view === "ledger";
+    }
+    function show(v) {
+      view = v;
+      if (RANGE[v]) {
+        const [lo, hi, st, val] = RANGE[v];
+        Object.assign(slider, { min: lo, max: hi, step: st });
+        slider.value = val;
+      }
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === v));
+      for (const sec of document.querySelectorAll("[data-for]")) sec.hidden = sec.dataset.for !== v;
+      draw();
+    }
+    for (const b of buttons) b.addEventListener("click", () => show(b.dataset.view));
+    slider.addEventListener("input", draw);
+    show("value");
+  </script>
+  <script type="module" src="js/basemap-font.js?v=2"></script>
+</body>
+</html>

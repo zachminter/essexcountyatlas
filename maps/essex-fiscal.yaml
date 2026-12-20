@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+#
+# The fiscal gap across each Essex border over time, and what crosses vs what
+# stays (thesis step 6), shown on essex-fiscal.html.
+#
+# data/essex-fiscal-years.geojson: the 48 borders between Essex towns.
+#   ev_2004 ... ev_2026   property value per resident, richer side / poorer side
+#   inc_1950 ... inc_2020 median income (share of US median), same ratio; null = no data
+#   quadrant              translucent / open, similar / closed, unequal / closed, similar
+# The page's buttons and year slider recolour the "borders" layer.
+# Made by atlas/BorderConnectivity/fiscal_over_time.py and
+# export_fiscal_years_for_site.py.
+type: map
+id: essex-fiscal
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.245, 40.79]
+  zoom: 10.9
+  minZoom: 9.5
+  maxBounds: [[-75.2, 40.2], [-73.3, 41.4]]
+
+controls:
+  navigation:
+    enabled: true
+    position: top-right
+
+layers:
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(194, 200, 202)"
+      fill-opacity: 1
+
+  - id: county-outline
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-county-shoreline.geojson?v=20261204c"
+    paint:
+      line-color: "#000000"
+      line-width: 1.4
+
+  - id: town-lines
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities.geojson"
+    paint:
+      line-color: "#777777"
+      line-width: 0.8
+
+  - id: borders-casing
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261219a"
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#ffffff"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 6, 14, 12]
+
+  - id: borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261219a"
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - step
+        - [get, ev_2026]
+        - "#d9d9d9"
+        - 1.25
+        - "#d4b9da"
+        - 1.5
+        - "#c994c7"
+        - 2
+        - "#df65b0"
+        - 3
+        - "#980043"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3.5, 14, 8]
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: title
+          - p:
+              - property: value_line
+          - p:
+              - property: income_line
+          - p:
+              - property: crosses_line
+          - p:
+              - property: stays_line
+          - p:
+              - property: aid_line
+
+  - id: towns-labels
+    type: symbol
+    source:
+      type: geojson
+      url: "data/essex-canopy-towns.geojson?v=20261219a"
+    layout:
+      text-field: ["get", "town"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.9)"
+      text-halo-width: 1.6

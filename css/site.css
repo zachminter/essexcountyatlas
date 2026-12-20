@@ -642,3 +642,14 @@ ml-scrollytelling .story-note {
 .view-buttons.four { grid-template-columns: repeat(4, 1fr); }
 .view-buttons.four button { padding: 0.25rem 0.1rem; font-size: 0.8rem; }
 .view-buttons[hidden] { display: none; }
+
+/* Fiscal gap page: the year slider in the panel. */
+.year-slider { margin: 0.2rem 0 0.5rem; }
+.year-slider[hidden] { display: none; }
+.year-slider label { display: block; font-weight: 600; }
+.year-slider output { font-variant-numeric: tabular-nums; }
+.year-slider input { width: 100%; accent-color: #045a8d; }
+/* A wider panel for pages whose charts need the room (fiscal gap). */
+.map-note.wide-note { width: 23rem; max-width: 23rem; }
+@media (max-width: 640px) { .map-note.wide-note { width: auto; max-width: none; } }
+.decade-legend[hidden] { display: none; }
