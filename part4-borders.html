@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Without this line, phones lay the page out at desktop width and the story looks tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Part 4. Translucent borders | Essex County Atlas</title>
+  <meta name="description" content="Translucent borders in Essex County, New Jersey: town lines that people cross every day but that still separate friendships, tax bases and outcomes">
+
+  <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css?v=20261220b">
+  <!-- Tells the browser where "maplibre-gl" lives. The story's map needs it. -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <!-- Defines <ml-map> and <ml-scrollytelling>. "@0.10" loads the newest 0.10.x release. -->
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
+</head>
+<!-- class="bleed": no page padding and no footer, for a page that is one big story. -->
+<body class="bleed">
+  <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="./">Essex County Atlas</a>
+      <nav class="site-nav">
+        <a href="./">Home</a>
+        <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
+        <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
+        <a href="part3-outcomes.html"><span class="part-num">3</span>What the split left</a>
+        <a href="part4-borders.html" aria-current="page"><span class="part-num">4</span>Translucent borders</a>
+        <a href="library.html">Map library</a>
+      </nav>
+    </div>
+  </header>
+  <script src="js/header-height.js"></script>
+  <nav class="part-bar" aria-label="Parts of the story">
+    <a href="part1-history.html" class="done" title="Part 1: How Essex came apart"></a>
+    <a href="part2-towns.html" class="done" title="Part 2: The focus towns"></a>
+    <a href="part3-outcomes.html" class="done" title="Part 3: What the split left"></a>
+    <a href="part4-borders.html" aria-current="page" title="Part 4: Translucent borders"></a>
+  </nav>
+
+  <main>
+    <!--
+      Part 4 is stories/part4-borders.yaml, written by atlas/Story/build_part4.py:
+      edit that script and run it again, not the YAML.
+    -->
+    <ml-scrollytelling src="stories/part4-borders.yaml?v=20261220a"></ml-scrollytelling>
+  </main>
+  <script type="module" src="js/basemap-font.js?v=2"></script>
+</body>
+</html>

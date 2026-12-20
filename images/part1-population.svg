@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Carlito, Calibri, sans-serif" font-size="12">
+<rect width="560" height="330" fill="#fff"/>
+<text x="50" y="18" font-size="14" font-weight="700" fill="#222">People in Newark and in the rest of Essex County</text>
+<line x1="50" x2="440" y1="280.0" y2="280.0" stroke="#e5e5e5"/>
+<text x="44" y="284.0" text-anchor="end" fill="#666">0k</text>
+<line x1="50" x2="440" y1="239.0" y2="239.0" stroke="#e5e5e5"/>
+<text x="44" y="243.0" text-anchor="end" fill="#666">100k</text>
+<line x1="50" x2="440" y1="198.0" y2="198.0" stroke="#e5e5e5"/>
+<text x="44" y="202.0" text-anchor="end" fill="#666">200k</text>
+<line x1="50" x2="440" y1="157.0" y2="157.0" stroke="#e5e5e5"/>
+<text x="44" y="161.0" text-anchor="end" fill="#666">300k</text>
+<line x1="50" x2="440" y1="116.0" y2="116.0" stroke="#e5e5e5"/>
+<text x="44" y="120.0" text-anchor="end" fill="#666">400k</text>
+<line x1="50" x2="440" y1="75.0" y2="75.0" stroke="#e5e5e5"/>
+<text x="44" y="79.0" text-anchor="end" fill="#666">500k</text>
+<line x1="50" x2="440" y1="34.0" y2="34.0" stroke="#e5e5e5"/>
+<text x="44" y="38.0" text-anchor="end" fill="#666">600k</text>
+<text x="50.0" y="296" text-anchor="middle" fill="#666">1930</text>
+<text x="93.3" y="296" text-anchor="middle" fill="#666">1940</text>
+<text x="136.7" y="296" text-anchor="middle" fill="#666">1950</text>
+<text x="180.0" y="296" text-anchor="middle" fill="#666">1960</text>
+<text x="223.3" y="296" text-anchor="middle" fill="#666">1970</text>
+<text x="266.7" y="296" text-anchor="middle" fill="#666">1980</text>
+<text x="310.0" y="296" text-anchor="middle" fill="#666">1990</text>
+<text x="353.3" y="296" text-anchor="middle" fill="#666">2000</text>
+<text x="396.7" y="296" text-anchor="middle" fill="#666">2010</text>
+<text x="440.0" y="296" text-anchor="middle" fill="#666">2020</text>
+<polyline points="50.0,98.6 93.3,103.8 136.7,100.1 180.0,113.9 223.3,123.2 266.7,145.0 310.0,167.2 353.3,167.8 396.7,166.4 440.0,152.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="98.6" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="93.3" cy="103.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="136.7" cy="100.1" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="180.0" cy="113.9" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="223.3" cy="123.2" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="266.7" cy="145.0" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="310.0" cy="167.2" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="353.3" cy="167.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="396.7" cy="166.4" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="152.3" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<polyline points="50.0,119.6 93.3,112.9 136.7,88.5 180.0,67.5 223.3,55.5 266.7,66.0 310.0,73.8 353.3,66.8 396.7,72.2 440.0,53.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="119.6" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="93.3" cy="112.9" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="136.7" cy="88.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="180.0" cy="67.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="223.3" cy="55.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="266.7" cy="66.0" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="310.0" cy="73.8" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="353.3" cy="66.8" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="396.7" cy="72.2" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="53.6" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<line x1="448.0" x2="458.0" y1="53.6" y2="53.6" stroke="#f47230" stroke-width="3"/>
+<text x="462.0" y="57.6" fill="#222">The other 21 towns</text>
+<line x1="448.0" x2="458.0" y1="152.3" y2="152.3" stroke="#257de0" stroke-width="3"/>
+<text x="462.0" y="156.3" fill="#222">Newark</text>
+<text x="50" y="322" fill="#777" font-size="11">US Census, 1930-2020. Town lines as they were each year.</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Carlito, Calibri, sans-serif" font-size="12">
+<rect width="560" height="330" fill="#fff"/>
+<text x="50" y="18" font-size="14" font-weight="700" fill="#222">Share of residents counted as white</text>
+<line x1="50" x2="440" y1="280.0" y2="280.0" stroke="#e5e5e5"/>
+<text x="44" y="284.0" text-anchor="end" fill="#666">0%</text>
+<line x1="50" x2="440" y1="218.5" y2="218.5" stroke="#e5e5e5"/>
+<text x="44" y="222.5" text-anchor="end" fill="#666">25%</text>
+<line x1="50" x2="440" y1="157.0" y2="157.0" stroke="#e5e5e5"/>
+<text x="44" y="161.0" text-anchor="end" fill="#666">50%</text>
+<line x1="50" x2="440" y1="95.5" y2="95.5" stroke="#e5e5e5"/>
+<text x="44" y="99.5" text-anchor="end" fill="#666">75%</text>
+<line x1="50" x2="440" y1="34.0" y2="34.0" stroke="#e5e5e5"/>
+<text x="44" y="38.0" text-anchor="end" fill="#666">100%</text>
+<text x="50.0" y="296" text-anchor="middle" fill="#666">1940</text>
+<text x="147.5" y="296" text-anchor="middle" fill="#666">1960</text>
+<text x="245.0" y="296" text-anchor="middle" fill="#666">1980</text>
+<text x="342.5" y="296" text-anchor="middle" fill="#666">2000</text>
+<text x="440.0" y="296" text-anchor="middle" fill="#666">2020</text>
+<line x1="123.1" x2="123.1" y1="34" y2="280" stroke="#bbb" stroke-dasharray="3 3"/>
+<text x="126.1" y="274" fill="#666" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Parkway</text>
+<line x1="181.6" x2="181.6" y1="34" y2="280" stroke="#bbb" stroke-dasharray="3 3"/>
+<text x="184.6" y="261" fill="#666" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1967</text>
+<line x1="210.9" x2="210.9" y1="34" y2="280" stroke="#bbb" stroke-dasharray="3 3"/>
+<text x="213.9" y="274" fill="#666" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">I-280</text>
+<line x1="230.4" x2="230.4" y1="34" y2="280" stroke="#bbb" stroke-dasharray="3 3"/>
+<text x="233.4" y="261" fill="#666" font-size="11" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">I-78</text>
+<polyline points="50.0,60.6 98.8,76.3 147.5,118.7 196.2,171.7 245.0,204.3 293.8,209.6 342.5,214.8 391.2,215.3 440.0,250.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="60.6" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="98.8" cy="76.3" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="147.5" cy="118.7" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="196.2" cy="171.7" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="245.0" cy="204.3" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="293.8" cy="209.6" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="342.5" cy="214.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="391.2" cy="215.3" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="250.2" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<polyline points="50.0,34.5 98.8,34.5 147.5,34.6 196.2,44.6 245.0,142.9 293.8,224.9 342.5,257.9 391.2,266.1 440.0,273.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="34.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="98.8" cy="34.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="147.5" cy="34.6" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="196.2" cy="44.6" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="245.0" cy="142.9" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="293.8" cy="224.9" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="342.5" cy="257.9" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="391.2" cy="266.1" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="273.8" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<polyline points="50.0,55.4 98.8,62.3 147.5,95.8 196.2,167.0 245.0,245.0 293.8,262.3 342.5,270.5 391.2,269.8 440.0,272.7" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="55.4" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="98.8" cy="62.3" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="147.5" cy="95.8" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="196.2" cy="167.0" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="245.0" cy="245.0" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="293.8" cy="262.3" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="342.5" cy="270.5" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="391.2" cy="269.8" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="272.7" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<polyline points="50.0,72.9 98.8,78.0 147.5,91.3 196.2,124.2 245.0,184.5 293.8,221.1 342.5,247.5 391.2,248.5 440.0,264.8" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="72.9" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="98.8" cy="78.0" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="147.5" cy="91.3" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="196.2" cy="124.2" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="245.0" cy="184.5" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="293.8" cy="221.1" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="342.5" cy="247.5" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="391.2" cy="248.5" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="264.8" r="4" fill="#f2a600" stroke="#fff" stroke-width="2"/>
+<polyline points="50.0,37.4 147.5,36.2 196.2,39.0 245.0,48.1 293.8,74.0 342.5,135.4 391.2,141.6 440.0,150.4" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="37.4" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="147.5" cy="36.2" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="196.2" cy="39.0" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="245.0" cy="48.1" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="293.8" cy="74.0" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="342.5" cy="135.4" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="391.2" cy="141.6" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="150.4" r="4" fill="#ee7fac" stroke="#fff" stroke-width="2"/>
+<polyline points="50.0,46.5 98.8,45.3 147.5,44.5 196.2,43.7 245.0,64.8 293.8,91.2 342.5,131.4 391.2,131.9 440.0,136.7" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50.0" cy="46.5" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="98.8" cy="45.3" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="147.5" cy="44.5" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="196.2" cy="43.7" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="245.0" cy="64.8" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="293.8" cy="91.2" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="342.5" cy="131.4" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="391.2" cy="131.9" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<circle cx="440.0" cy="136.7" r="4" fill="#008a17" stroke="#fff" stroke-width="2"/>
+<line x1="448.0" x2="458.0" y1="136.7" y2="136.7" stroke="#008a17" stroke-width="3"/>
+<text x="462.0" y="140.7" fill="#222">South Orange</text>
+<line x1="448.0" x2="458.0" y1="151.7" y2="151.7" stroke="#ee7fac" stroke-width="3"/>
+<text x="462.0" y="155.7" fill="#222">Maplewood</text>
+<line x1="448.0" x2="458.0" y1="250.2" y2="250.2" stroke="#257de0" stroke-width="3"/>
+<text x="462.0" y="254.2" fill="#222">Newark</text>
+<line x1="448.0" x2="458.0" y1="265.2" y2="265.2" stroke="#f2a600" stroke-width="3"/>
+<text x="462.0" y="269.2" fill="#222">Orange</text>
+<line x1="448.0" x2="458.0" y1="280.2" y2="280.2" stroke="#00b894" stroke-width="3"/>
+<text x="462.0" y="284.2" fill="#222">East Orange</text>
+<line x1="448.0" x2="458.0" y1="295.2" y2="295.2" stroke="#f47230" stroke-width="3"/>
+<text x="462.0" y="299.2" fill="#222">Irvington</text>
+<text x="50" y="322" fill="#777" font-size="11">Census 1940-2020. Maplewood 1950 not published (a township).</text>
+</svg>

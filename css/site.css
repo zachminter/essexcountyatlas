@@ -653,3 +653,61 @@ ml-scrollytelling .story-note {
 .map-note.wide-note { width: 23rem; max-width: 23rem; }
 @media (max-width: 640px) { .map-note.wide-note { width: auto; max-width: none; } }
 .decade-legend[hidden] { display: none; }
+
+/* ------------------------------------------------------ The story's parts --
+   Six links in the header (Home, Parts 1-4, Map library), and on each part
+   page a bar under the header that shows where the reader is. */
+.site-nav .part-num { color: #8a8a8a; margin-right: 0.15rem; }
+.part-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  height: 0.4rem;
+  background: #eee;
+}
+.part-bar a { flex: 1; border-right: 2px solid #fff; background: #d9d9d9; }
+.part-bar a.done { background: #9a9a9a; }
+.part-bar a[aria-current="page"] { background: #111; }
+.part-bar a:hover { background: #555; }
+
+/* Part 4: the facts list and Street View links at each border stop. */
+ml-scrollytelling .stop-type {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.45rem;
+  margin-right: 0.4rem;
+  vertical-align: 0.15rem;
+  border-radius: 0.2rem;
+}
+ml-scrollytelling .stop-facts { padding-left: 1.1rem; margin: 0.4rem 0; font-size: 0.9rem; }
+ml-scrollytelling .stop-facts li { margin: 0.15rem 0; }
+ml-scrollytelling .stop-sv { font-size: 0.9rem; }
+ml-scrollytelling .stop-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 0.4rem 0; }
+ml-scrollytelling .stop-table th, ml-scrollytelling .stop-table td {
+  padding: 0.2rem 0.3rem; border-bottom: 1px solid #e5e5e5; text-align: right;
+}
+ml-scrollytelling .stop-table th:first-child, ml-scrollytelling .stop-table td:first-child { text-align: left; }
+ml-scrollytelling .part-next {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.3rem;
+  background: #111;
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+ml-scrollytelling .go-deeper { font-size: 0.88rem; }
+
+/* Home page contents and the Map library. */
+.toc { list-style: none; padding: 0; }
+.toc li { margin: 0 0 1.1rem; }
+.toc .toc-part { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #777; }
+.toc a { font-size: 1.25rem; font-weight: 600; }
+.library-group { margin-top: 2rem; }
+.library-list { padding-left: 1.1rem; }
+.library-list li { margin: 0.35rem 0; }
+ml-scrollytelling .story-legend.one-col { grid-template-columns: 1fr; }

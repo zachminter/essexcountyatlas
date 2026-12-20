@@ -1,0 +1,29 @@
+{
+"type": "FeatureCollection",
+"name": "part1-founded-labels",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "town": "Caldwell", "year": 1892, "label": "Caldwell\n1892" }, "geometry": { "type": "Point", "coordinates": [ -74.275949460878252, 40.838895806154753 ] } },
+{ "type": "Feature", "properties": { "town": "Cedar Grove", "year": 1892, "label": "Cedar Grove\n1892" }, "geometry": { "type": "Point", "coordinates": [ -74.227158017917091, 40.857175927345622 ] } },
+{ "type": "Feature", "properties": { "town": "West Orange", "year": 1863, "label": "West Orange\n1863" }, "geometry": { "type": "Point", "coordinates": [ -74.255584248894181, 40.791503044318468 ] } },
+{ "type": "Feature", "properties": { "town": "South Orange", "year": 1869, "label": "South Orange\n1869" }, "geometry": { "type": "Point", "coordinates": [ -74.258827379420325, 40.749102206087251 ] } },
+{ "type": "Feature", "properties": { "town": "Orange", "year": 1806, "label": "Orange\n1806" }, "geometry": { "type": "Point", "coordinates": [ -74.231227468903512, 40.770910616996311 ] } },
+{ "type": "Feature", "properties": { "town": "East Orange", "year": 1863, "label": "East Orange\n1863" }, "geometry": { "type": "Point", "coordinates": [ -74.20648876325825, 40.766521364509224 ] } },
+{ "type": "Feature", "properties": { "town": "Essex Fells", "year": 1902, "label": "Essex Fells\n1902" }, "geometry": { "type": "Point", "coordinates": [ -74.280514201116446, 40.824621081898272 ] } },
+{ "type": "Feature", "properties": { "town": "Glen Ridge", "year": 1895, "label": "Glen Ridge\n1895" }, "geometry": { "type": "Point", "coordinates": [ -74.201859626607998, 40.807281273778067 ] } },
+{ "type": "Feature", "properties": { "town": "Irvington", "year": 1874, "label": "Irvington\n1874" }, "geometry": { "type": "Point", "coordinates": [ -74.232212209534993, 40.725922569107816 ] } },
+{ "type": "Feature", "properties": { "town": "Belleville", "year": 1839, "label": "Belleville\n1839" }, "geometry": { "type": "Point", "coordinates": [ -74.162219735031982, 40.792033477269165 ] } },
+{ "type": "Feature", "properties": { "town": "Bloomfield", "year": 1812, "label": "Bloomfield\n1812" }, "geometry": { "type": "Point", "coordinates": [ -74.185979306141022, 40.808510488683218 ] } },
+{ "type": "Feature", "properties": { "town": "Fairfield", "year": 1798, "label": "Fairfield\n1798" }, "geometry": { "type": "Point", "coordinates": [ -74.299775817330854, 40.877204047198539 ] } },
+{ "type": "Feature", "properties": { "town": "Livingston", "year": 1813, "label": "Livingston\n1813" }, "geometry": { "type": "Point", "coordinates": [ -74.328602315159742, 40.787634638678945 ] } },
+{ "type": "Feature", "properties": { "town": "Newark", "year": 1666, "label": "Newark\n1666" }, "geometry": { "type": "Point", "coordinates": [ -74.186627431595582, 40.734231834723438 ] } },
+{ "type": "Feature", "properties": { "town": "Roseland", "year": 1908, "label": "Roseland\n1908" }, "geometry": { "type": "Point", "coordinates": [ -74.311001487109294, 40.822692122825778 ] } },
+{ "type": "Feature", "properties": { "town": "Millburn", "year": 1857, "label": "Millburn\n1857" }, "geometry": { "type": "Point", "coordinates": [ -74.326226865290849, 40.737180081004418 ] } },
+{ "type": "Feature", "properties": { "town": "Verona", "year": 1907, "label": "Verona\n1907" }, "geometry": { "type": "Point", "coordinates": [ -74.241005013248923, 40.832091610191988 ] } },
+{ "type": "Feature", "properties": { "town": "Maplewood", "year": 1861, "label": "Maplewood\n1861" }, "geometry": { "type": "Point", "coordinates": [ -74.276687508575392, 40.736917093302594 ] } },
+{ "type": "Feature", "properties": { "town": "Montclair", "year": 1868, "label": "Montclair\n1868" }, "geometry": { "type": "Point", "coordinates": [ -74.212491303620595, 40.824575934021624 ] } },
+{ "type": "Feature", "properties": { "town": "North Caldwell", "year": 1898, "label": "North Caldwell\n1898" }, "geometry": { "type": "Point", "coordinates": [ -74.258192921591402, 40.859000206530951 ] } },
+{ "type": "Feature", "properties": { "town": "Nutley", "year": 1874, "label": "Nutley\n1874" }, "geometry": { "type": "Point", "coordinates": [ -74.154642113457612, 40.821707345582332 ] } },
+{ "type": "Feature", "properties": { "town": "West Caldwell", "year": 1904, "label": "West Caldwell\n1904" }, "geometry": { "type": "Point", "coordinates": [ -74.294064726403519, 40.848472690600104 ] } }
+]
+}
