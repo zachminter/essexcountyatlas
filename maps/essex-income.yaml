@@ -76,7 +76,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1940.geojson?v=20261202d"
+      url: "data/essex-income-1940.geojson?v=20261220s"
     layout:
       visibility: visible
     paint:
@@ -118,7 +118,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1950.geojson?v=20261202d"
+      url: "data/essex-income-1950.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -160,7 +160,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1960.geojson"
+      url: "data/essex-income-1960.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -210,7 +210,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1970.geojson"
+      url: "data/essex-income-1970.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -260,7 +260,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1980.geojson"
+      url: "data/essex-income-1980.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -310,7 +310,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1990.geojson"
+      url: "data/essex-income-1990.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -360,7 +360,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2000.geojson"
+      url: "data/essex-income-2000.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -410,7 +410,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2010.geojson"
+      url: "data/essex-income-2010.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -460,7 +460,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2020.geojson"
+      url: "data/essex-income-2020.geojson?v=20261220s"
     layout:
       visibility: none
     paint:

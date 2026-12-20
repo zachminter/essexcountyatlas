@@ -59,7 +59,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-tracts-1960.geojson"
+      url: "data/essex-tracts-1960.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -84,7 +84,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-tracts-1980.geojson"
+      url: "data/essex-tracts-1980.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -96,7 +96,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-tracts-2020.geojson"
+      url: "data/essex-tracts-2020.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -110,7 +110,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/story-majority.geojson?v=20261219a"
+      url: "data/story-majority.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -142,7 +142,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1970.geojson"
+      url: "data/essex-income-1970.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -171,7 +171,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2020.geojson"
+      url: "data/essex-income-2020.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -184,7 +184,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/story-springfield-tracts.geojson?v=20261219a"
+      url: "data/story-springfield-tracts.geojson?v=20261220s"
     layout:
       visibility: none
     paint:

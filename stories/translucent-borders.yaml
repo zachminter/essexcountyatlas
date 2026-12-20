@@ -30,7 +30,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/translucent-friends.geojson?v=20261220a"
+      url: "data/translucent-friends.geojson?v=20261220b"
     layout:
       visibility: none
     paint:
@@ -39,6 +39,10 @@ layers:
         - case
         - ["get", "origin"]
         - "#111111"
+        - ["!", ["has", "ties"]]
+        - "#cfcfcf"
+        - ["==", ["typeof", ["get", "ties"]], "null"]
+        - "#cfcfcf"
         - - step
           - ["get", "ties"]
           - "#d73027"
@@ -407,8 +411,9 @@ chapters:
         <li><span style="background:#fee08b"></span>about as expected</li>
         <li><span style="background:#fc8d59"></span>0.5&ndash;0.8&times;</li>
         <li><span style="background:#d73027"></span>under half</li>
+        <li><span style="background:#cfcfcf"></span>no figure</li>
       </ul>
-      <p class="story-note">Facebook users are not everyone, and ZIP codes
+      <p class="story-note">ZIP areas are trimmed to the town lines. Facebook users are not everyone, and ZIP codes
       do not follow town lines exactly.</p>
     center: [-74.25, 40.75]
     zoom: 11.6

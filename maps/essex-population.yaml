@@ -430,7 +430,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-1970.geojson?v=20261202d"
+      url: "data/essex-population-tracts-1970.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -473,7 +473,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-1980.geojson?v=20261202d"
+      url: "data/essex-population-tracts-1980.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -516,7 +516,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-1990.geojson?v=20261202d"
+      url: "data/essex-population-tracts-1990.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -559,7 +559,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-2000.geojson?v=20261202d"
+      url: "data/essex-population-tracts-2000.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -602,7 +602,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-2010.geojson?v=20261202d"
+      url: "data/essex-population-tracts-2010.geojson?v=20261220s"
     layout:
       visibility: none
     paint:
@@ -645,7 +645,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-2020.geojson?v=20261202d"
+      url: "data/essex-population-tracts-2020.geojson?v=20261220s"
     layout:
       visibility: none
     paint:

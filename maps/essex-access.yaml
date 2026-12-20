@@ -44,7 +44,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-access-bg.geojson?v=20261220a"
+      url: "data/essex-access-bg.geojson?v=20261220s"
     paint:
       fill-color:
         - step
