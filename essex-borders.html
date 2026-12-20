@@ -5,7 +5,7 @@
   <!-- Without this line, phones lay the page out at desktop width and the map looks tiny. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Borders and connectivity | Essex County Atlas</title>
-  <meta name="description" content="How connected Essex County is: walking detours across town borders, along every street, and across highways, and how highways split each town">
+  <meta name="description" content="How connected Essex County is: walking detours across town borders, along every street, and across highways, how highways split each town, and which open borders divide unequal tax bases">
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
@@ -43,12 +43,12 @@
 
   <main>
     <!--
-      The map is maps/essex-borders.yaml. The view buttons switch between four
+      The map is maps/essex-borders.yaml. The view buttons switch between
       sets of layers (VIEWS in the script below); in the "Town borders" view the
       measure buttons recolour the border lines and "Show test pairs" turns on
       the sample-line layer.
     -->
-    <ml-map src="maps/essex-borders.yaml?v=20261211e" class="full-page-map">
+    <ml-map src="maps/essex-borders.yaml?v=20261219a" class="full-page-map">
       <div slot="top-left" class="decade-panel">
         <h1>How connected are Essex County&rsquo;s towns?</h1>
         <div class="view-buttons" id="view-buttons" role="group" aria-label="Map view">
@@ -61,6 +61,7 @@
           <button type="button" data-view="commute">Commuting barriers</button>
           <button type="button" data-view="flows">Where residents work</button>
           <button type="button" data-view="friends">Facebook friendships</button>
+          <button type="button" data-view="translucent">Translucent borders</button>
         </div>
         <div class="view-buttons" id="route-buttons" role="group" aria-label="Walking tool">
           <button type="button" data-mode="route">Route A &rarr; B</button>
@@ -94,6 +95,9 @@
           <i>PNAS</i> 2025. Population: 2020 Census blocks. Greenness: USDA NAIP
           aerial imagery, 2025. Commutes: Census LEHD LODES 8, 2024 (jobs in New
           Jersey only). Friendships: Meta Social Connectedness Index, ZIP codes.
+          Fiscal: NJ Division of Taxation, Table of Equalized Valuations and tax
+          rates 2025; NJ DOE Taxpayers&rsquo; Guide to Education Spending 2026
+          (2024&ndash;25); Census ACS 2020&ndash;24 via IPUMS NHGIS.
           Town boundaries: Census TIGER 2023.
         </p>
       </div>
@@ -139,12 +143,13 @@
       },
     };
 
-    // The four views: which layers each shows, its note and legend.
+    // The views: which layers each shows, its note and legend.
     const HWY_COLOR = steps("detour", DETOUR, [1.3, 1.5, 2, 3]);
     const ALL = ["border-line", "border-low", "crossing-point", "sample-line", "street-line",
                  "hwy-line", "hwy-low", "town-fill", "route-line", "route-straight", "route-cross",
                  "route-point", "walk-line", "walk-circle", "route-hwy",
-                 "commute-line", "tract-fill", "tract-line", "tract-sel", "flow-line", "zip-fill", "zip-line", "zip-sel"];
+                 "commute-line", "tract-fill", "tract-line", "tract-sel", "flow-line", "zip-fill", "zip-line", "zip-sel",
+                 "fiscal-fill", "fiscal-line"];
 
     // ---- Commutes (LODES) and friendships (Facebook SCI) -----------------------
     // barrier = (expected - actual) / actual commutes crossing the line: positive = fewer than expected
@@ -161,6 +166,13 @@
     const FRIENDS = [["#d73027", "Under half the friendships distance predicts"], ["#fc8d59", "0.5–0.8×"],
                      ["#fee08b", "0.8–1.25×: about as expected"], ["#91cf60", "1.25–2×"],
                      ["#1a9850", "Over twice what distance predicts"], ["#111", "The ZIP code you picked"]];
+    // Translucent borders: line colours by quadrant, town fill by taxable
+    // property per resident. Same colours in maps/essex-borders.yaml.
+    const QUADRANT = [["#7b3294", "Translucent: open (detour under 1.5), fiscal gap 1.5× or more"],
+                      ["#d73027", "Closed and unequal"], ["#1a9850", "Open and similar"],
+                      ["#8c8c8c", "Closed and similar"], ["#bdbdbd", "Openness not measured"]];
+    const EV_PC = [["#f1eef6", "Under $125,000 of property per resident"], ["#d0d1e6", "$125,000–200,000"],
+                   ["#a6bddb", "$200,000–300,000"], ["#74a9cf", "$300,000–450,000"], ["#2b8cbe", "$450,000 or more"]];
     let tracts = null, flows = null, selTract = null, zipsData = null, sciTies = null, selZip = null;
     const ROUTE_NOTES = {
       route: "Click a starting point on the map, then a destination. The blue line is the shortest walk on the street and path network; the dashed line is the straight line. Red dots mark where the walk crosses a highway (bridge, underpass or crosswalk).",
@@ -221,6 +233,16 @@
         info: `<p><b>Town lines show up in friendships.</b> Comparing all 435 pairs of Essex ZIP codes, with distance and each ZIP code&rsquo;s overall Facebook use held fixed: ZIP codes in the same town have 2.8&times; the friendships, and each town border between them goes with 13% fewer. Once overall use is held fixed, highways show no extra effect (+13% per highway, borderline).</p>
           <p>Next-door pairs: Maplewood&ndash;South Orange 7.8&times; what distance predicts, Maplewood&ndash;Irvington 0.7&times;; Glen Ridge&ndash;Montclair 5.4&times;, Glen Ridge&ndash;East Orange 0.45&times;.</p>
           <p class="route-hint">The index is for ZIP codes, so it cannot see differences inside them. Facebook users are not everyone.</p>`,
+      },
+      translucent: {
+        layers: ["fiscal-fill", "fiscal-line"],
+        note: "A translucent border is easy to cross on foot but separates towns with very different tax bases. Each border is placed on a 2&times;2: walking detour (open = under 1.5, as on the Town borders view) against the fiscal gap, the richer side&rsquo;s taxable property per resident divided by the poorer side&rsquo;s (big = 1.5&times; or more). Towns are shaded by taxable property per resident. Hover a line or town for its numbers.",
+        legend: [...QUADRANT, ...EV_PC],
+        info: `<p><b>12 of the 67 measured borders are translucent.</b> The sharpest: East Orange&ndash;Glen Ridge (Glen Ridge has 4.5&times; the property per resident, detour 1.33), Orange&ndash;South Orange (3.2&times;), Maplewood&ndash;Millburn (2.6&times;), Orange&ndash;West Orange (2.5&times;), Bloomfield&ndash;Glen Ridge (2.4&times;).</p>
+          <p>Just past the open line, with gaps of 2.3&ndash;3.1&times;: Irvington&ndash;Maplewood (detour 1.61), Newark&ndash;South Orange (1.59), Newark&ndash;Maplewood (1.67), Irvington&ndash;Union (1.57). Bigger fiscal gaps do not come with more closed borders (correlation &minus;0.22).</p>
+          <p>State aid hides most of the gap in school spending: Orange spends $35,700 per pupil and West Orange $37,700, but only $3,200 of Orange&rsquo;s comes from local taxes against $23,700 of West Orange&rsquo;s.</p>
+          <p><a href="images/translucent-2x2.png" target="_blank" rel="noopener">Open the 2&times;2 chart</a>. This view uses walking detour alone. The <a href="essex-fiscal.html">Fiscal gap</a> page builds a fuller 2&times;2, adding commuting to what crosses a border and income, schools and tree canopy to what stays, and follows the gaps from 1950 to 2026.</p>
+          <p class="route-hint">Taxable property includes businesses, so towns with offices and malls (Fairfield, East Hanover) rank high. Incomes over $250,000 are reported as $250,000+. Towns that share a school district (South Orange&ndash;Maplewood, Caldwell&ndash;West Caldwell) show the same school figures.</p>`,
       },
     };
 

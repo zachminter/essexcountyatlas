@@ -8,7 +8,9 @@
 # share of the US median (data/essex-income-YYYY.geojson), HOLC grades
 # (data/essex-redlining.geojson), dated highways
 # (data/essex-roads-opened.geojson). The charts (images/story-*.svg) and
-# data/story-majority.geojson come from atlas/HistoryStory/build_story_data.py.
+# data/story-majority.geojson come from atlas/HistoryStory/build_story_data.py;
+# home values, vacancy and the Springfield Avenue layers and chart from
+# atlas/HistoryStory/build_story_housing.py.
 type: scrollytelling
 id: irvington-maplewood
 theme: light
@@ -177,6 +179,19 @@ layers:
       fill-opacity: 0.85
       fill-outline-color: "rgba(120,120,120,0.35)"
 
+  # Springfield Avenue: tracts within a quarter mile, by town.
+  - id: sfave-tracts
+    type: line
+    source:
+      type: geojson
+      url: "data/story-springfield-tracts.geojson?v=20261219a"
+    layout:
+      visibility: none
+    paint:
+      line-color: "#7a1fa2"
+      line-width: 2
+      line-dasharray: [2, 1.5]
+
   # ---- Water, town lines ----------------------------------------------------
   - id: essex-water-cover
     type: fill
@@ -268,6 +283,18 @@ layers:
       line-color: "#222222"
       line-width: ["case", ["==", ["get", "kind"], "ramp"], 1.2, 3]
 
+  - id: sfave
+    type: line
+    source:
+      type: geojson
+      url: "data/story-springfield-ave.geojson?v=20261219a"
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#7a1fa2"
+      line-width: 4.5
+
   # ---- Town names -----------------------------------------------------------
   - id: town-names
     type: symbol
@@ -335,8 +362,10 @@ chapters:
     title: "1940–1960: both towns almost all white"
     description: >-
       <p>The census counted Irvington as 99.8% white in 1940, 1950 and 1960.
-      Maplewood was 98.6% white in 1940 and 99.1% in 1960. (The 1950 census
-      did not publish race figures for Maplewood.)</p>
+      Maplewood was 98.6% white in 1940 and 99.1% in 1960. The 1950 census
+      published detailed figures only for incorporated towns and cities, not
+      townships, so for Maplewood (then a township) it gives just the total
+      population: 25,201.</p>
       <p>Darker blue means a higher share of white residents. In 1960 the
       darker blue ran across both towns; the lighter tracts were in Newark, to
       the east.</p>
@@ -480,23 +509,109 @@ chapters:
       show: [income-2020, hw-1977]
       hide: [income-1970]
 
-  - id: next
-    title: "Still to add"
+  - id: home-value
+    title: "Home values: the gap grows"
     description: >-
-      <p>Home values and vacant land by decade, from the census housing
-      tables, and a 1950 source for Maplewood.</p>
-      <p>The highways chapter of this site has every opening date, year by year:
-      <a href="essex-highways.html">Highways</a>.</p>
+      <p>In 1960 a typical owner-occupied home in Maplewood was worth 1.45
+      times one in Irvington. The gap widened in nearly every decade after:
+      1.8 times in 1980, 2.0 in 2010 and 2.6 in 2020.</p>
+      <p>Both towns rise and fall with the New Jersey housing market (the
+      late-1980s boom, the 2008 crash). Maplewood rose further each time.
+      In 2020 Irvington's homes were worth less than the US median.</p>
+      <p class="story-note">Each census's median value as a share of that
+      year's US median. 1960 and 1970 are estimated from value brackets.</p>
+    image: "images/story-home-value.svg?v=20261219a"
+    center: [-74.251, 40.733]
+    zoom: 12.5
+    alignment: left
+    layers:
+      show: [income-2020, hw-1977]
+      hide: [race-1960, sfave, sfave-tracts]
+
+  - id: vacancy
+    title: "Empty homes, beside the highways most"
+    description: >-
+      <p>In 1960 and 1970 both towns had almost no empty homes: about
+      1&nbsp;percent. From 1980 vacancy in Irvington climbed, to 13% in 2010
+      after the foreclosure crisis and 9% in 2020. Maplewood stayed under
+      5%.</p>
+      <p>Inside Irvington, tracts along the Parkway and I-78 have had more
+      empty homes than the rest of the town in every census since 1990:
+      10.4% against 8.1% in 2020.</p>
+      <p class="story-note">Vacant units include homes for sale or rent and
+      homes held off the market.</p>
+    image: "images/story-vacancy.svg?v=20261219a"
+    center: [-74.245, 40.725]
+    zoom: 12.6
+    alignment: left
+    layers:
+      show: [income-2020, hw-1977, glow-parkway, glow-i78]
+      hide: [race-1960, sfave, sfave-tracts]
+
+  - id: springfield-1960
+    title: "Springfield Avenue: one street, three towns"
+    description: >-
+      <p>Springfield Avenue is not a highway. It is the old main road west
+      from downtown Newark: 2.1 miles in Newark, 1.9 in Irvington, 1.5 in
+      Maplewood. It crosses both borders in this story.</p>
+      <p>In 1960 the Newark stretch was already different from the rest of
+      Newark: the tracts within a quarter mile of the avenue were 35% white,
+      against 71% in the rest of the city. In Irvington and Maplewood the
+      avenue's tracts were 99% white, like the rest of each town.</p>
+      <p>In July 1967 much of the damage of the Newark uprising was along
+      Springfield Avenue. By 1970 the Newark tracts along it were 10% white,
+      and 9% of their homes stood empty, twice the rate in the rest of
+      Newark. By 1990 it was 18%.</p>
+      <p class="story-note">Purple: the avenue and the tracts mostly within
+      a quarter mile of it. Map: percent white, 1960.</p>
+    center: [-74.235, 40.735]
+    zoom: 12.1
+    alignment: left
+    layers:
+      show: [race-1960, sfave, sfave-tracts, hw-1956]
+      hide: [income-2020, hw-1977, glow-parkway, glow-i78]
+
+  - id: springfield-2020
+    title: "Springfield Avenue today"
+    description: >-
+      <p>In 2020 the avenue's tracts earned less than the rest of their town in
+      all three towns: 0.51 against 0.61 times the US median in Newark, 0.61
+      against 0.77 in Irvington, 1.9 against 2.8 in Maplewood.</p>
+      <p>In Maplewood the avenue is where the town is most mixed: its tracts
+      are 35% white, against 63% in the rest of Maplewood. Its tree canopy
+      covers 25% of the land, about half the 47% of Maplewood as a whole.</p>
+      <p>More households along the avenue have no car: 38% in Newark
+      (34% citywide) and 30% in Irvington (25%).</p>
+    image: "images/story-springfield.svg?v=20261219a"
+    center: [-74.235, 40.735]
+    zoom: 12.1
+    alignment: left
+    layers:
+      show: [income-2020, sfave, sfave-tracts, hw-1977]
+      hide: [race-1960, hw-1956]
+
+  - id: next
+    title: "More on this site"
+    description: >-
+      <p>Inside Irvington, incomes along the highways compared with the rest
+      of the town (chart).</p>
+      <p>Every highway opening date, year by year:
+      <a href="essex-highways.html">Highways</a>. The border between the two
+      towns and the money behind it:
+      <a href="essex-fiscal.html">Fiscal gap</a> and
+      <a href="essex-borders.html">Borders</a>.</p>
     image: "images/story-irv-income.svg"
     center: [-74.251, 40.733]
     zoom: 12.5
     alignment: left
     layers:
       show: [income-2020, hw-1977]
+      hide: [sfave, sfave-tracts]
 
 footer: >-
   <p>Data: US Census 1940–2020 (printed volumes for 1940 and 1950; NHGIS
-  tracts from 1960). HOLC grades: the 1930s HOLC maps of Newark and Essex County. Highways: the atlas's
+  tracts from 1960, including housing tables; ACS 2006–10 and 2016–20). Car-free households: ACS 2020–24.
+  Tree canopy: Meta high-resolution canopy height. HOLC grades: the 1930s HOLC maps of Newark and Essex County. Highways: the atlas's
   selection from the NJ Road Centerline (NJOGIS), dated from the
   <i>New York Times</i>, AARoads, NYCRoads and published histories. Basemap:
   OpenFreeMap, © OpenStreetMap contributors.</p>

@@ -89,6 +89,47 @@ layers:
           - p:
               - property: street_text
 
+  # "Translucent borders" view: Essex towns and their neighbours shaded by
+  # taxable property per resident (NJ Table of Equalized Valuations 2025 /
+  # ACS 2020-24 population). From BorderConnectivity/fiscal_gap.py and
+  # export_fiscal_for_site.py. Keep the colours in step with essex-borders.html.
+  - id: fiscal-fill
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-fiscal-towns.geojson?v=20261219a"
+    layout:
+      visibility: none
+    paint:
+      fill-color:
+        - step
+        - [get, ev_pc]
+        - "#f1eef6"      # under $125,000 per resident
+        - 125000
+        - "#d0d1e6"
+        - 200000
+        - "#a6bddb"
+        - 300000
+        - "#74a9cf"
+        - 450000
+        - "#2b8cbe"      # $450,000 or more
+      fill-opacity: 0.85
+      fill-outline-color: "#ffffff"
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: value_text
+          - p:
+              - property: tax_text
+          - p:
+              - property: income_text
+          - p:
+              - property: school_text
+
   # Essex County's 22 municipal borders, thin grey under the coloured ones.
   - id: municipalities-line
     type: line
@@ -243,6 +284,61 @@ layers:
               - property: crossing_text
           - p:
               - property: barrier_text
+
+  # "Translucent borders" view: each border coloured by its place on the 2x2
+  # of walking detour (open under 1.5) against fiscal gap (big at 1.5x or more
+  # taxable property per resident). Translucent borders are drawn widest.
+  - id: fiscal-line
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-borders-fiscal.geojson?v=20261219a"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - match
+        - [get, quadrant]
+        - translucent
+        - "#7b3294"
+        - "closed, unequal"
+        - "#d73027"
+        - "open, similar"
+        - "#1a9850"
+        - "closed, similar"
+        - "#8c8c8c"
+        - "#bdbdbd"      # not measured
+      line-width:
+        - interpolate
+        - [linear]
+        - [zoom]
+        - 9
+        - ["match", ["get", "quadrant"], "translucent", 5, "not measured", 1.5, 3]
+        - 14
+        - ["match", ["get", "quadrant"], "translucent", 13, "not measured", 4, 8]
+      line-opacity: 0.95
+    interactive:
+      hover:
+        cursor: pointer
+        popup:
+          - strong:
+              - property: label
+          - p:
+              - property: quadrant_text
+          - p:
+              - property: gap_text
+          - p:
+              - property: detour_text
+          - p:
+              - property: value_text
+          - p:
+              - property: bill_text
+          - p:
+              - property: income_text
+          - p:
+              - property: school_text
 
   # "Highway crossings" view: each ~400 m piece of motorway coloured by the
   # walking detour to get across it (grey dashes: too few streets to measure).
