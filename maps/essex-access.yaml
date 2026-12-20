@@ -29,11 +29,22 @@ controls:
     position: top-right
 
 layers:
+  # Land with no block group shown (the port and airport, under 30
+  # households), so it reads as part of Newark rather than an empty outline.
+  - id: land-base
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-municipalities-land.geojson?v=20261220a"
+    paint:
+      fill-color: "#e4e4e4"
+      fill-opacity: 0.9
+
   - id: bg-fill
     type: fill
     source:
       type: geojson
-      url: "data/essex-access-bg.geojson?v=20261219b"
+      url: "data/essex-access-bg.geojson?v=20261220a"
     paint:
       fill-color:
         - step
@@ -84,7 +95,8 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson"
+      # Clipped to the shoreline, so no lines run out into Newark Bay.
+      url: "data/essex-municipalities-land.geojson?v=20261220a"
     paint:
       line-color: "#333333"
       line-width: 1

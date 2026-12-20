@@ -26,6 +26,7 @@
       <nav class="site-nav">
         <a href="essex-county.html">Essex County</a>
         <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-translucent.html">Translucent borders</a>
         <a href="essex-race.html">Race by decade</a>
         <a href="essex-education.html">Education by decade</a>
         <a href="essex-income.html">Income by decade</a>
@@ -47,7 +48,7 @@
       atlas/Access/walk_access.py (output/access_towns.csv, access_bg.gpkg,
       access_pairs.csv and access_log.txt).
     -->
-    <ml-map src="maps/essex-access.yaml?v=20261219b" class="full-page-map">
+    <ml-map src="maps/essex-access.yaml?v=20261220b" class="full-page-map">
       <div slot="top-left" class="map-note barrier-note">
         <strong>Car access and walking access</strong>
         <div class="view-buttons" id="access-views">
@@ -84,6 +85,7 @@
             <li><span style="background:#bcbddc"></span>10&ndash;20%</li>
             <li><span style="background:#dadaeb"></span>5&ndash;10%</li>
             <li><span style="background:#f2f0f7"></span>under 5%</li>
+            <li><span style="background:#e4e4e4"></span>port and airport (few residents)</li>
           </ul>
         </section>
 
@@ -131,12 +133,12 @@
 
         <section data-for="across" hidden>
           <p>Block groups whose nearest <span class="kind-name">library</span>
-          is in another town, coloured by whether that town is richer or poorer
-          (median household income 25% higher or lower). Dashed: borders with a
-          wealthier town.</p>
+          is in another town, coloured by whether that town has a higher or lower
+          income (median household income 25% higher or lower). Dashed: borders
+          with a higher-income town.</p>
           <p>When the nearest library is over the line, it is more often in a
-          richer town: 15,400 households (2,500 without a car) against 13,800
-          (1,100) for a poorer one. Examples:</p>
+          higher-income town: 15,400 households (2,500 without a car) against
+          13,800 (1,100) for a lower-income one. Examples:</p>
           <ul class="canopy-list">
             <li><b>Irvington beside Maplewood</b>: 2,000 households (460 without
             a car) are nearer Maplewood's library than Irvington's, 20 minutes
@@ -151,9 +153,9 @@
           residents or cost more for everyone else. The walk is short; the
           border is in the rules.</p>
           <ul class="decade-legend">
-            <li><span style="background:#7c3aed"></span>nearest is in a richer town</li>
+            <li><span style="background:#7c3aed"></span>nearest is in a higher-income town</li>
             <li><span style="background:#bdbdbd"></span>in a town of similar income</li>
-            <li><span style="background:#e08214"></span>in a poorer town</li>
+            <li><span style="background:#e08214"></span>in a lower-income town</li>
           </ul>
         </section>
 

@@ -26,6 +26,7 @@
       <nav class="site-nav">
         <a href="essex-county.html">Essex County</a>
         <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-translucent.html">Translucent borders</a>
         <a href="essex-race.html">Race by decade</a>
         <a href="essex-education.html">Education by decade</a>
         <a href="essex-income.html">Income by decade</a>
@@ -48,7 +49,7 @@
       canopy_towns.csv) and canopy_years.py (canopy_border_years.csv,
       canopy_town_years.csv).
     -->
-    <ml-map src="maps/essex-canopy.yaml?v=20261219b" class="full-page-map">
+    <ml-map src="maps/essex-canopy.yaml?v=20261220a" class="full-page-map">
       <div slot="top-left" class="map-note barrier-note">
         <strong>Tree canopy across town borders</strong>
         <div class="view-buttons three" id="canopy-views">
@@ -85,9 +86,9 @@
           <p>Neighbours can be far apart: Irvington 18% next to Maplewood 47%,
           East Orange 21% next to Glen Ridge 38% and South Orange 42%, Newark
           9% next to South Orange.</p>
-          <p>Near the shared border (diamonds) the wealthier town is usually
+          <p>Near the shared border (diamonds) the higher-income town is usually
           less shady than it is as a whole: Maplewood 24% beside Irvington,
-          South Orange 33% beside Newark. On the poorer side it varies. Newark
+          South Orange 33% beside Newark. On the lower-income side it varies. Newark
           (23% vs 9%) and Orange (40% vs 22%) are much shadier at the edge
           than in their middle, and so is East Orange beside Glen Ridge (36% vs
           21%). Irvington (15% vs 18%), Belleville, and East Orange beside
@@ -108,13 +109,13 @@
           <p>Canopy outside parks, on a 200&nbsp;m grid, with the highways in
           black and, dashed purple, the borders where the town next door earns
           at least 25% more.</p>
-          <p><b>Away from a wealthier neighbour</b>, canopy falls in the inner
+          <p><b>Away from a higher-income neighbour</b>, canopy falls in the inner
           towns: Newark from 16% near South Orange, Maplewood, Bloomfield and
           Belleville to 5% deep in the city; East Orange from 28% to 15%;
           Bloomfield from 29% to 17%; Orange from 23% to 15%. Maplewood falls
           too, from 44% near Millburn to 28% on its Irvington side. Irvington
           stays at 14&ndash;22% throughout.</p>
-          <img src="images/canopy-gradient-rich.svg?v=20261219b" alt="Line chart of tree canopy by distance from the border with a wealthier town, for Maplewood, Bloomfield, East Orange, Orange, Irvington and Newark" class="panel-chart">
+          <img src="images/canopy-gradient-rich.svg?v=20261220a" alt="Line chart of tree canopy by distance from the border with a higher-income town, for Maplewood, Bloomfield, East Orange, Orange, Irvington and Newark" class="panel-chart">
           <p><b>Near highways</b> it is lower: Newark 6% within 250&nbsp;m of a
           highway vs 11% beyond 1&nbsp;km, Orange 10&ndash;13% vs 30%, East
           Orange 16% vs 25%, Millburn 33% vs 54%. Irvington, Bloomfield and
@@ -122,7 +123,7 @@
           <img src="images/canopy-gradient-highway.svg?v=20261219a" alt="Line chart of tree canopy by distance from the nearest highway, for Millburn, Livingston, East Orange, Orange, Irvington and Newark" class="panel-chart">
           <p>Comparing places inside the same town (Newark, East Orange, Orange,
           Irvington, Bloomfield, Belleville), with both effects together: within
-          500&nbsp;m of a wealthier neighbour, <b>+8 points</b> of canopy
+          500&nbsp;m of a higher-income neighbour, <b>+8 points</b> of canopy
           (95% range +5 to +10) compared with more than 1.5&nbsp;km away; within
           250&nbsp;m of a highway, <b>&minus;3 points</b> (&minus;6 to &minus;1)
           compared with more than 1&nbsp;km away.</p>
@@ -143,7 +144,7 @@
         2018&ndash;2020), trees 3&nbsp;m or taller. Over time: US Forest
         Service NLCD Tree Canopy Cover, 30&nbsp;m, yearly 1985&ndash;2025.
         Open water is left out; "outside parks" also leaves out parks,
-        cemeteries, golf courses and woods (OpenStreetMap). Wealthier: median
+        cemeteries, golf courses and woods (OpenStreetMap). Higher-income: median
         household income, ACS 2020&ndash;24. Hover the map for numbers.</p>
       </div>
     </ml-map>

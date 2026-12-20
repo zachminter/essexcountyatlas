@@ -2,7 +2,7 @@
 <rect width="320" height="310" fill="#fff"/>
 <text x="0" y="14" font-size="13" font-weight="700" fill="#222222">What crosses, what stays</text>
 <text x="0" y="29" fill="#666666">Each dot is one border between two Essex towns.</text>
-<text x="0" y="42" fill="#666666">Up: what stays apart (typical gap, richer ÷ poorer).</text>
+<text x="0" y="42" fill="#666666">Up: what stays apart (typical gap, higher-value ÷ lower-value side).</text>
 <line x1="34" x2="310" y1="274.0" y2="274.0" stroke="#e5e5e5"/>
 <text x="29" y="278.0" text-anchor="end" fill="#666666">1×</text>
 <line x1="34" x2="310" y1="215.2" y2="215.2" stroke="#e5e5e5"/>

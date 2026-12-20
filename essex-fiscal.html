@@ -26,6 +26,7 @@
       <nav class="site-nav">
         <a href="essex-county.html">Essex County</a>
         <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-translucent.html">Translucent borders</a>
         <a href="essex-race.html">Race by decade</a>
         <a href="essex-education.html">Education by decade</a>
         <a href="essex-income.html">Income by decade</a>
@@ -47,7 +48,7 @@
       atlas/BorderConnectivity/fiscal_over_time.py (output/fiscal_years_towns.csv,
       fiscal_years_borders.csv, border_ledger.csv, fiscal_years_log.txt).
     -->
-    <ml-map src="maps/essex-fiscal.yaml?v=20261219a" class="full-page-map">
+    <ml-map src="maps/essex-fiscal.yaml?v=20261220a" class="full-page-map">
       <div slot="top-left" class="map-note barrier-note wide-note">
         <strong>The fiscal gap across town borders</strong>
         <div class="view-buttons three" id="fiscal-views">
@@ -62,7 +63,7 @@
 
         <section data-for="value">
           <p>Each border between two Essex towns, coloured by how much more
-          taxable property there is per resident on the richer side. Drag the
+          taxable property there is per resident on the higher-value side. Drag the
           slider to see each year.</p>
           <ul class="canopy-list">
             <li><b>East Orange | Glen Ridge</b> has the widest gap in 19 of the
@@ -76,8 +77,8 @@
           values in the inner towns rose fast (Irvington's more than doubled
           from 2020 to 2026). Across all 48 borders the typical gap was
           1.7&times; in 2004 and 1.5&times; in 2026.</p>
-          <img src="images/fiscal-value-gap.svg?v=20261219b" alt="Line chart of the property value gap from 2004 to 2026 for four borders: East Orange and Glen Ridge, Irvington and Maplewood, Newark and South Orange, Maplewood and Millburn" class="panel-chart">
-          <p>The poorer side usually also pays a higher tax rate on what it
+          <img src="images/fiscal-value-gap.svg?v=20261220a" alt="Line chart of the property value gap from 2004 to 2026 for four borders: East Orange and Glen Ridge, Irvington and Maplewood, Newark and South Orange, Maplewood and Millburn" class="panel-chart">
+          <p>The lower-value side usually also pays a higher tax rate on what it
           has: Irvington's effective rate is 20% above Maplewood's, East
           Orange's 28% above Glen Ridge's. Newark is the exception, with a
           rate about a quarter lower than South Orange's or Maplewood's.</p>
@@ -98,7 +99,7 @@
             <li><b>Maplewood | Millburn</b> stayed between 1.3&times; and
             1.8&times; throughout.</li>
           </ul>
-          <img src="images/fiscal-income-gap.svg?v=20261219b" alt="Line chart of the income gap by census decade from 1950 to 2020 for four borders: East Orange and Glen Ridge, Irvington and Maplewood, Newark and South Orange, Maplewood and Millburn" class="panel-chart">
+          <img src="images/fiscal-income-gap.svg?v=20261220a" alt="Line chart of the income gap by census decade from 1950 to 2020 for four borders: East Orange and Glen Ridge, Irvington and Maplewood, Newark and South Orange, Maplewood and Millburn" class="panel-chart">
         </section>
 
         <section data-for="ledger" hidden>
@@ -110,7 +111,7 @@
           share of the level with no border. <b>Stays</b>: property value per
           resident, locally raised school money per pupil, median income and
           tree canopy, as the typical gap between the two sides.</p>
-          <img src="images/fiscal-crosses-stays.svg?v=20261219c" alt="Scatter chart of 48 Essex borders: how freely people cross against how far apart the two sides are. Fourteen are translucent, crossed freely with large gaps." class="panel-chart">
+          <img src="images/fiscal-crosses-stays.svg?v=20261220a" alt="Scatter chart of 48 Essex borders: how freely people cross against how far apart the two sides are. Fourteen are translucent, crossed freely with large gaps." class="panel-chart">
           <p>The two are unrelated (correlation 0.08). <b>14 borders are
           translucent</b>: people cross as freely as anywhere, yet the gaps
           stay. Irvington | Maplewood: walking 98%, commuting 101%; property
@@ -120,9 +121,9 @@
           <p><b>5 are walled and unequal</b>: fewer people cross <i>and</i>
           the gaps are large, among them East Orange | Glen Ridge (80%) and
           Newark | South Orange (86%).</p>
-          <p>Some money does cross, through the state: on the poorer side of
+          <p>Some money does cross, through the state: on the lower-value side of
           the inner borders 83&ndash;87% of school revenue is state aid,
-          against about 25% on the richer side.</p>
+          against about 25% on the higher-value side.</p>
           <ul class="decade-legend">
             <li><span style="background:#6a4ce2"></span>translucent</li>
             <li><span style="background:#f47230"></span>walled and unequal</li>
@@ -132,7 +133,7 @@
         </section>
 
         <ul class="decade-legend" id="gap-legend">
-          <li><span style="background:#980043"></span>3&times;+ richer side</li>
+          <li><span style="background:#980043"></span>3&times;+ higher-value side</li>
           <li><span style="background:#df65b0"></span>2&ndash;3&times;</li>
           <li><span style="background:#c994c7"></span>1.5&ndash;2&times;</li>
           <li><span style="background:#d4b9da"></span>1.25&ndash;1.5&times;</li>
@@ -144,8 +145,8 @@
         Internet Archive), divided by Census population estimates. Tax rates:
         NJ Division of Taxation, effective rates 2025. Income: census tracts
         1960&ndash;2020 and the 1950 town table, as a share of the US median.
-        The richer side is the one with more property value per resident in
-        2025. Walking: the Borders vs highways page; commuting: LODES 2024;
+        The higher-value side is the one with more property value per
+        resident in 2025. Walking: the Borders vs highways page; commuting: LODES 2024;
         school money and state aid: NJ DOE Taxpayers' Guide 2026; canopy: the
         Tree canopy page. This describes the gaps; it does not show what
         caused them. Hover a border for its numbers.</p>

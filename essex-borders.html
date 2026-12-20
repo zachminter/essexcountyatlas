@@ -26,6 +26,7 @@
       <nav class="site-nav">
         <a href="essex-county.html">Essex County</a>
         <a href="essex-story.html">Irvington &amp; Maplewood</a>
+        <a href="essex-translucent.html">Translucent borders</a>
         <a href="essex-race.html">Race by decade</a>
         <a href="essex-education.html">Education by decade</a>
         <a href="essex-income.html">Income by decade</a>
@@ -325,9 +326,17 @@
       if (map.getLayer("border-line")) map.setPaintProperty("border-line", "line-color", MEASURES[measure].color);
       if (map.getLayer("street-line") && STREET_COLOR[view]) map.setPaintProperty("street-line", "line-color", STREET_COLOR[view]);
       if (map.getLayer("hwy-line")) {
-        map.setPaintProperty("hwy-line", "line-color", v.hwyDark ? "#3a3a3a" : HWY_COLOR);
-        map.setPaintProperty("hwy-line", "line-opacity", v.hwyDark ? 0.75 : 1);
-        map.setPaintProperty("hwy-low", "line-color", v.hwyDark ? "#3a3a3a" : "#8a8a8a");
+        // As context (hwyDark) the highways are drawn thin and soft, so they
+        // read as a road network rather than heavy black bars.
+        const thin = ["interpolate", ["linear"], ["zoom"], 9, 1.4, 14, 4.5];
+        const thick = ["interpolate", ["linear"], ["zoom"], 9, 3.5, 14, 10];
+        map.setPaintProperty("hwy-line", "line-color", v.hwyDark ? "#555c66" : HWY_COLOR);
+        map.setPaintProperty("hwy-line", "line-opacity", v.hwyDark ? 0.7 : 1);
+        map.setPaintProperty("hwy-line", "line-width", v.hwyDark ? thin : thick);
+        map.setPaintProperty("hwy-low", "line-color", v.hwyDark ? "#555c66" : "#8a8a8a");
+        map.setPaintProperty("hwy-low", "line-opacity", v.hwyDark ? 0.7 : 1);
+        map.setPaintProperty("hwy-low", "line-width", v.hwyDark ? thin : ["interpolate", ["linear"], ["zoom"], 9, 2, 14, 6]);
+        map.setPaintProperty("hwy-low", "line-dasharray", v.hwyDark ? [1, 0] : [2, 1.5]);
       }
     }
 

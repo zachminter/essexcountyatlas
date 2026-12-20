@@ -56,7 +56,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261219a"
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
     layout:
       line-cap: round
       line-join: round
@@ -68,7 +68,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261219a"
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
     layout:
       line-cap: round
       line-join: round

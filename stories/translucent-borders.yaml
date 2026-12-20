@@ -1,0 +1,580 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/scrollytelling.schema.json
+#
+# The translucent borders story on essex-translucent.html. It draws together
+# the Borders vs highways, Borders, Fiscal gap, Tree canopy and Car & walk
+# access pages: what crosses a town border, what stays on each side, and what
+# that looks like on the ground. Chapter text is HTML.
+#
+# Data (all already used elsewhere on the site, except translucent-friends):
+#   essex-barrier-pieces.geojson   walks across borders and highways vs nearby walks
+#   essex-commute-barriers.geojson commutes across each border vs a random model
+#   translucent-friends.geojson    Facebook friendships with Maplewood (07040) per
+#                                  ZIP, from essex-sci-ties.json
+#   essex-fiscal-years.geojson     property and income gaps, and the crosses/stays 2x2
+#   essex-canopy-towns.geojson, essex-canopy-borders.geojson   tree canopy
+type: scrollytelling
+id: translucent-borders
+theme: light
+showMarkers: false
+
+config:
+  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  center: [-74.24, 40.79]
+  zoom: 10.6
+  interactive: false
+
+layers:
+  # ---- Fills (bottom) -------------------------------------------------------
+  # Facebook friendships with Maplewood, as a share of what distance predicts.
+  - id: friends-fill
+    type: fill
+    source:
+      type: geojson
+      url: "data/translucent-friends.geojson?v=20261220a"
+    layout:
+      visibility: none
+    paint:
+      # Same colours as the Facebook friendships view on essex-borders.html.
+      fill-color:
+        - case
+        - ["get", "origin"]
+        - "#111111"
+        - - step
+          - ["get", "ties"]
+          - "#d73027"
+          - 0.5
+          - "#fc8d59"
+          - 0.8
+          - "#fee08b"
+          - 1.25
+          - "#91cf60"
+          - 2
+          - "#1a9850"
+      fill-opacity: 0.75
+      fill-outline-color: "rgba(255,255,255,0.7)"
+
+  # Tree canopy share of each town (same colours as the Tree canopy page).
+  - id: canopy-towns
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-canopy-towns.geojson?v=20261219a"
+    layout:
+      visibility: none
+    paint:
+      fill-color:
+        # Same colours as the Tree canopy page.
+        - step
+        - ["get", "pct"]
+        - "#edf8e9"
+        - 10
+        - "#c7e9c0"
+        - 20
+        - "#a1d99b"
+        - 30
+        - "#74c476"
+        - 40
+        - "#41ab5d"
+        - 50
+        - "#238b45"
+        - 60
+        - "#005a32"
+      fill-opacity: 0.8
+
+  # ---- Water, town lines ----------------------------------------------------
+  - id: essex-water-cover
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-water-cover.geojson?v=20261204c"
+    paint:
+      fill-color: "rgb(194, 200, 202)"
+      fill-opacity: 1
+
+  - id: town-lines
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities-land.geojson?v=20261220a"
+    paint:
+      line-color: "#6f6f6f"
+      line-width: 0.9
+
+  # ---- Walking: town borders (thin) and highways (thick) --------------------
+  - id: walk-borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["all", ["==", ["get", "kind"], "border"], [">=", ["get", "excess"], 0]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      # Same colours as the Borders vs highways page.
+      line-color: &excess
+        - step
+        - ["get", "excess"]
+        - "#74add1"
+        - 0.95
+        - "#fee090"
+        - 1.1
+        - "#fdae61"
+        - 1.3
+        - "#f46d43"
+        - 1.6
+        - "#a50026"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6]
+
+  - id: walk-highways-casing
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["all", ["==", ["get", "kind"], "highway"], [">=", ["get", "excess"], 0]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#333333"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 5.5, 14, 12]
+
+  - id: walk-highways
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-barrier-pieces.geojson?v=20261219a"
+    filter: ["all", ["==", ["get", "kind"], "highway"], [">=", ["get", "excess"], 0]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: *excess
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3.5, 14, 9]
+
+  # ---- Commutes across each town border --------------------------------------
+  - id: commute-borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-commute-barriers.geojson"
+    filter: ["==", ["get", "kind"], "border"]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      # Same colours as the Commuting barriers view on essex-borders.html.
+      line-color:
+        - case
+        - ["==", ["typeof", ["get", "barrier"]], "number"]
+        - - step
+          - ["get", "barrier"]
+          - "#2166ac"
+          - -0.2
+          - "#67a9cf"
+          - -0.05
+          - "#d9d9d9"
+          - 0.05
+          - "#ef8a62"
+          - 0.2
+          - "#b2182b"
+        - "#9a9a9a"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3.5, 14, 8]
+
+  # ---- Money: borders coloured by gap (white casing under each) -------------
+  - id: fiscal-casing
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#ffffff"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 6, 14, 12]
+
+  - id: fiscal-value
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      # Same colours as the Fiscal gap page.
+      line-color: &gap
+        - step
+        - ["get", "ev_2026"]
+        - "#d9d9d9"
+        - 1.25
+        - "#d4b9da"
+        - 1.5
+        - "#c994c7"
+        - 2
+        - "#df65b0"
+        - 3
+        - "#980043"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3.5, 14, 8]
+
+  - id: fiscal-income
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - step
+        - ["coalesce", ["get", "inc_2020"], 0]
+        - "#d9d9d9"
+        - 1.25
+        - "#d4b9da"
+        - 1.5
+        - "#c994c7"
+        - 2
+        - "#df65b0"
+        - 3
+        - "#980043"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3.5, 14, 8]
+
+  - id: canopy-borders
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-canopy-borders.geojson?v=20261219b"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - step
+        - ["get", "gap"]
+        - "#bdbdbd"
+        - 5
+        - "#c994c7"
+        - 10
+        - "#df65b0"
+        - 20
+        - "#980043"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 3, 14, 7]
+
+  # The crosses / stays 2x2 (same colours as the Fiscal gap page).
+  - id: quadrant
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color:
+        - match
+        - ["get", "quadrant"]
+        - "translucent"
+        - "#6a4ce2"
+        - "closed, unequal"
+        - "#f47230"
+        - "open, similar"
+        - "#00b894"
+        - "#9e9e9e"
+      line-width:
+        - interpolate
+        - ["linear"]
+        - ["zoom"]
+        - 10
+        - ["match", ["get", "quadrant"], "translucent", 5, 3]
+        - 14
+        - ["match", ["get", "quadrant"], "translucent", 11, 6]
+
+  # Irvington | Maplewood, highlighted in the close-up chapter.
+  - id: focus-glow
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-fiscal-years.geojson?v=20261220a"
+    filter: ["==", ["get", "title"], "Irvington | Maplewood"]
+    layout:
+      visibility: none
+      line-cap: round
+    paint:
+      line-color: "#ffd23f"
+      line-width: 16
+      line-blur: 5
+      line-opacity: 0.9
+
+chapters:
+  - id: intro
+    title: "Translucent borders"
+    description: >-
+      <p>Essex County is split into 22 municipalities. Most of the lines
+      between them are invisible on the ground: the same street, the same
+      houses, a different sign.</p>
+      <p>A <b>translucent border</b> is a line like this. People, traffic and
+      money pass through it, but the harm of disinvestment, and the tax base
+      that could repair it, stay on one side. The line works less as a
+      physical wall than as a social and fiscal one.</p>
+      <p>This story tests that idea with Essex County's borders: what crosses
+      them, what stays on each side, and what the difference looks like on the
+      ground. Scroll down.</p>
+    center: [-74.24, 40.79]
+    zoom: 10.6
+    alignment: left
+
+  - id: walk
+    title: "1. Walking: the town lines are open"
+    description: >-
+      <p>Walks of about 400&nbsp;m were measured straight across every town
+      border and every highway in the county, and compared with walks of the
+      same length nearby that cross nothing.</p>
+      <p>Crossing a town border adds about <b>10%</b> to a walk. Crossing a
+      highway adds <b>26%</b>, and 64% where a highway runs along a border.
+      Irvington into Maplewood adds 2%; Irvington into Newark adds
+      nothing.</p>
+      <p>The physical walls in Essex are the highways. Most town lines are
+      open streets.</p>
+      <ul class="story-legend">
+        <li><span style="background:#a50026"></span>+60% or more</li>
+        <li><span style="background:#f46d43"></span>+30 to 60%</li>
+        <li><span style="background:#fdae61"></span>+10 to 30%</li>
+        <li><span style="background:#fee090"></span>&minus;5 to +10%</li>
+        <li><span style="background:#74add1"></span>no harder than nearby streets</li>
+      </ul>
+      <p class="story-note">Thick lines: highways. Thin: town borders.
+      More on the <a href="essex-barriers.html">Borders vs highways</a> page.</p>
+    center: [-74.22, 40.79]
+    zoom: 10.8
+    alignment: left
+    layers:
+      show: [walk-borders, walk-highways-casing, walk-highways]
+      hide: [commute-borders]
+
+  - id: work
+    title: "2. Work: people cross"
+    description: >-
+      <p>Commutes cross most town lines about as often as distance alone
+      would predict. Each border was compared with a model that redraws every
+      commute at random with the same length.</p>
+      <p>Only 15 of the 80 borders that Essex towns share carry 5% or more
+      fewer commutes than expected; the typical border carries slightly
+      more. East Orange&ndash;Glen Ridge is an exception, with 34% fewer.</p>
+      <p>Highways do more here too: commutes under half a kilometre cross
+      them 17% less than expected.</p>
+      <ul class="story-legend">
+        <li><span style="background:#b2182b"></span>20% or more fewer than expected</li>
+        <li><span style="background:#ef8a62"></span>5&ndash;20% fewer</li>
+        <li><span style="background:#d9d9d9"></span>within 5%</li>
+        <li><span style="background:#67a9cf"></span>5&ndash;20% more</li>
+        <li><span style="background:#2166ac"></span>20% or more more</li>
+      </ul>
+    center: [-74.22, 40.79]
+    zoom: 10.8
+    alignment: left
+    layers:
+      show: [commute-borders]
+      hide: [walk-borders, walk-highways-casing, walk-highways, friends-fill]
+
+  - id: friends
+    title: "3. Friendship: it stops at the line"
+    description: >-
+      <p>Facebook friendships tell a different story. Each colour shows how
+      many friendships a ZIP code has with Maplewood (black), compared with
+      what the distance between them predicts.</p>
+      <p>Maplewood and South Orange share 7.8 times the expected number.
+      Maplewood and Irvington, just as close, share 0.7 times. South Orange
+      and Irvington, separated only by a sliver of Newark, share 0.4
+      times.</p>
+      <p>Across the whole county, a town border cuts friendships by about
+      13%, even after allowing for each ZIP code's overall habits. Highways
+      add no further cut. The streets connect; the social networks do
+      not.</p>
+      <ul class="story-legend">
+        <li><span style="background:#1a9850"></span>over twice what distance predicts</li>
+        <li><span style="background:#91cf60"></span>1.25&ndash;2&times;</li>
+        <li><span style="background:#fee08b"></span>about as expected</li>
+        <li><span style="background:#fc8d59"></span>0.5&ndash;0.8&times;</li>
+        <li><span style="background:#d73027"></span>under half</li>
+      </ul>
+      <p class="story-note">Facebook users are not everyone, and ZIP codes
+      do not follow town lines exactly.</p>
+    center: [-74.25, 40.75]
+    zoom: 11.6
+    alignment: left
+    layers:
+      show: [friends-fill]
+      hide: [commute-borders, fiscal-casing, fiscal-value]
+
+  - id: money
+    title: "4. Money: the tax base stays"
+    description: >-
+      <p>Each border is coloured by how much more taxable property there is
+      per resident on its higher-value side, in 2026.</p>
+      <p>East Orange&ndash;Glen Ridge: 5.0 times. Irvington&ndash;Maplewood:
+      3.5 times, after peaking at 5.0 in 2019. Newark&ndash;South Orange:
+      2.3 times.</p>
+      <p>The lower-value side usually also pays a higher tax rate on what it
+      has: Irvington's effective rate is 20% above Maplewood's. Its schools
+      depend on the state instead: on the lower-value side of the inner
+      borders 83&ndash;87% of school revenue is state aid, against about 25%
+      on the higher-value side.</p>
+      <ul class="story-legend">
+        <li><span style="background:#980043"></span>3&times; or more</li>
+        <li><span style="background:#df65b0"></span>2&ndash;3&times;</li>
+        <li><span style="background:#c994c7"></span>1.5&ndash;2&times;</li>
+        <li><span style="background:#d4b9da"></span>1.25&ndash;1.5&times;</li>
+        <li><span style="background:#d9d9d9"></span>under 1.25&times;</li>
+      </ul>
+    center: [-74.22, 40.79]
+    zoom: 10.8
+    alignment: left
+    layers:
+      show: [fiscal-casing, fiscal-value]
+      hide: [friends-fill, fiscal-income]
+
+  - id: over-time
+    title: "5. The gap holds, and widens"
+    description: >-
+      <p>The same borders, coloured by the income gap in 2020: median
+      household income on one side divided by the other.</p>
+      <p>The gap was wider in 2020 than in 1970 at 32 of the 37 borders with
+      figures for both years. East Orange&ndash;Glen Ridge went from 1.5
+      times in 1950 to 4.2 times. Irvington&ndash;Maplewood went from 1.5
+      times in 1960 to 3.5 times.</p>
+      <p>This is what "stays in place" means here: the difference does not
+      wash out over sixty years of people moving back and forth across the
+      line.</p>
+    image: "images/fiscal-income-gap.svg?v=20261220a"
+    center: [-74.22, 40.79]
+    zoom: 10.8
+    alignment: left
+    layers:
+      show: [fiscal-casing, fiscal-income]
+      hide: [fiscal-value, canopy-towns, canopy-borders]
+
+  - id: ground
+    title: "6. What it looks like on the ground"
+    description: >-
+      <p>The border itself is not visible, but its results are. Tree canopy
+      covers 9% of Newark and 18% of Irvington, against 47% of Maplewood and
+      55% of Millburn. At the East Orange&ndash;South Orange line it is 6%
+      on one side and 35% on the other. Lines in pink: borders where canopy
+      differs by 10 points or more on the two sides (18 of 48).</p>
+      <p>Cars follow the same line. A third of households in Newark and
+      East Orange have no car, 24% in Irvington, against 9% in Maplewood
+      and South Orange.</p>
+      <p>These are outcomes of the border, not the border itself. Urban
+      towns will always have fewer trees than suburbs, but the gap is also
+      a matter of investment, and of the highways cut through the inner
+      towns. More on the <a href="essex-canopy.html">Tree canopy</a> and
+      <a href="essex-access.html">Car &amp; walk access</a> pages.</p>
+      <ul class="story-legend">
+        <li><span style="background:#005a32"></span>canopy 60% or more</li>
+        <li><span style="background:#238b45"></span>50&ndash;60%</li>
+        <li><span style="background:#41ab5d"></span>40&ndash;50%</li>
+        <li><span style="background:#74c476"></span>30&ndash;40%</li>
+        <li><span style="background:#a1d99b"></span>20&ndash;30%</li>
+        <li><span style="background:#c7e9c0"></span>10&ndash;20%</li>
+        <li><span style="background:#edf8e9"></span>under 10%</li>
+      </ul>
+    center: [-74.22, 40.79]
+    zoom: 10.8
+    alignment: left
+    layers:
+      show: [canopy-towns, canopy-borders]
+      hide: [fiscal-casing, fiscal-income, quadrant]
+
+  - id: two-by-two
+    title: "7. Putting it together: what crosses, what stays"
+    description: >-
+      <p>Each border is placed on two scales. <b>What crosses</b>: walking
+      and commuting across it, as a share of what they would be with no
+      border. <b>What stays apart</b>: the gaps in property value, local
+      school money, income and tree canopy.</p>
+      <p>A <b>translucent</b> border lets people cross freely but keeps a
+      large gap. 14 of the 48 borders between Essex towns are translucent.
+      5 are walled and unequal, 20 are open with similar towns on each side,
+      and 9 are closed but similar.</p>
+      <p>The two scales are unrelated (correlation 0.08). How easy a border
+      is to cross says nothing about how unequal the towns on either side
+      are. That is the sense in which the borders are translucent: the
+      separation is not built into the street grid.</p>
+      <ul class="story-legend">
+        <li><span style="background:#6a4ce2"></span>translucent: open, large gap</li>
+        <li><span style="background:#f47230"></span>walled and unequal</li>
+        <li><span style="background:#00b894"></span>open and similar</li>
+        <li><span style="background:#9e9e9e"></span>closed and similar</li>
+      </ul>
+    image: "images/fiscal-crosses-stays.svg?v=20261220a"
+    center: [-74.22, 40.79]
+    zoom: 10.8
+    alignment: left
+    layers:
+      show: [quadrant]
+      hide: [canopy-towns, canopy-borders, focus-glow]
+
+  - id: irvington-maplewood
+    title: "8. One border up close: Irvington and Maplewood"
+    description: >-
+      <p>Irvington&ndash;Maplewood is a clear case. Walking and commuting
+      across it are at the level expected with no border at all. Everything
+      else stays apart: 3.5 times the property per resident, 3.5 times the
+      income, 15% against 24% tree canopy within 200&nbsp;m of the line, and 0.7 times the
+      friendships distance predicts.</p>
+      <p>In 1960 both towns were almost all white and Irvington's incomes
+      were above the national median. The <a href="essex-story.html">Irvington
+      &amp; Maplewood</a> story follows how the gap opened, with the Parkway
+      and I-78 cut through Irvington and not Maplewood.</p>
+    center: [-74.255, 40.733]
+    zoom: 12.6
+    alignment: left
+    layers:
+      show: [quadrant, focus-glow]
+
+  - id: limits
+    title: "What this shows, and what it does not"
+    description: >-
+      <p>These maps show that Essex County's town lines are easy to cross
+      and still separate very different places, and that the difference has
+      grown. They do not show why. That needs a causal design (for example
+      comparing places just inside and just outside a line, or before and
+      after a highway opened) and it needs the people who live there.</p>
+      <p>Not yet measured: the harm that does cross, such as highway traffic
+      and air pollution passing through the inner towns, and how streets and
+      sidewalks change at the line. Site visits and street-level photographs
+      are the next step.</p>
+      <p>Each finding has its own page, with every border and every
+      number: <a href="essex-barriers.html">Borders vs highways</a>,
+      <a href="essex-borders.html">Borders</a>,
+      <a href="essex-fiscal.html">Fiscal gap</a>,
+      <a href="essex-canopy.html">Tree canopy</a>,
+      <a href="essex-access.html">Car &amp; walk access</a>.</p>
+    center: [-74.24, 40.79]
+    zoom: 10.6
+    alignment: left
+    layers:
+      show: [quadrant]
+      hide: [focus-glow]
+
+footer: >-
+  <p>Data: walking network, OpenStreetMap (measured with OSMnx, December
+  2026). Commutes: Census LEHD LODES 8, 2024. Friendships: Meta Social
+  Connectedness Index, ZIP code pairs. Property value: NJ Division of Taxation,
+  Tables of Equalized Valuations 2004&ndash;2026, with Census population
+  estimates. Tax rates: NJ Division of Taxation 2025. School revenue: NJ DOE
+  Taxpayers' Guide to Education Spending 2026. Income: US Census 1950&ndash;2020
+  (NHGIS). Tree canopy: Meta and WRI 1&nbsp;m canopy height map. Cars: ACS
+  2020&ndash;24. Town boundaries: Census TIGER 2023. Basemap: OpenFreeMap,
+  &copy; OpenStreetMap contributors.</p>

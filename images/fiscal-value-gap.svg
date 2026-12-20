@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 232" font-family="Carlito, Calibri, sans-serif" font-size="11">
 <rect width="310" height="232" fill="#fff"/>
 <text x="0" y="14" font-size="13" font-weight="700" fill="#222222">Property value gap, 2004–2026</text>
-<text x="0" y="29" fill="#666666">Taxable property value per resident, richer ÷ poorer</text>
+<text x="0" y="29" fill="#666666">Taxable property value per resident, higher ÷ lower side</text>
 <line x1="30" x2="206" y1="198.0" y2="198.0" stroke="#e5e5e5"/>
 <text x="25" y="202.0" text-anchor="end" fill="#666666">1×</text>
 <line x1="30" x2="206" y1="167.6" y2="167.6" stroke="#e5e5e5"/>

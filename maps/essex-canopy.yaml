@@ -161,7 +161,7 @@ layers:
           - strong:
               - property: title
           - p:
-              - str: "Wealthier side: "
+              - str: "Higher-income side: "
               - property: rich_town
 
   - id: borders-casing
