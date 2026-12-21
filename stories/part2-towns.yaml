@@ -18,7 +18,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261221s"
+      url: "data/essex-redlining.geojson?v=20261221t"
     layout:
       visibility: none
     paint:
@@ -96,7 +96,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/story-majority.geojson?v=20261221s"
+      url: "data/story-majority.geojson?v=20261221t"
     layout:
       visibility: none
     paint:
@@ -185,7 +185,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part2-highway-band.geojson?v=20261221s"
+      url: "data/part2-highway-band.geojson?v=20261221t"
     layout:
       visibility: none
     paint:
@@ -196,7 +196,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities-land.geojson?v=20261220a"
+      url: "data/essex-municipalities-land.geojson?v=20261221t"
     paint:
       line-color: "#6f6f6f"
       line-width: 0.9
@@ -205,7 +205,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities-land.geojson?v=20261220a"
+      url: "data/essex-municipalities-land.geojson?v=20261221t"
     filter: ["in", ["get", "BASENAME"], ["literal", ["Newark", "Irvington", "East Orange", "City of Orange", "Maplewood", "South Orange"]]]
     paint:
       line-color: "#111111"
@@ -332,7 +332,7 @@ chapters:
         <li><span style="background:#f1eef6"></span>under 20%</li>
       </ul>
 
-    image: "images/part2-white.svg?v=20261221s"
+    image: "images/part2-white.svg?v=20261221t"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -415,7 +415,7 @@ chapters:
         <li><span style="background:#8c510a"></span>under half</li>
       </ul>
 
-    image: "images/part2-income.svg?v=20261221s"
+    image: "images/part2-income.svg?v=20261221t"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left

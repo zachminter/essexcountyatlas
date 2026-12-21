@@ -30,7 +30,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/translucent-friends.geojson?v=20261221s"
+      url: "data/translucent-friends.geojson?v=20261221t"
     layout:
       visibility: none
     paint:
@@ -62,7 +62,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261221s"
+      url: "data/essex-canopy-towns.geojson?v=20261221t"
     layout:
       visibility: none
     paint:
@@ -90,7 +90,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities-land.geojson?v=20261220a"
+      url: "data/essex-municipalities-land.geojson?v=20261221t"
     paint:
       line-color: "#6f6f6f"
       line-width: 0.9
@@ -171,7 +171,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-commute-barriers.geojson"
+      url: "data/essex-commute-barriers.geojson?v=20261221t"
     filter: ["==", ["get", "kind"], "border"]
     layout:
       visibility: none
@@ -201,7 +201,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     layout:
       visibility: none
       line-cap: round
@@ -214,7 +214,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     layout:
       visibility: none
       line-cap: round
@@ -239,7 +239,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     layout:
       visibility: none
       line-cap: round
@@ -263,7 +263,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-canopy-borders.geojson?v=20261221s"
+      url: "data/essex-canopy-borders.geojson?v=20261221t"
     layout:
       visibility: none
       line-cap: round
@@ -286,7 +286,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     layout:
       visibility: none
       line-cap: round
@@ -316,7 +316,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     filter: ["==", ["get", "title"], "Irvington | Maplewood"]
     layout:
       visibility: none

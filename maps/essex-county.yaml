@@ -43,7 +43,7 @@ layers:
     label: Municipalities
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson"
+      url: "data/essex-municipalities.geojson?v=20261221t"
     paint:
       fill-color: "#2166ac"
       fill-opacity: 0.08
@@ -75,7 +75,7 @@ layers:
     label: HOLC redlining grade
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261221s"
+      url: "data/essex-redlining.geojson?v=20261221t"
     layout:
       visibility: none
     paint:
@@ -115,7 +115,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson"
+      url: "data/essex-municipalities.geojson?v=20261221t"
     paint:
       line-color: "#2166ac"
       line-width: 0.8
@@ -131,7 +131,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261204c"
+      url: "data/essex-county-shoreline.geojson?v=20261221t"
     paint:
       line-color: "#000000"
       line-width: 3

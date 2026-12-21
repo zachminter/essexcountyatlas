@@ -27,7 +27,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261204c"
+      url: "data/essex-county-shoreline.geojson?v=20261221t"
     paint:
       line-color: "#000000"
       line-width: 1.4

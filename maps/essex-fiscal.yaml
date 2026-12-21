@@ -29,7 +29,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261204c"
+      url: "data/essex-county-shoreline.geojson?v=20261221t"
     paint:
       line-color: "#000000"
       line-width: 1.4
@@ -38,7 +38,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson"
+      url: "data/essex-municipalities.geojson?v=20261221t"
     paint:
       line-color: "#777777"
       line-width: 0.8
@@ -47,7 +47,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     layout:
       line-cap: round
       line-join: round
@@ -59,7 +59,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261221s"
+      url: "data/essex-fiscal-years.geojson?v=20261221t"
     layout:
       line-cap: round
       line-join: round
@@ -98,7 +98,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261221s"
+      url: "data/essex-canopy-towns.geojson?v=20261221t"
     layout:
       text-field: ["get", "town"]
       text-font: ["Noto Sans Bold"]
