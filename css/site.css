@@ -7,46 +7,34 @@
 */
 
 /* ---------------------------------------------------------------- Fonts --
-   All text is Calibri. Calibri can't be put on a website (Microsoft's
-   licence), so the site asks for the copy already on the visitor's computer
-   (Windows and Office have it) and otherwise uses Carlito, a free font with
-   the same letter widths, made to stand in for Calibri. Carlito is under the
-   SIL Open Font License (fonts/LICENSE-Carlito.txt). The paths start at this
-   file, so ../fonts/ is the fonts/ folder.
-   The map labels use Carlito too: see js/basemap-font.js. */
+   All text is Raleway, under the SIL Open Font License
+   (fonts/LICENSE-Raleway.txt). These are the original variable font files:
+   one file per style covers every weight from 100 to 900. Raleway's default
+   numbers dip below the line (old-style figures), so the body turns on its
+   standard-height (lining) figures. The paths start at this file, so
+   ../fonts/ is the fonts/ folder.
+   The map labels and the charts use the same letters, converted (named
+   "Atlas Sans", as the licence asks of converted copies): see
+   js/basemap-font.js and atlas/Story/raleway_fonts.py and chart_font.py. */
 @font-face {
-  font-family: "Carlito";
+  font-family: "Raleway";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/carlito-latin-regular.woff2") format("woff2");
+  src: url("../fonts/Raleway-Roman.ttf") format("truetype");
 }
 @font-face {
-  font-family: "Carlito";
-  font-style: normal;
-  font-weight: 600 700;
-  font-display: swap;
-  src: url("../fonts/carlito-latin-bold.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Carlito";
+  font-family: "Raleway";
   font-style: italic;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/carlito-latin-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Carlito";
-  font-style: italic;
-  font-weight: 600 700;
-  font-display: swap;
-  src: url("../fonts/carlito-latin-bolditalic.woff2") format("woff2");
+  src: url("../fonts/Raleway-Italic.ttf") format("truetype");
 }
 
 /* ------------------------------------------------------- Colours, sizes -- */
 :root {
-  --font-sans: Calibri, "Carlito", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: Calibri, "Carlito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Raleway", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --page-bg: #f5f5f4;          /* warm light grey */
@@ -92,6 +80,9 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  /* Raleway's standard-height numbers everywhere, including inside the maps
+     (MapLibre's stylesheet resets the font on its own elements). */
+  font-variant-numeric: lining-nums;
 }
 
 html {
@@ -106,6 +97,7 @@ body {
   background: var(--page-bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-variant-numeric: lining-nums;
   font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -408,7 +400,7 @@ html ml-scrollytelling {
   background: #fff;
   color: #333;
   font: inherit;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   cursor: pointer;
 }
 .decade-buttons button:hover { border-color: #045a8d; }
@@ -423,7 +415,7 @@ html ml-scrollytelling {
   font-size: 1.4rem;
   font-weight: 600;
   color: #111;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .decade-note { margin: 0 0 0.5rem; min-height: 1.2em; }
 .decade-legend {
@@ -496,7 +488,7 @@ html ml-scrollytelling {
 .route-result .route-big { font-size: 1.4rem; font-weight: 600; color: #111; margin-bottom: 0.15rem; }
 .route-result .route-big span { font-size: 0.8125rem; font-weight: 400; color: #444; }
 .route-result .route-hint { color: #78716c; font-size: 0.75rem; }
-.near-table { width: 100%; border-collapse: collapse; margin: 0 0 0.5rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.near-table { width: 100%; border-collapse: collapse; margin: 0 0 0.5rem; font-size: 0.75rem; font-variant-numeric: lining-nums tabular-nums; }
 .near-table caption { text-align: left; font-weight: 600; margin-bottom: 0.2rem; }
 .near-table th, .near-table td { padding: 0.1rem 0.2rem; border-bottom: 1px solid #e7e5e4; }
 .near-table thead th { font-weight: 600; text-align: right; vertical-align: bottom; line-height: 1.15; }
@@ -579,7 +571,7 @@ html ml-scrollytelling {
   transform: translateX(-50%);
   font-size: 0.68rem;
   color: #78716c;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 @media (max-width: 639px) {
   .hwy-tick-label { display: none; }
@@ -647,7 +639,7 @@ ml-scrollytelling .story-note {
 .year-slider { margin: 0.2rem 0 0.5rem; }
 .year-slider[hidden] { display: none; }
 .year-slider label { display: block; font-weight: 600; }
-.year-slider output { font-variant-numeric: tabular-nums; }
+.year-slider output { font-variant-numeric: lining-nums tabular-nums; }
 .year-slider input { width: 100%; accent-color: #045a8d; }
 /* A wider panel for pages whose charts need the room (fiscal gap). */
 .map-note.wide-note { width: 23rem; max-width: 23rem; }
