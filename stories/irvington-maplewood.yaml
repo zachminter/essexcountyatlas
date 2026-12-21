@@ -224,9 +224,7 @@ layers:
       line-cap: round
     paint:
       line-color: "#ffd23f"
-      line-width: 12
-      line-blur: 4
-      line-opacity: 0.9
+      line-width: 7
 
   - id: glow-i78
     type: line
@@ -240,9 +238,7 @@ layers:
       line-cap: round
     paint:
       line-color: "#ffd23f"
-      line-width: 12
-      line-blur: 4
-      line-opacity: 0.9
+      line-width: 7
 
   - id: hw-1956
     type: line

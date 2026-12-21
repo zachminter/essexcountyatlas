@@ -17,6 +17,7 @@ layers:
     source:
       type: geojson
       url: "data/essex-fiscal-towns.geojson?v=20261221w"
+    filter: ["==", ["get", "county"], "Essex"]
     paint:
       fill-color:
         - step
@@ -38,14 +39,14 @@ layers:
       type: geojson
       url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
-      line-color: "#8a8f80"
-      line-width: 0.9
+      line-color: "rgba(255,255,255,0.7)"
+      line-width: 1
 
   - id: borders
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     layout:
       line-cap: round
       line-join: round

@@ -14,6 +14,18 @@ config:
   interactive: false
 
 layers:
+  - id: nodata
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
+    layout:
+      visibility: none
+    paint:
+      fill-color: "#7d7d7d"
+      fill-opacity: 1
+      fill-outline-color: "#7d7d7d"
+
   - id: redlining
     type: fill
     source:
@@ -27,15 +39,15 @@ layers:
         - ["==", ["get", "combined_s"], 1]
         - "#4a7c45"
         - ["==", ["get", "combined_s"], 1.5]
-        - "#2166ac"
+        - "#9a9f90"
         - ["==", ["get", "combined_s"], 2]
         - "#7ab3c1"
         - ["==", ["get", "combined_s"], 2.5]
-        - "#b5efe6"
+        - "#9a9f90"
         - ["==", ["get", "combined_s"], 3]
         - "#ffff80"
         - ["==", ["get", "combined_s"], 3.5]
-        - "#e0a46c"
+        - "#9a9f90"
         - ["==", ["get", "combined_s"], 4]
         - "#d4666a"
         - "rgba(0,0,0,0)"
@@ -53,7 +65,7 @@ layers:
       fill-color:
         - step
         - [get, pct_white]
-        - "#bdbdbd"
+        - "#7d7d7d"
         - 0
         - "#f1eef6"
         - 20
@@ -78,7 +90,7 @@ layers:
       fill-color:
         - step
         - [get, pct_white]
-        - "#bdbdbd"
+        - "#7d7d7d"
         - 0
         - "#f1eef6"
         - 20
@@ -134,7 +146,7 @@ layers:
       fill-color:
         - step
         - [get, ratio]
-        - "#a3a3a3"
+        - "#7d7d7d"
         - 0
         - "#8c510a"
         - 0.5
@@ -163,7 +175,7 @@ layers:
       fill-color:
         - step
         - [get, ratio]
-        - "#a3a3a3"
+        - "#7d7d7d"
         - 0
         - "#8c510a"
         - 0.5
@@ -182,15 +194,15 @@ layers:
       fill-outline-color: "rgba(120,120,120,0.35)"
 
   - id: hw-band
-    type: fill
+    type: line
     source:
       type: geojson
-      url: "data/part2-highway-band.geojson?v=20261221u"
+      url: "data/part2-highway-band.geojson?v=20261222a"
     layout:
       visibility: none
     paint:
-      fill-color: "#f47230"
-      fill-opacity: 1
+      line-color: "#f47230"
+      line-width: 1.6
 
   - id: town-lines
     type: line
@@ -198,8 +210,18 @@ layers:
       type: geojson
       url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
-      line-color: "#6f6f6f"
+      line-color: "rgba(255,255,255,0.45)"
       line-width: 0.9
+
+  - id: focus-lines-case
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
+    filter: ["in", ["get", "BASENAME"], ["literal", ["Newark", "Irvington", "East Orange", "City of Orange", "Maplewood", "South Orange"]]]
+    paint:
+      line-color: "#1b1e18"
+      line-width: 4.2
 
   - id: focus-lines
     type: line
@@ -208,7 +230,7 @@ layers:
       url: "data/essex-municipalities-land.geojson?v=20261221u"
     filter: ["in", ["get", "BASENAME"], ["literal", ["Newark", "Irvington", "East Orange", "City of Orange", "Maplewood", "South Orange"]]]
     paint:
-      line-color: "#111111"
+      line-color: "#ffffff"
       line-width: 2.2
 
   - id: hw-1977
@@ -222,8 +244,22 @@ layers:
       line-cap: round
       line-join: round
     paint:
-      line-color: "#222222"
+      line-color: "#b9bdb0"
       line-width: ["interpolate", ["linear"], ["zoom"], 10, 1.6, 14, 4]
+
+  - id: glow-gsp-case
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["==", ["get", "kind"], "highway"], ["==", ["get", "road"], "Garden State Parkway"]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#1b1e18"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 4.5, 14, 9]
 
   - id: glow-gsp
     type: line
@@ -234,11 +270,24 @@ layers:
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 12
-      line-blur: 4
-      line-opacity: 0.9
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6]
+
+  - id: glow-280-case
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["==", ["get", "kind"], "highway"], ["==", ["get", "road"], "Interstate 280"]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#1b1e18"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 4.5, 14, 9]
 
   - id: glow-280
     type: line
@@ -249,11 +298,24 @@ layers:
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 12
-      line-blur: 4
-      line-opacity: 0.9
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6]
+
+  - id: glow-78-case
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-roads-opened.geojson?v=20261219b"
+    filter: ["all", ["==", ["get", "kind"], "highway"], ["==", ["get", "road"], "Interstate 78"]]
+    layout:
+      visibility: none
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: "#1b1e18"
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 4.5, 14, 9]
 
   - id: glow-78
     type: line
@@ -264,11 +326,10 @@ layers:
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 12
-      line-blur: 4
-      line-opacity: 0.9
+      line-width: ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6]
 
   - id: focus-names
     type: symbol
@@ -310,15 +371,15 @@ chapters:
     title: "Part 2. The focus towns"
     description: >-
       <p>Six towns meet around Newark's western edge: Newark, Irvington, East Orange and Orange, and beside them Maplewood and South Orange, which share one school district. In 1960 all six were mostly white, and all but Newark had median incomes above the US median.</p>
-      <table class="stop-table"><tr><th>Town</th><th>People, 2020</th><th>White, 1960 &rarr; 2020</th><th>Income &divide; US, 1970 &rarr; 2020</th></tr><tr><td>Newark</td><td>311,549</td><td>66% &rarr; 12%</td><td>0.8&times; &rarr; 0.6&times;</td></tr><tr><td>Irvington</td><td>61,176</td><td>99.8% &rarr; 3%</td><td>1.0&times; &rarr; 0.7&times;</td></tr><tr><td>East Orange</td><td>69,612</td><td>75% &rarr; 3%</td><td>1.0&times; &rarr; 0.8&times;</td></tr><tr><td>Orange</td><td>34,447</td><td>77% &rarr; 6%</td><td>0.9&times; &rarr; 0.6&times;</td></tr><tr><td>Maplewood</td><td>25,684</td><td>99% &rarr; 53%</td><td>1.8&times; &rarr; 2.5&times;</td></tr><tr><td>South Orange</td><td>18,484</td><td>96% &rarr; 58%</td><td>2.0&times; &rarr; 2.3&times;</td></tr></table>
+      <table class="stop-table"><tr><th>Town</th><th>Population, 2020</th><th>White, 1960 &rarr; 2020</th><th>Income/US median, 1970 &rarr; 2020</th></tr><tr><td>Newark</td><td>311,549</td><td>66% &rarr; 12%</td><td>0.8&times; &rarr; 0.6&times;</td></tr><tr><td>Irvington</td><td>61,176</td><td>99.8% &rarr; 3%</td><td>1.0&times; &rarr; 0.7&times;</td></tr><tr><td>East Orange</td><td>69,612</td><td>75% &rarr; 3%</td><td>1.0&times; &rarr; 0.8&times;</td></tr><tr><td>Orange</td><td>34,447</td><td>77% &rarr; 6%</td><td>0.9&times; &rarr; 0.6&times;</td></tr><tr><td>Maplewood</td><td>25,684</td><td>99% &rarr; 53%</td><td>1.8&times; &rarr; 2.5&times;</td></tr><tr><td>South Orange</td><td>18,484</td><td>96% &rarr; 58%</td><td>2.0&times; &rarr; 2.3&times;</td></tr></table>
       <p>By 2020 the four inner towns were at most 12% white and below the US median income. Maplewood and South Orange were just over half white, with median incomes more than twice the US median. This part compares the six towns from 1960 to 2020.</p>
       <p class="chapter-source">Source: US Census 1960–2020, tract data via IPUMS NHGIS. Income: median household income as a share of the US median.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
     layers:
-      show: [focus-lines]
-      hide: [redlining, race-1960, race-2020, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp, glow-280, glow-78]
+      show: [focus-lines-case, focus-lines]
+      hide: [nodata, redlining, race-1960, race-2020, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
   - id: race-1960
     title: "1960: all six towns were mostly white"
@@ -331,26 +392,27 @@ chapters:
         <li><span style="background:#74a9cf"></span>40&ndash;60%</li>
         <li><span style="background:#bdc9e1"></span>20&ndash;40%</li>
         <li><span style="background:#f1eef6"></span>under 20%</li>
+        <li><span style="background:#7d7d7d"></span>no data</li>
       </ul>
 
       <p class="chapter-source">Source: US Census 1940 and 1950 printed volumes; 1960&ndash;2020 tract data via IPUMS NHGIS.</p>
-    image: "images/part2-white.svg?v=20261221u"
+    image: "images/part2-white.svg?v=20261222a"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
     layers:
-      show: [race-1960, focus-names]
-      hide: [redlining, race-2020, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp, glow-280, glow-78]
+      show: [nodata, race-1960, focus-names]
+      hide: [redlining, race-2020, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
   - id: highways
     title: "Highways run through four of the six towns; none crosses Maplewood or South Orange"
     description: >-
-      <p>Orange shading: land within a quarter mile of a limited-access highway.</p>
+      <p>Orange outline: land within a quarter mile of a limited-access highway.</p>
       <p>Irvington: 53% of the town (the Parkway and I-78). East Orange: 43% (the Parkway and I-280). Newark: 41%. Orange: 25% (I-280). Maplewood and South Orange: none.</p>
       <p>I-280 was built through downtown Orange and East Orange, where many commercial buildings and Victorian houses were demolished. East Orange's Greenwood section lies between I-280 and the Parkway.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#ffd23f"></span>Parkway, I-280, I-78</li>
-        <li><span style="background:#f47230"></span>within &frac14; mile</li>
+        <li><span style="background:#f47230"></span>within &frac14; mile (outline)</li>
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-borders.html">Borders: how much highways split each town</a></p>
@@ -359,8 +421,8 @@ chapters:
     zoom: 12.0
     alignment: left
     layers:
-      show: [hw-band, hw-1977, glow-gsp, glow-280, glow-78, focus-names]
-      hide: [redlining, race-1960, race-2020, majority, income-1970, income-2020]
+      show: [hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78, focus-names]
+      hide: [nodata, redlining, race-1960, race-2020, majority, income-1970, income-2020]
 
   - id: majority
     title: "The four inner towns became majority non-white by 1990; Maplewood and South Orange did not"
@@ -382,8 +444,8 @@ chapters:
     zoom: 12.0
     alignment: left
     layers:
-      show: [majority, hw-1977, focus-names]
-      hide: [redlining, race-1960, race-2020, income-1970, income-2020, hw-band, glow-gsp, glow-280, glow-78]
+      show: [nodata, majority, hw-1977, focus-names]
+      hide: [redlining, race-1960, race-2020, income-1970, income-2020, hw-band, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
   - id: race-2020
     title: "2020: the inner towns are 3–12% white; Maplewood and South Orange just over half"
@@ -395,6 +457,7 @@ chapters:
         <li><span style="background:#74a9cf"></span>40&ndash;60%</li>
         <li><span style="background:#bdc9e1"></span>20&ndash;40%</li>
         <li><span style="background:#f1eef6"></span>under 20%</li>
+        <li><span style="background:#7d7d7d"></span>no data</li>
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-race.html">Race by decade</a></p>
@@ -403,8 +466,8 @@ chapters:
     zoom: 12.0
     alignment: left
     layers:
-      show: [race-2020, focus-names]
-      hide: [redlining, race-1960, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp, glow-280, glow-78]
+      show: [nodata, race-2020, focus-names]
+      hide: [redlining, race-1960, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
   - id: income-1970
     title: "1970: Irvington and East Orange near the US median income; Maplewood and South Orange well above"
@@ -418,16 +481,17 @@ chapters:
         <li><span style="background:#f6e8c3"></span>0.75&ndash;0.9&times;</li>
         <li><span style="background:#d8b365"></span>0.5&ndash;0.75&times;</li>
         <li><span style="background:#8c510a"></span>under half</li>
+        <li><span style="background:#7d7d7d"></span>no data</li>
       </ul>
 
       <p class="chapter-source">Source: US Census 1970, tract data via IPUMS NHGIS. Median income as a share of the US median, weighted by population.</p>
-    image: "images/part2-income.svg?v=20261221u"
+    image: "images/part2-income.svg?v=20261222a"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
     layers:
-      show: [income-1970, focus-names]
-      hide: [redlining, race-1960, race-2020, majority, income-2020, hw-band, hw-1977, glow-gsp, glow-280, glow-78]
+      show: [nodata, income-1970, focus-names]
+      hide: [redlining, race-1960, race-2020, majority, income-2020, hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
   - id: income-2020
     title: "2020: the Irvington–Maplewood income gap grew from 1.8× to 3.5×"
@@ -442,6 +506,7 @@ chapters:
         <li><span style="background:#f6e8c3"></span>0.75&ndash;0.9&times;</li>
         <li><span style="background:#d8b365"></span>0.5&ndash;0.75&times;</li>
         <li><span style="background:#8c510a"></span>under half</li>
+        <li><span style="background:#7d7d7d"></span>no data</li>
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-income.html">Income by decade</a> &middot; <a href="essex-story.html">Irvington and Maplewood, in detail</a></p>
@@ -450,8 +515,8 @@ chapters:
     zoom: 12.0
     alignment: left
     layers:
-      show: [income-2020, focus-names]
-      hide: [redlining, race-1960, race-2020, majority, income-1970, hw-band, hw-1977, glow-gsp, glow-280, glow-78]
+      show: [nodata, income-2020, focus-names]
+      hide: [redlining, race-1960, race-2020, majority, income-1970, hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
   - id: holc
     title: "The 1930s HOLC grades divided these towns along the same lines"
@@ -463,6 +528,8 @@ chapters:
         <li><span style="background:#7ab3c1"></span>B &ldquo;Still desirable&rdquo;</li>
         <li><span style="background:#ffff80"></span>C &ldquo;Declining&rdquo;</li>
         <li><span style="background:#d4666a"></span>D &ldquo;Hazardous&rdquo;</li>
+        <li><span style="background:#9a9f90"></span>averaged grade (see the Newark close-up)</li>
+        <li><span style="background:#7d7d7d"></span>not graded</li>
       </ul>
 
       <p><a class="part-next" href="part3-outcomes.html">Continue to Part 3: What the split left &rarr;</a></p>
@@ -471,8 +538,8 @@ chapters:
     zoom: 12.0
     alignment: left
     layers:
-      show: [redlining, focus-names]
-      hide: [race-1960, race-2020, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp, glow-280, glow-78]
+      show: [nodata, redlining, focus-names]
+      hide: [race-1960, race-2020, majority, income-1970, income-2020, hw-band, hw-1977, glow-gsp-case, glow-gsp, glow-280-case, glow-280, glow-78-case, glow-78]
 
 footer: >-
   <p>Data: US Census 1940&ndash;2020 (printed volumes for 1940 and 1950; NHGIS tracts from 1960,

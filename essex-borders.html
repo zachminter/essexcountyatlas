@@ -10,7 +10,7 @@
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
   <meta name="theme-color" content="#1b1e18">
-  <link rel="stylesheet" href="css/site.css?v=20261221c">
+  <link rel="stylesheet" href="css/site.css?v=20261221d">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -27,10 +27,11 @@
       <a class="site-name" href="./">Essex County Atlas</a>
       <nav class="site-nav" aria-label="Site">
         <a href="./">Home</a>
-        <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
-        <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
-        <a href="part3-outcomes.html"><span class="part-num">3</span>What the split left</a>
-        <a href="part4-borders.html"><span class="part-num">4</span>Translucent borders</a>
+        <a href="part1-history.html"><span class="part-num">1.</span>How Essex came apart</a>
+        <a href="part2-towns.html"><span class="part-num">2.</span>The focus towns</a>
+        <a href="part3-outcomes.html"><span class="part-num">3.</span>What the split left</a>
+        <a href="part4-borders.html"><span class="part-num">4.</span>Translucent borders</a>
+        <a href="part5-limitations.html"><span class="part-num">5.</span>Limitations and next steps</a>
         <a href="library.html" aria-current="page">Map library</a>
       </nav>
     </div>
@@ -44,7 +45,7 @@
       measure buttons recolour the border lines and "Show test pairs" turns on
       the sample-line layer.
     -->
-    <ml-map src="maps/essex-borders.yaml?v=20261221y" class="full-page-map">
+    <ml-map src="maps/essex-borders.yaml?v=20261221z" class="full-page-map">
       <div slot="top-left" class="decade-panel">
         <h1>How connected are Essex County&rsquo;s towns?</h1>
         <div class="view-buttons" id="view-buttons" role="group" aria-label="Map view">
@@ -232,7 +233,7 @@
       },
       translucent: {
         layers: ["fiscal-fill", "fiscal-line"],
-        note: "A translucent border is easy to cross on foot but separates towns with very different tax bases. Each border is placed on a 2&times;2: walking detour (open = under 1.5, as on the Town borders view) against the fiscal gap, the higher-value side&rsquo;s taxable property per resident divided by the lower-value side&rsquo;s (big = 1.5&times; or more). Towns are shaded by taxable property per resident. Hover a line or town for its numbers.",
+        note: "A translucent border is a municipal or highway boundary that people, traffic, and those who benefit from regional infrastructure are able to cross freely, while the disinvestment, concentrated pollution, and loss of connectivity that this infrastructure produces remain on one side, and the tax base that could address them remains on the other. This view tests two measurable parts of that definition for town lines. Each border is placed on a 2&times;2: walking detour (open = under 1.5, as on the Town borders view) against the fiscal gap, the higher-value side&rsquo;s taxable property per resident divided by the lower-value side&rsquo;s (big = 1.5&times; or more). Towns are shaded by taxable property per resident. Hover a line or town for its numbers.",
         legend: [...QUADRANT, ...EV_PC],
         info: `<p><b>12 of the 67 measured borders are translucent.</b> The sharpest: East Orange&ndash;Glen Ridge (Glen Ridge has 4.5&times; the property per resident, detour 1.33), Orange&ndash;South Orange (3.2&times;), Maplewood&ndash;Millburn (2.6&times;), Orange&ndash;West Orange (2.5&times;), Bloomfield&ndash;Glen Ridge (2.4&times;).</p>
           <p>Just past the open line, with gaps of 2.3&ndash;3.1&times;: Irvington&ndash;Maplewood (detour 1.61), Newark&ndash;South Orange (1.59), Newark&ndash;Maplewood (1.67), Irvington&ndash;Union (1.57). Bigger fiscal gaps do not come with more closed borders (correlation &minus;0.22).</p>
@@ -706,6 +707,7 @@
     render();
   </script>
   <script type="module" src="js/basemap-font.js?v=3"></script>
-  <script type="module" src="js/essex-names.js?v=5"></script>
+  <script type="module" src="js/essex-names.js?v=6"></script>
+  <script type="module" src="js/figures.js?v=1"></script>
 </body>
 </html>

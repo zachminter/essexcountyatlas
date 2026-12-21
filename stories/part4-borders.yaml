@@ -21,6 +21,7 @@ layers:
     source:
       type: geojson
       url: "data/essex-fiscal-towns.geojson?v=20261221w"
+    filter: ["==", ["get", "county"], "Essex"]
     paint:
       fill-color:
         - step
@@ -36,140 +37,141 @@ layers:
         - "#2b8cbe"
       fill-opacity: 1
 
+  - id: town-lines-case
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
+    paint:
+      line-color: "#1b1e18"
+      line-width: 3
+
   - id: town-lines
     type: line
     source:
       type: geojson
       url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
-      line-color: "#6f6f6f"
-      line-width: 0.9
+      line-color: "#ffffff"
+      line-width: 1.2
 
   - id: glow-1
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 1]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-2
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 2]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-3
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 3]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-4
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 4]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-5
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 5]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-6
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 6]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-7
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 7]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: glow-8
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     filter: ["==", ["get", "stop"], 8]
     layout:
       visibility: none
       line-cap: round
+      line-join: round
     paint:
       line-color: "#ffd23f"
-      line-width: 26
-      line-blur: 3
-      line-opacity: 0.85
+      line-width: ["interpolate", ["linear"], ["zoom"], 11, 10, 15, 17]
 
   - id: borders
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220c"
+      url: "data/part4-borders.geojson?v=20261222a"
     layout:
       line-cap: round
       line-join: round
@@ -184,10 +186,11 @@ chapters:
       <p>Parts 1 to 3 showed how Essex County's towns came apart and what the
       split left behind. This part asks what keeps them apart today, when the
       lines between them are mostly ordinary streets.</p>
-      <p>A <b>translucent border</b> is one that people, traffic and money
-      cross freely, while disinvestment, and the tax base that could address
-      it, remain on one side. The term describes some town lines in Essex and
-      not others.</p>
+      <p>A <b>translucent border</b> is a municipal or highway boundary that
+      people, traffic, and those who benefit from regional infrastructure are
+      able to cross freely, while the disinvestment, concentrated pollution,
+      and loss of connectivity that this infrastructure produces remain on one
+      side, and the tax base that could address them remains on the other.</p>
       <p>This part examines eight borders between Newark, Irvington,
       Maplewood, South Orange, Orange and East Orange. All eight are open to
       movement. Four of them separate very different places; the other
@@ -204,18 +207,39 @@ chapters:
     layers:
       hide: [glow-1]
 
+  - id: diagram
+    title: "What crosses a translucent border, and what stops at it"
+    description: >-
+      <p>People and traffic cross the line in both directions, and the
+      benefits of regional infrastructure flow outward. The tax base and
+      investment stop at the line, and the harms of that infrastructure,
+      pollution, disinvestment and lost connectivity, stay on one side.</p>
+      <p class="story-note">A schematic, not a map. Green arrows cross the
+      border; red ones stop at it.</p>
+    image: "images/translucent-diagram.svg?v=20261222a"
+    center: [-74.23644, 40.74837]
+    zoom: 12.19
+    alignment: left
+    layers:
+      hide: [glow-1]
+
   - id: measures
     title: "Each border is measured for what crosses it and what stays on one side"
     description: >-
       <p>Each stop gives the same measures.</p>
-      <p><b>What crosses</b>: walking across the line compared with nearby
-      walks that cross nothing, and commutes across it compared with a model
-      that redraws every commute at random with the same length.</p>
-      <p><b>What stays</b>: taxable property per resident, median household
-      income, the share of school money that comes from the state, and tree
-      canopy within 200&nbsp;m of the line.</p>
-      <p><b>Who knows whom</b>: Facebook friendships between the ZIP codes on
-      each side, compared with what the distance between them predicts.</p>
+      <p><b>People and traffic cross freely</b>: how many streets cross the
+      line, walking across it compared with nearby walks that cross nothing,
+      and commutes across it compared with a model that redraws every commute
+      at random with the same length.</p>
+      <p><b>Harms stay on one side</b>: the share of residents within
+      500&nbsp;m of a limited-access highway, the share of homes vacant, and
+      tree canopy within 200&nbsp;m of the line.</p>
+      <p><b>The tax base stays on the other</b>: taxable property per
+      resident, median household income, and how much of school spending
+      local taxes raise.</p>
+      <p><b>Social ties stop at the line</b>: Facebook friendships between the
+      ZIP codes on each side, compared with what the distance between them
+      predicts.</p>
       <p>Each stop also names a street that crosses the line, with a Street View
       link on each side, about 70&nbsp;m from the border.</p>
     center: [-74.23644, 40.74837]
@@ -239,9 +263,7 @@ chapters:
         <li><b>State share of school revenue:</b> Irvington 86%, Newark 85%</li>
         <li><b>Tree canopy:</b> Irvington 15%, Newark 19% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Springfield Avenue</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.729303,-74.215849&heading=73&pitch=0&fov=90" target="_blank" rel="noopener">Irvington side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.729663,-74.214258&heading=253&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
+      <p class="stop-sv">Street View on <b>Springfield Avenue</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.729303,-74.215849&heading=73&pitch=0&fov=90" target="_blank" rel="noopener">Irvington side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.729663,-74.214258&heading=253&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -267,9 +289,7 @@ chapters:
         <li><b>State share of school revenue:</b> Irvington 86%, Maplewood 26%</li>
         <li><b>Tree canopy:</b> Irvington 15%, Maplewood 24% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Springfield Avenue</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.723613,-74.248822&heading=260&pitch=0&fov=90" target="_blank" rel="noopener">Irvington side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.723395,-74.250456&heading=80&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a></p>
+      <p class="stop-sv">Street View on <b>Springfield Avenue</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.723613,-74.248822&heading=260&pitch=0&fov=90" target="_blank" rel="noopener">Irvington side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.723395,-74.250456&heading=80&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -295,9 +315,7 @@ chapters:
         <li><b>State share of school revenue:</b> Newark 85%, Maplewood 26%</li>
         <li><b>Tree canopy:</b> Maplewood 27%, Newark 25% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Putnam Street</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.732662,-74.244404&heading=2&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.733084,-74.243588&heading=289&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
+      <p class="stop-sv">Street View on <b>Putnam Street</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=YBqs9S3EDX2p_ASi5l68Ug&viewpoint=40.733601,-74.245613&heading=294&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.733084,-74.243588&heading=289&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -323,9 +341,7 @@ chapters:
         <li><b>State share of school revenue:</b> Maplewood 26%, South Orange 26% (same district)</li>
         <li><b>Tree canopy:</b> Maplewood 60%, South Orange 41% within 200&nbsp;m (the 6th largest gap of 48 town borders measured)</li>
       </ul>
-      <p class="stop-sv">Street View on <b>South Orange Avenue</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.74838,-74.28363&heading=138&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.747385,-74.282616&heading=327&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a></p>
+      <p class="stop-sv">Street View on <b>South Orange Avenue</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.74838,-74.28363&heading=138&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.747385,-74.282616&heading=327&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -351,9 +367,7 @@ chapters:
         <li><b>State share of school revenue:</b> East Orange 83%, South Orange 26%</li>
         <li><b>Tree canopy:</b> East Orange 6%, South Orange 35% within 200&nbsp;m (the 3rd largest gap of 48 town borders measured)</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Finlay Place and Ross Street</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.750946,-74.236882&heading=30&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.75265,-74.234395&heading=232&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a></p>
+      <p class="stop-sv">Street View: <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=LXY5y4ciFvTgiSb1C_SRcg&viewpoint=40.750363,-74.235907&heading=189&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side, Holland Road</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.75265,-74.234395&heading=232&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side, Finlay Place and Ross Street</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -379,9 +393,7 @@ chapters:
         <li><b>State share of school revenue:</b> Orange 87%, South Orange 26%</li>
         <li><b>Tree canopy:</b> Orange 40%, South Orange 44% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Scotland Road</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.755552,-74.250239&heading=19&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.756747,-74.249703&heading=199&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a></p>
+      <p class="stop-sv">Street View on <b>Scotland Road</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=Dr3FMFx0AyUaswAGL6JPHA&viewpoint=40.750803,-74.254277&heading=212&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=FRfj2F54XH7iBOpYl_33PA&viewpoint=40.768514,-74.24051&heading=45&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -407,9 +419,7 @@ chapters:
         <li><b>State share of school revenue:</b> Orange 87%, East Orange 83%</li>
         <li><b>Tree canopy:</b> Orange 21%, East Orange 17% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Main Street</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.768105,-74.221151&heading=120&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.767634,-74.220092&heading=300&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a></p>
+      <p class="stop-sv">Street View on <b>Dr. Martin Luther King Jr. Boulevard</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.768105,-74.221151&heading=120&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.767634,-74.220092&heading=300&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -435,9 +445,7 @@ chapters:
         <li><b>State share of school revenue:</b> East Orange 83%, Newark 85%</li>
         <li><b>Tree canopy:</b> East Orange 18%, Newark 16% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Central Avenue</b>:
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.75086,-74.202961&heading=110&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a> &middot;
-      <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.750428,-74.201401&heading=290&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
+      <p class="stop-sv">Street View on <b>Central Avenue</b>: <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.75086,-74.202961&heading=110&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a> &middot; <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.750428,-74.201401&heading=290&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
       <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
       Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
       NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
@@ -452,11 +460,20 @@ chapters:
     title: "The four translucent borders all separate the inner towns from South Orange–Maplewood"
     description: >-
       <p>All eight borders are open to movement. They differ in what stays on each side.</p>
-      <table class="stop-table">
+      <table class="stop-table summary-table">
         <tr><th></th><th>Translucent (4)</th><th>Open, similar (4)</th></tr>
-        <tr><td>Property per resident gap</td><td>3.2&times;</td><td>1.2&times;</td></tr>
-        <tr><td>Income gap, 2020</td><td>3.6&times;</td><td>1.2&times;</td></tr>
-        <tr><td>Friendships vs distance</td><td>0.7&times;</td><td>2.0&times;</td></tr>
+        <tr class="sec"><th colspan="3">People and traffic cross freely</th></tr>
+        <tr><td>Streets crossing, per mile of line</td><td>6</td><td>9</td></tr>
+        <tr><td>Commutes across</td><td>about as many as predicted</td><td>about as many as predicted</td></tr>
+        <tr class="sec"><th colspan="3">Harms stay on one side (lower-value side vs higher)</th></tr>
+        <tr><td>Residents within 500&nbsp;m of a highway</td><td>44% vs 0%</td><td>41% vs 36%</td></tr>
+        <tr><td>Homes vacant, 2020</td><td>9% vs 5%</td><td>8% vs 8%</td></tr>
+        <tr><td>Tree canopy gap within 200&nbsp;m</td><td>6.8 pts</td><td>3.8 pts</td></tr>
+        <tr class="sec"><th colspan="3">The tax base stays on the other</th></tr>
+        <tr><td>Taxable property per resident</td><td>3.2&times; higher</td><td>1.2&times; higher</td></tr>
+        <tr><td>School taxes raised locally, per pupil</td><td>$3,332 vs $20,457</td><td>$3,810 vs $3,930</td></tr>
+        <tr class="sec"><th colspan="3">Social ties stop at the line</th></tr>
+        <tr><td>Facebook friendships vs what distance predicts</td><td>0.7&times;</td><td>2.0&times;</td></tr>
       </table>
       <p>The four translucent borders all run between the inner towns
       (Newark, Irvington, East Orange, Orange) and the South Orange&ndash;Maplewood
@@ -466,7 +483,11 @@ chapters:
       <p>The town line itself does not make a border translucent. The
       translucent borders are those that divide very different tax bases,
       school systems and social networks while remaining open to movement.</p>
-      <p class="chapter-source">Source: medians of the stop measures above; same sources.</p>
+      <p class="story-note">Each figure is the median of the borders in that group.
+      &ldquo;Lower-value side vs higher&rdquo; compares the town with less taxable
+      property per resident with the town with more.</p>
+      <p class="chapter-source">Sources: as for each stop; highways, NJ Road Centerline with US Census 2020
+      tract populations; vacancy, ACS 2016&ndash;20 (NHGIS).</p>
       <ul class="story-legend one-col">
         <li><span style="background:#6a4ce2"></span>translucent: people cross, the gap stays</li>
         <li><span style="background:#00b894"></span>open and similar: people cross, little gap</li>
@@ -481,15 +502,11 @@ chapters:
     title: "These measures locate the gaps; they do not explain them"
     description: >-
       <p>These measures show where the lines are open and where the gaps sit.
-      They do not show why. That requires comparisons over time and research
-      with residents on each side.</p>
-      <p>Not yet measured: the harm that crosses, such as highway traffic and
-      air pollution passing through the inner towns, and how streets and
-      sidewalks change at each line. The Street View links are a first look;
-      site visits come next.</p>
+      They do not show why. Part 5 sets out what this analysis cannot show and
+      how the work continues.</p>
       <p>Every measure here has its own map, county-wide, in the
       <a href="library.html">Map library</a>.</p>
-      <p><a href="part3-outcomes.html">&larr; Part 3</a> &middot; <a href="./">Back to the start</a></p>
+      <p><a class="part-next" href="part5-limitations.html">Continue to Part 5: Limitations and next steps &rarr;</a></p>
     center: [-74.23644, 40.74837]
     zoom: 12.19
     alignment: left

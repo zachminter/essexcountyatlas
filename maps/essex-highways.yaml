@@ -44,7 +44,7 @@ layers:
       type: geojson
       url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
-      line-color: "#000000"
+      line-color: "#ffffff"
       line-width: 1.6
 
   # Highways beyond the county line, for context (filtered by year).
@@ -87,8 +87,6 @@ layers:
       line-join: round
     paint:
       line-color: "#ffd23f"
-      line-opacity: 0.85
-      line-blur: 3
       line-width: ["interpolate", ["linear"], ["zoom"], 9, 9, 14, 22]
 
   # A dark edge under every open highway and ramp so the colours stand out.

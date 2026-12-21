@@ -513,7 +513,7 @@ layers:
       type: geojson
       url: "data/essex-municipalities.geojson?v=20261221u"
     paint:
-      line-color: "#333333"
+      line-color: "rgba(255,255,255,0.75)"
       line-width: 1
       line-opacity: 0.7
 
@@ -528,5 +528,5 @@ layers:
       type: geojson
       url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
-      line-color: "#000000"
+      line-color: "#ffffff"
       line-width: 2.5

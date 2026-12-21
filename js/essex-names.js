@@ -5,10 +5,11 @@
 
   The basemap draws place names in three layers (label_city, label_town,
   label_village). This file takes the 22 Essex names out of those layers and
-  draws them again in copies placed above every other layer. If the page
-  already shows some town names itself (a story's own capitalised names, or a
-  map's "towns-labels" layer), those names are left out of the copies while
-  that layer is showing, so no name appears twice.
+  draws them again in copies placed above every other layer, in black with a
+  white outline so they read on any colour. When the page shows town names of
+  its own (a story's capitalised focus-town names, the lineage maps' township
+  names, a map's "towns-labels" layer), the copies are hidden while those
+  labels are showing, so the map carries one set of names, not two.
 
   Every map and story page loads it with
     <script type="module" src="js/essex-names.js"></script>
@@ -21,25 +22,11 @@ const BASE_LAYERS = ["label_village", "label_town", "label_city"];
 const NAME = ["coalesce", ["get", "name_en"], ["get", "name"]];
 const PREFIX = "essex-names-";
 
-// The page's own name labels: which Essex names they show right now.
-function namesShownByPage(map) {
-  const shown = new Set();
-  for (const layer of map.getStyle().layers) {
-    if (layer.type !== "symbol" || layer.id.startsWith(PREFIX) || layer.source === "openmaptiles") continue;
-    if (map.getLayoutProperty(layer.id, "visibility") === "none") continue;
-    const tf = layer.layout?.["text-field"];
-    const props = Array.isArray(tf) && tf[0] === "get" ? [tf[1]] : ["name", "town", "label", "title"];
-    for (const f of map.querySourceFeatures(layer.source)) {
-      for (const p of props) {
-        const v = f.properties?.[p];
-        if (typeof v !== "string") continue;
-        const n = v.split("\n")[0].replace(/^City of /i, "").trim().toLowerCase();
-        const hit = ESSEX.find((e) => e.toLowerCase() === n);
-        if (hit) shown.add(hit);
-      }
-    }
-  }
-  return shown;
+// Does the page show labels of its own right now?
+function pageHasLabels(map) {
+  return map.getStyle().layers.some((layer) =>
+    layer.type === "symbol" && !layer.id.startsWith(PREFIX) && layer.source !== "openmaptiles" &&
+    map.getLayoutProperty(layer.id, "visibility") !== "none");
 }
 
 function setUp(map) {
@@ -52,7 +39,9 @@ function setUp(map) {
     // The basemap's own layer no longer draws the 22 names...
     map.setFilter(layer.id, ["all", filter, ["!", ["match", NAME, ESSEX, true, false]]]);
     // ...a copy on top draws them instead.
-    const copy = { ...layer, id: PREFIX + layer.id, filter: ["all", filter, ["match", NAME, ESSEX, true, false]] };
+    const copy = { ...layer, id: PREFIX + layer.id, filter: ["all", filter, ["match", NAME, ESSEX, true, false]],
+      paint: { ...layer.paint, "text-color": "#111111", "text-halo-color": "rgba(255,255,255,0.95)",
+               "text-halo-width": 2, "text-halo-blur": 0 } };
     delete copy.metadata;
     map.addLayer(copy);
   }
@@ -70,13 +59,11 @@ function setUp(map) {
       const top = ids.slice(-copies.length);
       if (copies.some((id) => !top.includes(id))) for (const id of copies) map.moveLayer(id);
 
-      const skip = namesShownByPage(map);
-      const names = ESSEX.filter((n) => !skip.has(n));
-      const key = names.join("|");
-      if (key !== lastKey) {
-        lastKey = key;
+      const hide = pageHasLabels(map);
+      if (hide !== lastKey) {
+        lastKey = hide;
         for (const id of copies) {
-          map.setFilter(id, names.length ? ["all", filters[id], ["match", NAME, names, true, false]] : ["!", true]);
+          map.setFilter(id, hide ? ["!", true] : ["all", filters[id], ["match", NAME, ESSEX, true, false]]);
         }
       }
     } catch (err) {

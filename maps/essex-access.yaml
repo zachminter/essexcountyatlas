@@ -79,7 +79,7 @@ layers:
       type: geojson
       url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
-      line-color: "#000000"
+      line-color: "#ffffff"
       line-width: 1.4
 
   - id: town-lines
@@ -89,7 +89,7 @@ layers:
       # Clipped to the shoreline, so no lines run out into Newark Bay.
       url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
-      line-color: "#333333"
+      line-color: "rgba(255,255,255,0.75)"
       line-width: 1
 
   # Across the border: the borders where the town next door earns 25%+ more.

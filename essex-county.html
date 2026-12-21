@@ -10,7 +10,7 @@
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
   <meta name="theme-color" content="#1b1e18">
-  <link rel="stylesheet" href="css/site.css?v=20261221c">
+  <link rel="stylesheet" href="css/site.css?v=20261221d">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -27,10 +27,11 @@
       <a class="site-name" href="./">Essex County Atlas</a>
       <nav class="site-nav" aria-label="Site">
         <a href="./">Home</a>
-        <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
-        <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
-        <a href="part3-outcomes.html"><span class="part-num">3</span>What the split left</a>
-        <a href="part4-borders.html"><span class="part-num">4</span>Translucent borders</a>
+        <a href="part1-history.html"><span class="part-num">1.</span>How Essex came apart</a>
+        <a href="part2-towns.html"><span class="part-num">2.</span>The focus towns</a>
+        <a href="part3-outcomes.html"><span class="part-num">3.</span>What the split left</a>
+        <a href="part4-borders.html"><span class="part-num">4.</span>Translucent borders</a>
+        <a href="part5-limitations.html"><span class="part-num">5.</span>Limitations and next steps</a>
         <a href="library.html" aria-current="page">Map library</a>
       </nav>
     </div>
@@ -42,7 +43,7 @@
       The map is maps/essex-county.yaml. class="full-page-map" (css/site.css)
       makes it fill the window below the header.
     -->
-    <ml-map src="maps/essex-county.yaml?v=20261221y" class="full-page-map">
+    <ml-map src="maps/essex-county.yaml?v=20261221z" class="full-page-map">
       <!-- A child with slot="top-left" (or top-right, bottom-left, bottom-right) sits in that corner of the map. -->
       <div slot="top-left" class="map-note">
         <strong>Essex County, New Jersey</strong><br>
@@ -103,6 +104,7 @@
     apply();
   </script>
   <script type="module" src="js/basemap-font.js?v=3"></script>
-  <script type="module" src="js/essex-names.js?v=5"></script>
+  <script type="module" src="js/essex-names.js?v=6"></script>
+  <script type="module" src="js/figures.js?v=1"></script>
 </body>
 </html>

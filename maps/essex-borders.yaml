@@ -98,6 +98,8 @@ layers:
     source:
       type: geojson
       url: "data/essex-fiscal-towns.geojson?v=20261221w"
+    # Essex towns only: neighbours outside the county are left unshaded.
+    filter: ["==", ["get", "county"], "Essex"]
     layout:
       visibility: none
     paint:
@@ -146,7 +148,7 @@ layers:
       type: geojson
       url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
-      line-color: "#000000"
+      line-color: "#ffffff"
       line-width: 1.2
       line-opacity: 0.6
 

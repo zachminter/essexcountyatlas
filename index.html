@@ -7,7 +7,7 @@
   <meta name="description" content="So Close, Yet So Divided: how highways entrenched segregation in Essex County, New Jersey, and the translucent borders that keep it in place. A thesis atlas by Zach Minter, Columbia GSAPP.">
   <meta name="theme-color" content="#1b1e18">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css?v=20261221c">
+  <link rel="stylesheet" href="css/site.css?v=20261221d">
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
   </script>
@@ -21,10 +21,11 @@
       <a class="site-name" href="./">Essex County Atlas</a>
       <nav class="site-nav" aria-label="Site">
         <a href="./" aria-current="page">Home</a>
-        <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
-        <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
-        <a href="part3-outcomes.html"><span class="part-num">3</span>What the split left</a>
-        <a href="part4-borders.html"><span class="part-num">4</span>Translucent borders</a>
+        <a href="part1-history.html"><span class="part-num">1.</span>How Essex came apart</a>
+        <a href="part2-towns.html"><span class="part-num">2.</span>The focus towns</a>
+        <a href="part3-outcomes.html"><span class="part-num">3.</span>What the split left</a>
+        <a href="part4-borders.html"><span class="part-num">4.</span>Translucent borders</a>
+        <a href="part5-limitations.html"><span class="part-num">5.</span>Limitations and next steps</a>
         <a href="library.html">Map library</a>
       </nav>
     </div>
@@ -41,7 +42,7 @@
       </div>
       <figure class="hero-map">
         <!-- The map is maps/home.yaml. -->
-        <ml-map src="maps/home.yaml?v=20261221y" aria-label="Map of Newark, Irvington, East Orange, Orange, Maplewood and South Orange, with eight town borders marked"></ml-map>
+        <ml-map src="maps/home.yaml?v=20261221z" aria-label="Map of Newark, Irvington, East Orange, Orange, Maplewood and South Orange, with eight town borders marked"></ml-map>
         <figcaption>
           The six focus towns, shaded by taxable property per resident (darker
           means more), and the eight borders examined in Part 4.<br>
@@ -53,30 +54,28 @@
 
     <section class="home-figures" aria-labelledby="figures-title">
       <div class="container">
-        <h2 id="figures-title">One border, three measures: Irvington and Maplewood along Springfield Avenue</h2>
-        <dl class="figure-row">
-          <div>
-            <dt>Median household income, Maplewood &divide; Irvington, 1970 and 2020
-              <span class="src">US Census 1970 and 2020, via IPUMS NHGIS</span></dt>
-            <dd>1.8&times; &rarr; 3.5&times;</dd>
-          </div>
-          <div>
-            <dt>Streets that cross the 1.6-mile town line
-              <span class="src">OpenStreetMap walking network, 2026</span></dt>
-            <dd>10</dd>
-          </div>
-          <div>
-            <dt>Facebook friendships between ZIP codes 07111 and 07040, relative to what distance predicts
-              <span class="src">Meta Social Connectedness Index</span></dt>
-            <dd>0.69&times;</dd>
-          </div>
-        </dl>
+        <h2 id="figures-title">Ten streets cross the line between Irvington and Maplewood; the tax base does not.</h2>
+        <p class="figures-lede">The two towns meet along a 1.6-mile line that Springfield Avenue and nine other
+        streets cross. What each town has to work with stops at that line.</p>
+        <table class="compare-table">
+          <caption class="visually-hidden">Irvington and Maplewood compared</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Irvington</th><th scope="col">Maplewood</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Median household income</th><td>$61,609</td><td>$173,500</td><td>ACS 2020&ndash;24</td></tr>
+            <tr><th scope="row">Taxable property per resident</th><td>$82,462</td><td>$251,384</td><td>NJ Table of Equalized Valuations 2026</td></tr>
+            <tr><th scope="row">School taxes raised locally, per pupil</th><td>$2,959</td><td>$20,457</td><td>NJ DOE Taxpayers' Guide 2026</td></tr>
+            <tr><th scope="row">Residents within 500&nbsp;m of a highway</th><td>63%</td><td>0%</td><td>NJ Road Centerline; Census 2020</td></tr>
+            <tr><th scope="row">Facebook friendships across the line</th><td colspan="2">0.69&times; what distance predicts (ZIP codes 07111 and 07040)</td><td>Meta Social Connectedness Index</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section class="home-parts" aria-labelledby="parts-title">
       <div class="container">
-        <h2 id="parts-title">The atlas in four parts</h2>
+        <h2 id="parts-title">The atlas in five parts</h2>
         <ol class="part-list">
           <li><span class="num" aria-hidden="true">01</span>
             <a href="part1-history.html">How Essex came apart</a>
@@ -96,9 +95,12 @@
             across the six towns.</p></li>
           <li><span class="num" aria-hidden="true">04</span>
             <a href="part4-borders.html">Translucent borders</a>
-            <p>Eight town borders measured for what crosses them (walking routes,
-            commutes, social ties) and what stays on one side (tax base, income,
-            school funding, canopy).</p></li>
+            <p>Eight town borders measured against one definition: what people and
+            traffic cross freely, which harms stay on one side, where the tax base
+            stays, and whether social ties cross the line.</p></li>
+          <li><span class="num" aria-hidden="true">05</span>
+            <a href="part5-limitations.html">Limitations and next steps</a>
+            <p>What these measures cannot show, and how the work continues.</p></li>
         </ol>
       </div>
     </section>
@@ -116,7 +118,7 @@
           on their own, establish what caused them.</p>
         </div>
         <aside aria-label="Map library">
-          <p>Every map in the four parts, and several that are not, can be
+          <p>Every map in the five parts, and several that are not, can be
           explored on its own in the <a href="library.html">Map library</a>.</p>
         </aside>
       </div>
@@ -127,6 +129,7 @@
     <div class="container">Essex County Atlas &middot; Zach Minter, Columbia GSAPP, 2026</div>
   </footer>
   <script type="module" src="js/basemap-font.js?v=3"></script>
-  <script type="module" src="js/essex-names.js?v=5"></script>
+  <script type="module" src="js/essex-names.js?v=6"></script>
+  <script type="module" src="js/figures.js?v=1"></script>
 </body>
 </html>

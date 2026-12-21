@@ -199,8 +199,8 @@ h1, h2, h3, h4 {
   text-underline-offset: 0.4em;
 }
 .site-nav .part-num {
-  color: var(--muted);
-  margin-right: 0.2rem;
+  color: inherit;
+  margin-right: 0.3rem;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -413,6 +413,8 @@ html ml-scrollytelling[class] .scrolly-footer {
   --footer-text: var(--muted);
   font-size: 0.875rem;
   border-top: 1px solid var(--border);
+  min-height: 0 !important;
+  padding: 1.5rem 1.25rem 2rem !important;
 }
 html ml-scrollytelling .scrolly-footer p {
   max-width: 48rem;
@@ -503,8 +505,24 @@ ml-scrollytelling .chapter-source {
   padding: 4rem 0 3rem;
 }
 .home-figures .container {
-  max-width: 84rem;
+  max-width: 64rem;
 }
+.home-figures h2#figures-title {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+}
+.figures-lede { max-width: 60ch; margin: 0 0 1.5rem; color: var(--prose); }
+.compare-table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.compare-table th, .compare-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); text-align: right; }
+.compare-table thead th { color: var(--text-strong); font-size: 0.85rem; font-weight: 700; }
+.compare-table tbody th { text-align: left; font-weight: 500; color: var(--prose); }
+.compare-table td { color: var(--text-strong); font-size: 1.05rem; font-weight: 600; }
+.compare-table td[colspan] { text-align: center; font-size: 0.95rem; }
+.compare-table td:last-child, .compare-table thead th:last-child { color: var(--muted); font-size: 0.78rem; font-weight: 400; text-align: left; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .home-figures h2,
 .home-parts h2,
 .home-about h2 {
@@ -854,8 +872,8 @@ ml-scrollytelling .story-note {
 .barrier-table th { font-weight: 600; }
 
 /* ------------------------------------------------------------ Charts ---- */
-/* The charts are drawn on white: they sit on the dark page as light plates. */
-.panel-chart { display: block; width: 100%; height: auto; margin: 0.5rem 0; border-radius: var(--radius-sm); background: #fff; }
+/* The charts are drawn dark, on the site's surface colour. */
+.panel-chart { display: block; width: 100%; height: auto; margin: 0.5rem 0; border-radius: var(--radius-sm); }
 .canopy-list { margin: 0.25rem 0 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; }
 .canopy-list li { margin: 0.2rem 0; }
 
@@ -911,6 +929,9 @@ ml-scrollytelling .stop-table th, ml-scrollytelling .stop-table td {
   padding: 0.2rem 0.3rem; border-bottom: 1px solid var(--border); text-align: right;
 }
 ml-scrollytelling .stop-table th:first-child, ml-scrollytelling .stop-table td:first-child { text-align: left; }
+ml-scrollytelling .stop-table tr.sec th { padding-top: 0.6rem; text-align: left; color: var(--link); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+ml-scrollytelling .summary-table td { font-size: 0.82rem; }
+ml-scrollytelling .stop-table th { font-size: 0.74rem; font-weight: 600; line-height: 1.25; vertical-align: bottom; color: var(--text-strong); }
 html ml-scrollytelling .chapter-description a.part-next {
   display: inline-block;
   margin-top: 0.5rem;
@@ -959,4 +980,56 @@ ml-scrollytelling .go-deeper { font-size: 0.88rem; }
 
 /* The home page lays out its own sections. */
 body.home-page main { padding: 0; }
-html ml-scrollytelling .chapter-media { background: #fff; }
+html ml-scrollytelling .chapter-media { background: transparent; }
+
+/* ------------------------------------------------ Figures: click to enlarge -- */
+img[data-zoom] { cursor: zoom-in; }
+img[data-zoom]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+dialog.figure-zoom {
+  max-width: min(94vw, 1400px);
+  max-height: 94vh;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: zoom-out;
+}
+dialog.figure-zoom::backdrop { background: rgb(0 0 0 / 0.75); }
+dialog.figure-zoom img { display: block; max-width: 100%; max-height: calc(94vh - 3.5rem); width: auto; height: auto; margin: 0 auto; }
+dialog.figure-zoom img[src$=".svg"], dialog.figure-zoom img[src*=".svg?"] { width: min(90vw, 1100px); }
+.figure-zoom-hint { margin: 0.5rem 0 0; font-size: 0.8rem; text-align: center; }
+
+/* ------------------------------------- Story figures shown beside the map -- */
+.side-figure-panel {
+  position: fixed;
+  z-index: 4;
+  top: calc(var(--header-h) + 1.25rem);
+  right: 1.25rem;
+  width: min(30vw, 26rem);
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgb(27 30 24 / 0.95);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s linear 200ms;
+}
+.side-figure-panel.is-open { opacity: 1; visibility: visible; transition: opacity 200ms ease; }
+.side-figure-panel img { display: block; width: 100%; height: auto; max-height: calc(100vh - var(--header-h) - 6rem); object-fit: contain; border-radius: var(--radius-sm); }
+.side-figure-panel p { margin: 0.45rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+
+/* Lineage legend: each family in two shades (new since the last map, and earlier). */
+ml-scrollytelling .fam-legend span + span { margin-left: -0.3rem; }
+ml-scrollytelling .fam-legend .lg-head { font-size: 0.72rem; color: var(--muted); }
+ml-scrollytelling .fam-legend .lg-head .lg-pair { width: auto; height: auto; border: 0; margin: 0 0.15rem 0 0; }
+
+/* Part 5: a written page. */
+.prose-page { max-width: 46rem; padding-top: 2.5rem; padding-bottom: 3rem; }
+.prose-page p { max-width: 68ch; line-height: 1.65; }
+.prose-page .next-steps { padding-left: 1.1rem; max-width: 68ch; line-height: 1.6; }
+.prose-page .next-steps li { margin: 0 0 0.75rem; }
+.prose-page .part-links { margin-top: 2rem; color: var(--muted); }
+/* Part 2's town table: keep each "1960 → 2020" pair on one line. */
+ml-scrollytelling .stop-table:not(.summary-table) td { white-space: nowrap; font-size: 0.82rem; }

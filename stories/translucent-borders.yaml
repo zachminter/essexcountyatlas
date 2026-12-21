@@ -324,8 +324,6 @@ layers:
     paint:
       line-color: "#ffd23f"
       line-width: 16
-      line-blur: 5
-      line-opacity: 0.9
 
 chapters:
   - id: intro
@@ -334,10 +332,11 @@ chapters:
       <p>Essex County is split into 22 municipalities. Most of the lines
       between them are invisible on the ground: the same street, the same
       houses, a different sign.</p>
-      <p>A <b>translucent border</b> is a line like this. People, traffic and
-      money pass through it, but the harm of disinvestment, and the tax base
-      that could repair it, stay on one side. The line works less as a
-      physical wall than as a social and fiscal one.</p>
+      <p>A <b>translucent border</b> is a municipal or highway boundary that
+      people, traffic, and those who benefit from regional infrastructure are
+      able to cross freely, while the disinvestment, concentrated pollution,
+      and loss of connectivity that this infrastructure produces remain on one
+      side, and the tax base that could address them remains on the other.</p>
       <p>This story tests that idea with Essex County's borders: what crosses
       them, what stays on each side, and what the difference looks like on the
       ground. Scroll down.</p>
