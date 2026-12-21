@@ -185,7 +185,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part2-highway-band.geojson?v=20261220a"
+      url: "data/part2-highway-band.geojson?v=20261221b"
     layout:
       visibility: none
     paint:
@@ -341,7 +341,7 @@ chapters:
         <li><span style="background:#f1eef6"></span>under 20%</li>
       </ul>
 
-    image: "images/part2-white.svg?v=20261220a"
+    image: "images/part2-white.svg?v=20261221b"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -424,7 +424,7 @@ chapters:
         <li><span style="background:#8c510a"></span>under half</li>
       </ul>
 
-    image: "images/part2-income.svg?v=20261220a"
+    image: "images/part2-income.svg?v=20261221b"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left

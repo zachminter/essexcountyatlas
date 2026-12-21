@@ -18,7 +18,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-founded.geojson?v=20261220a"
+      url: "data/part1-founded.geojson?v=20261221b"
     layout:
       visibility: none
     paint:
@@ -37,6 +37,66 @@ layers:
         - "#f7fbff"
         - "#dddddd"
       fill-opacity: 0.85
+
+  - id: lin-1797
+    type: fill
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1797]
+    layout:
+      visibility: none
+    paint:
+      fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
+      fill-opacity: 0.92
+
+  - id: lin-1813
+    type: fill
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1813]
+    layout:
+      visibility: none
+    paint:
+      fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
+      fill-opacity: 0.92
+
+  - id: lin-1840
+    type: fill
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1840]
+    layout:
+      visibility: none
+    paint:
+      fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
+      fill-opacity: 0.92
+
+  - id: lin-1869
+    type: fill
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1869]
+    layout:
+      visibility: none
+    paint:
+      fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
+      fill-opacity: 0.92
+
+  - id: lin-1908
+    type: fill
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1908]
+    layout:
+      visibility: none
+    paint:
+      fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
+      fill-opacity: 0.92
 
   - id: redlining
     type: fill
@@ -194,6 +254,66 @@ layers:
       line-color: "#6f6f6f"
       line-width: 0.9
 
+  - id: lin-line-1797
+    type: line
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1797]
+    layout:
+      visibility: none
+    paint:
+      line-color: "#ffffff"
+      line-width: 2.2
+
+  - id: lin-line-1813
+    type: line
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1813]
+    layout:
+      visibility: none
+    paint:
+      line-color: "#ffffff"
+      line-width: 2.2
+
+  - id: lin-line-1840
+    type: line
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1840]
+    layout:
+      visibility: none
+    paint:
+      line-color: "#ffffff"
+      line-width: 2.2
+
+  - id: lin-line-1869
+    type: line
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1869]
+    layout:
+      visibility: none
+    paint:
+      line-color: "#ffffff"
+      line-width: 2.2
+
+  - id: lin-line-1908
+    type: line
+    source:
+      type: geojson
+      url: "data/part1-lineage.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1908]
+    layout:
+      visibility: none
+    paint:
+      line-color: "#ffffff"
+      line-width: 2.2
+
   - id: hw-1977
     type: line
     source:
@@ -257,10 +377,95 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-founded-labels.geojson?v=20261220a"
+      url: "data/part1-founded-labels.geojson?v=20261221b"
     layout:
       visibility: none
       text-field: ["get", "label"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+      text-allow-overlap: true
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.95)"
+      text-halo-width: 2
+
+  - id: lin-lab-1797
+    type: symbol
+    source:
+      type: geojson
+      url: "data/part1-lineage-labels.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1797]
+    layout:
+      visibility: none
+      text-field: ["get", "text"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+      text-allow-overlap: true
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.95)"
+      text-halo-width: 2
+
+  - id: lin-lab-1813
+    type: symbol
+    source:
+      type: geojson
+      url: "data/part1-lineage-labels.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1813]
+    layout:
+      visibility: none
+      text-field: ["get", "text"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+      text-allow-overlap: true
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.95)"
+      text-halo-width: 2
+
+  - id: lin-lab-1840
+    type: symbol
+    source:
+      type: geojson
+      url: "data/part1-lineage-labels.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1840]
+    layout:
+      visibility: none
+      text-field: ["get", "text"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+      text-allow-overlap: true
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.95)"
+      text-halo-width: 2
+
+  - id: lin-lab-1869
+    type: symbol
+    source:
+      type: geojson
+      url: "data/part1-lineage-labels.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1869]
+    layout:
+      visibility: none
+      text-field: ["get", "text"]
+      text-font: ["Noto Sans Bold"]
+      text-size: 12
+      text-allow-overlap: true
+    paint:
+      text-color: "#111111"
+      text-halo-color: "rgba(255,255,255,0.95)"
+      text-halo-width: 2
+
+  - id: lin-lab-1908
+    type: symbol
+    source:
+      type: geojson
+      url: "data/part1-lineage-labels.geojson?v=20261221b"
+    filter: ["==", ["get", "snap"], 1908]
+    layout:
+      visibility: none
+      text-field: ["get", "text"]
       text-font: ["Noto Sans Bold"]
       text-size: 12
       text-allow-overlap: true
@@ -281,7 +486,111 @@ chapters:
     alignment: left
     layers:
       show: []
-      hide: [founded, redlining, race-1960, race-1970, majority, income-2020, hw-1977, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
+
+  - id: lineage-1797
+    title: "Before 1798: one Newark"
+    description: >-
+      <p>Newark was settled in 1666. Until 1798 Newark Township covered nearly all of what is now Essex County: the Oranges, Irvington, Maplewood, South Orange, Bloomfield, Montclair, Belleville, Nutley and the hills to the west. Only Millburn, then part of Springfield Township, lay outside it.</p>
+      <p>Scroll on to watch it split.</p>
+            <ul class="story-legend one-col">
+        <li><span style="background:#1f4e9c"></span>Newark</li>
+        <li><span style="background:#f47230"></span>from Orange</li>
+        <li><span style="background:#008a17"></span>from Bloomfield</li>
+        <li><span style="background:#f2a600"></span>from Caldwell Township</li>
+        <li><span style="background:#b8b8b8"></span>Springfield Township (now Union County)</li>
+      </ul>
+
+      <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+    center: [-74.245, 40.787]
+    zoom: 10.55
+    alignment: left
+    layers:
+      show: [lin-1797, lin-line-1797, lin-lab-1797]
+      hide: [founded, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
+
+  - id: lineage-1813
+    title: "1798–1813: the first splits"
+    description: >-
+      <p>Caldwell Township (today's Fairfield) formed in 1798 from the western hills. Orange left Newark Township in 1806 and Bloomfield in 1812. Livingston came out of Caldwell Township in 1813.</p>
+      <p>Each colour is a branch: the towns that later split from Orange, from Bloomfield and from Caldwell Township.</p>
+            <ul class="story-legend one-col">
+        <li><span style="background:#1f4e9c"></span>Newark</li>
+        <li><span style="background:#f47230"></span>from Orange</li>
+        <li><span style="background:#008a17"></span>from Bloomfield</li>
+        <li><span style="background:#f2a600"></span>from Caldwell Township</li>
+        <li><span style="background:#b8b8b8"></span>Springfield Township (now Union County)</li>
+      </ul>
+
+      <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+    center: [-74.245, 40.787]
+    zoom: 10.55
+    alignment: left
+    layers:
+      show: [lin-1813, lin-line-1813, lin-lab-1813]
+      hide: [founded, lin-1797, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1840, lin-lab-1869, lin-lab-1908]
+
+  - id: lineage-1840
+    title: "1834–1840: Clinton Township and Belleville"
+    description: >-
+      <p>In 1834 Orange's southern part became Clinton Township: the land that is now Irvington and Maplewood. Belleville left Bloomfield in 1839. Newark became a city in 1836.</p>
+            <ul class="story-legend one-col">
+        <li><span style="background:#1f4e9c"></span>Newark</li>
+        <li><span style="background:#f47230"></span>from Orange</li>
+        <li><span style="background:#008a17"></span>from Bloomfield</li>
+        <li><span style="background:#f2a600"></span>from Caldwell Township</li>
+        <li><span style="background:#b8b8b8"></span>Springfield Township (now Union County)</li>
+      </ul>
+
+      <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+    center: [-74.245, 40.787]
+    zoom: 10.55
+    alignment: left
+    layers:
+      show: [lin-1840, lin-line-1840, lin-lab-1840]
+      hide: [founded, lin-1797, lin-1813, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1869, lin-lab-1908]
+
+  - id: lineage-1869
+    title: "1857–1869: Orange breaks up"
+    description: >-
+      <p>Millburn formed from Springfield Township in 1857. In 1861 South Orange Township (today's Maplewood) formed from Clinton Township and Orange. East Orange and West Orange left Orange in 1863. Montclair left Bloomfield in 1868, and South Orange became a village inside South Orange Township in 1869.</p>
+      <p>The Oranges split over local disputes about the cost of paid police, fire and street departments.</p>
+            <ul class="story-legend one-col">
+        <li><span style="background:#1f4e9c"></span>Newark</li>
+        <li><span style="background:#f47230"></span>from Orange</li>
+        <li><span style="background:#008a17"></span>from Bloomfield</li>
+        <li><span style="background:#f2a600"></span>from Caldwell Township</li>
+        <li><span style="background:#b8b8b8"></span>Springfield Township (now Union County)</li>
+      </ul>
+
+      <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+    center: [-74.245, 40.787]
+    zoom: 10.55
+    alignment: left
+    layers:
+      show: [lin-1869, lin-line-1869, lin-lab-1869]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1908]
+
+  - id: lineage-1908
+    title: "1874–1908: the last towns"
+    description: >-
+      <p>Irvington became a village in 1874, Nutley (as Franklin Township) the same year. The Caldwell branch split into Caldwell, Verona Township (now Cedar Grove), North Caldwell, Essex Fells, West Caldwell and Verona; Glen Ridge left Bloomfield in 1895, and Roseland left Livingston in 1908. The rest of Clinton Township went to Newark in 1902.</p>
+      <p>By 1908 the county had the 22 municipalities it has today. South Orange Township was renamed Maplewood in 1922.</p>
+            <ul class="story-legend one-col">
+        <li><span style="background:#1f4e9c"></span>Newark</li>
+        <li><span style="background:#f47230"></span>from Orange</li>
+        <li><span style="background:#008a17"></span>from Bloomfield</li>
+        <li><span style="background:#f2a600"></span>from Caldwell Township</li>
+        <li><span style="background:#b8b8b8"></span>Springfield Township (now Union County)</li>
+      </ul>
+
+      <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+    center: [-74.245, 40.787]
+    zoom: 10.55
+    alignment: left
+    layers:
+      show: [lin-1908, lin-line-1908, lin-lab-1908]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869]
 
   - id: split
     title: "One township, then many"
@@ -303,7 +612,7 @@ chapters:
     alignment: left
     layers:
       show: [founded, founded-labels]
-      hide: [redlining, race-1960, race-1970, majority, income-2020, hw-1977, glow-gsp, glow-280, glow-78]
+      hide: [lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: connected
     title: "Split in government, joined by track"
@@ -311,13 +620,13 @@ chapters:
       <p>The separate towns stayed one region. The Morris &amp; Essex railroad reached Orange in 1836. Horsecars ran up Main Street from Newark to Orange from 1862 and along South Orange Avenue from 1865; the lines were electrified in the 1890s. Newark's City Subway opened in 1935.</p>
       <p>People lived in one town and worked in another. Newark was the centre: in 1950 it still had 438,776 residents. Then the city lost people for four decades, 37% of them between 1950 and 1990, while the other 21 towns grew.</p>
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-population.html">Population by decade</a></p>
-    image: "images/part1-population.svg?v=20261220a"
+    image: "images/part1-population.svg?v=20261221b"
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
     layers:
       show: [founded]
-      hide: [redlining, race-1960, race-1970, majority, income-2020, hw-1977, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: redlining
     title: "1930s: grading the neighbourhoods"
@@ -338,7 +647,7 @@ chapters:
     alignment: left
     layers:
       show: [redlining]
-      hide: [founded, race-1960, race-1970, majority, income-2020, hw-1977, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: race-1960
     title: "1960: the county before the change"
@@ -358,7 +667,7 @@ chapters:
     alignment: left
     layers:
       show: [race-1960]
-      hide: [founded, redlining, race-1970, majority, income-2020, hw-1977, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: highways
     title: "1950s–1970s: the highways"
@@ -376,7 +685,7 @@ chapters:
     alignment: left
     layers:
       show: [race-1960, hw-1977, glow-gsp, glow-280, glow-78]
-      hide: [founded, redlining, race-1970, majority, income-2020, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: uprising
     title: "1967 and after"
@@ -396,7 +705,7 @@ chapters:
     alignment: left
     layers:
       show: [race-1970, hw-1977]
-      hide: [founded, redlining, race-1960, majority, income-2020, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: majority
     title: "The change moves outward from Newark"
@@ -418,7 +727,7 @@ chapters:
     alignment: left
     layers:
       show: [majority, hw-1977]
-      hide: [founded, redlining, race-1960, race-1970, income-2020, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: income-2020
     title: "2020: two counties in one"
@@ -442,7 +751,7 @@ chapters:
     alignment: left
     layers:
       show: [income-2020]
-      hide: [founded, redlining, race-1960, race-1970, majority, hw-1977, glow-gsp, glow-280, glow-78, founded-labels]
+      hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
 footer: >-
   <p>Data: US Census 1930&ndash;2020 (NHGIS tracts from 1960; town totals for every year).
