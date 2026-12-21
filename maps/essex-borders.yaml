@@ -31,7 +31,7 @@
 type: map
 id: essex-borders
 config:
-  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  mapStyle: "styles/basemap.json?v=1"
   center: [-74.245, 40.79]
   zoom: 10.6
   minZoom: 8.5

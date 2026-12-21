@@ -8,7 +8,7 @@ theme: light
 showMarkers: false
 
 config:
-  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  mapStyle: "styles/basemap.json?v=1"
   center: [-74.245, 40.787]
   zoom: 10.55
   interactive: false

@@ -18,7 +18,7 @@ showMarkers: true
 markerColor: "#333333"
 
 config:
-  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  mapStyle: "styles/basemap.json?v=1"
   center: [-74.251, 40.733]
   zoom: 12.6
   interactive: false

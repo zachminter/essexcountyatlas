@@ -13,7 +13,7 @@
 type: map
 id: essex-fiscal
 config:
-  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  mapStyle: "styles/basemap.json?v=1"
   center: [-74.245, 40.79]
   zoom: 10.9
   minZoom: 9.5

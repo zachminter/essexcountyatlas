@@ -21,7 +21,7 @@
 type: map
 id: essex-population
 config:
-  mapStyle: "https://tiles.openfreemap.org/styles/positron"
+  mapStyle: "styles/basemap.json?v=1"
   center: [-74.245, 40.792]
   zoom: 10.6
   # Keep the view on New Jersey: you can't zoom out past a small view of the
