@@ -40,7 +40,7 @@ layers:
         - "#5ab4ac"
         - 2
         - "#01665e"
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
 
   - id: value
@@ -63,7 +63,7 @@ layers:
         - "#74a9cf"
         - 450000
         - "#2b8cbe"
-      fill-opacity: 0.8
+      fill-opacity: 1
 
   - id: canopy
     type: fill
@@ -89,7 +89,7 @@ layers:
         - "#238b45"
         - 60
         - "#005a32"
-      fill-opacity: 0.85
+      fill-opacity: 1
 
   - id: nocar
     type: fill
@@ -113,7 +113,7 @@ layers:
         - "#756bb1"
         - 45
         - "#54278f"
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.35)"
 
   - id: sfave-tracts

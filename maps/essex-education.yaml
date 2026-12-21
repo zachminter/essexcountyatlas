@@ -75,7 +75,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     # 1940 and 1950 mix Newark census tracts with whole suburbs (kind: town),
     # hand-transcribed from the printed census volumes; each feature carries
@@ -115,7 +115,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -152,7 +152,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -194,7 +194,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -236,7 +236,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -278,7 +278,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -320,7 +320,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -362,7 +362,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:
@@ -404,7 +404,7 @@ layers:
         - "#31a354"      # 40-60 %
         - 60
         - "#006d2c"      # 60-100 %
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
     interactive:
       hover:

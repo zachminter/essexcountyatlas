@@ -68,7 +68,7 @@ layers:
         - "#238b45"
         - 60
         - "#005a32"
-      fill-opacity: 0.85
+      fill-opacity: 1
     interactive:
       hover:
         cursor: pointer

@@ -77,7 +77,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -118,7 +118,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -159,7 +159,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -200,7 +200,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -241,7 +241,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -282,7 +282,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -323,7 +323,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -364,7 +364,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -405,7 +405,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -456,7 +456,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -499,7 +499,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -542,7 +542,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -585,7 +585,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -628,7 +628,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -671,7 +671,7 @@ layers:
         - "#4393c3"      # gained 25-50 %
         - 50
         - "#2166ac"      # gained more than 50 %
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:

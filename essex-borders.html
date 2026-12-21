@@ -44,7 +44,7 @@
       measure buttons recolour the border lines and "Show test pairs" turns on
       the sample-line layer.
     -->
-    <ml-map src="maps/essex-borders.yaml?v=20261221w" class="full-page-map">
+    <ml-map src="maps/essex-borders.yaml?v=20261221y" class="full-page-map">
       <div slot="top-left" class="decade-panel">
         <h1>How connected are Essex County&rsquo;s towns?</h1>
         <div class="view-buttons" id="view-buttons" role="group" aria-label="Map view">
@@ -587,7 +587,7 @@
         }
         map.addSource("tracts", { type: "geojson", data: tracts });
         map.addSource("flows", { type: "geojson", data: fc([]) });
-        map.addLayer({ id: "tract-fill", type: "fill", source: "tracts", paint: { "fill-opacity": 0.75, "fill-color": NONE } }, below());
+        map.addLayer({ id: "tract-fill", type: "fill", source: "tracts", paint: { "fill-opacity": 1, "fill-color": NONE } }, below());
         map.addLayer({ id: "tract-line", type: "line", source: "tracts", paint: { "line-color": "#fff", "line-width": 0.4 } }, below());
         map.addLayer({ id: "tract-sel", type: "line", source: "tracts", filter: ["==", ["get", "id"], -1],
           paint: { "line-color": "#111", "line-width": 3 } });
@@ -606,7 +606,7 @@
           fetch(`data/essex-sci-zips.geojson?v=${V}`).then((r) => r.json()),
           fetch(`data/essex-sci-ties.json?v=${V}`).then((r) => r.json())]);
         map.addSource("zips", { type: "geojson", data: zipsData });
-        map.addLayer({ id: "zip-fill", type: "fill", source: "zips", paint: { "fill-opacity": 0.75, "fill-color": NONE } }, below());
+        map.addLayer({ id: "zip-fill", type: "fill", source: "zips", paint: { "fill-opacity": 1, "fill-color": NONE } }, below());
         map.addLayer({ id: "zip-line", type: "line", source: "zips",
           paint: { "line-color": ["case", ["get", "essex"], "#6b6b6b", "#c8c8c8"], "line-width": ["case", ["get", "essex"], 1, 0.4] } }, below());
         map.addLayer({ id: "zip-sel", type: "line", source: "zips", filter: ["==", ["get", "zip"], ""],

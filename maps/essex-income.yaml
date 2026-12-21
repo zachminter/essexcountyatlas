@@ -100,7 +100,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     # 1940: Newark only (city total); see the note at the top of this file.
     interactive:
@@ -142,7 +142,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     # 1950 is whole towns (no tract data); popup text is pre-built per feature.
     interactive:
@@ -184,7 +184,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -234,7 +234,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -284,7 +284,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -334,7 +334,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -384,7 +384,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -434,7 +434,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:
@@ -484,7 +484,7 @@ layers:
         - "#5ab4ac"      # 1.5-2x
         - 2
         - "#01665e"      # 2x or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
     interactive:
       hover:

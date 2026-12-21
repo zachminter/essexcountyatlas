@@ -99,7 +99,7 @@ layers:
         - ["==", ["get", "combined_s"], 4]
         - "#d4666a"
         - "#e1e1e1"     # 0: not graded on either map (No Data)
-      fill-opacity: 0.75
+      fill-opacity: 1
       # No borders on the redlining polygons: a fully transparent outline.
       fill-outline-color: "rgba(0,0,0,0)"
     legend: false

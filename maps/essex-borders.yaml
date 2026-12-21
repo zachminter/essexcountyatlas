@@ -75,7 +75,7 @@ layers:
         - "#9e9ac8"
         - 0.6
         - "#6a51a3"
-      fill-opacity: 0.8
+      fill-opacity: 1
     interactive:
       hover:
         cursor: pointer
@@ -113,7 +113,7 @@ layers:
         - "#74a9cf"
         - 450000
         - "#2b8cbe"      # $450,000 or more
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "#ffffff"
     interactive:
       hover:

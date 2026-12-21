@@ -54,7 +54,7 @@ layers:
           - "#91cf60"
           - 2
           - "#1a9850"
-      fill-opacity: 0.75
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.7)"
 
   # Tree canopy share of each town (same colours as the Tree canopy page).
@@ -83,7 +83,7 @@ layers:
         - "#238b45"
         - 60
         - "#005a32"
-      fill-opacity: 0.8
+      fill-opacity: 1
 
   # ---- Water, town lines ----------------------------------------------------
   - id: town-lines

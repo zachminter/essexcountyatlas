@@ -51,7 +51,7 @@ layers:
         - ["==", ["get", "combined_s"], 4]
         - "#d4666a"
         - "#e1e1e1"
-      fill-opacity: 0.75
+      fill-opacity: 1
       fill-outline-color: "rgba(0,0,0,0)"
 
   # Percent white by tract (same colours as Race by decade).
@@ -77,7 +77,7 @@ layers:
         - "#2b8cbe"
         - 80
         - "#045a8d"
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
 
   - id: race-1980
@@ -89,7 +89,7 @@ layers:
       visibility: none
     paint:
       fill-color: *race
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
 
   - id: race-2020
@@ -101,7 +101,7 @@ layers:
       visibility: none
     paint:
       fill-color: *race
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
 
   # The census year each 2020 tract first counted fewer than half its people
@@ -134,7 +134,7 @@ layers:
         - 2020
         - "#efedf5"
         - "#f6efd6"
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.4)"
 
   # Income as a share of the US median (same colours as Income by decade).
@@ -164,7 +164,7 @@ layers:
         - "#5ab4ac"
         - 2
         - "#01665e"
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
 
   - id: income-2020
@@ -176,7 +176,7 @@ layers:
       visibility: none
     paint:
       fill-color: *income
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
 
   # Springfield Avenue: tracts within a quarter mile, by town.

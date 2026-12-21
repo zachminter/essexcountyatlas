@@ -36,7 +36,7 @@ layers:
         - "1902-1908"
         - "#f7fbff"
         - "#dddddd"
-      fill-opacity: 0.85
+      fill-opacity: 1
 
   - id: lin-1797
     type: fill
@@ -48,7 +48,7 @@ layers:
       visibility: none
     paint:
       fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
-      fill-opacity: 0.92
+      fill-opacity: 1
 
   - id: lin-1813
     type: fill
@@ -60,7 +60,7 @@ layers:
       visibility: none
     paint:
       fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
-      fill-opacity: 0.92
+      fill-opacity: 1
 
   - id: lin-1840
     type: fill
@@ -72,7 +72,7 @@ layers:
       visibility: none
     paint:
       fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
-      fill-opacity: 0.92
+      fill-opacity: 1
 
   - id: lin-1869
     type: fill
@@ -84,7 +84,7 @@ layers:
       visibility: none
     paint:
       fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
-      fill-opacity: 0.92
+      fill-opacity: 1
 
   - id: lin-1908
     type: fill
@@ -96,7 +96,7 @@ layers:
       visibility: none
     paint:
       fill-color: ["case", ["==", ["get", "new"], 1], ["match", ["get", "family"], "Newark", "#1f4e9c", "Orange", "#f47230", "Bloomfield", "#008a17", "Caldwell", "#f2a600", "Springfield", "#b8b8b8", "#dddddd"], ["match", ["get", "family"], "Newark", "#8fa6ce", "Orange", "#fab898", "Bloomfield", "#80c48b", "Caldwell", "#f8d280", "Springfield", "#dcdcdc", "#dddddd"]]
-      fill-opacity: 0.92
+      fill-opacity: 1
 
   - id: redlining
     type: fill
@@ -123,7 +123,7 @@ layers:
         - ["==", ["get", "combined_s"], 4]
         - "#d4666a"
         - "rgba(0,0,0,0)"
-      fill-opacity: 0.75
+      fill-opacity: 1
       fill-outline-color: "rgba(0,0,0,0)"
 
   - id: race-1960
@@ -148,7 +148,7 @@ layers:
         - "#2b8cbe"
         - 80
         - "#045a8d"
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
 
   - id: race-1970
@@ -173,7 +173,7 @@ layers:
         - "#2b8cbe"
         - 80
         - "#045a8d"
-      fill-opacity: 0.8
+      fill-opacity: 1
       fill-outline-color: "rgba(255,255,255,0.6)"
 
   - id: majority
@@ -204,7 +204,7 @@ layers:
         - 2020
         - "#efedf5"
         - "#f6efd6"
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.4)"
 
   - id: income-2020
@@ -233,7 +233,7 @@ layers:
         - "#5ab4ac"
         - 2
         - "#01665e"
-      fill-opacity: 0.85
+      fill-opacity: 1
       fill-outline-color: "rgba(120,120,120,0.35)"
 
   - id: town-lines
