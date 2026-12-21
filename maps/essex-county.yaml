@@ -34,7 +34,7 @@ layers:
       type: geojson
       url: "data/nj-mask.geojson?v=20261204b"
     paint:
-      fill-color: "#b4b6b4"
+      fill-color: "rgb(34,37,30)"
       fill-opacity: 0.55
 
   # The 22 municipalities: a light fill so you can hover each one for its name.
@@ -75,7 +75,7 @@ layers:
     label: HOLC redlining grade
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261204k"
+      url: "data/essex-redlining.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -127,16 +127,6 @@ layers:
   # filled with the colour the muted water around it shows (positron water
   # under the 55% grey), so Essex appears to end at the real shoreline. The
   # census and municipal data are unchanged.
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(186,190,190)"
-      fill-opacity: 1
-
-  # The county outline, drawn on top.
   - id: county-outline
     type: line
     source:

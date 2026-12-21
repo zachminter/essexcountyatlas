@@ -69,14 +69,14 @@ layers:
       type: geojson
       url: "data/nj-mask.geojson?v=20261204b"
     paint:
-      fill-color: "#b4b6b4"
+      fill-color: "rgb(34,37,30)"
       fill-opacity: 0.55
 
   - id: income-1940
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1940.geojson?v=20261220s"
+      url: "data/essex-income-1940.geojson?v=20261221s"
     layout:
       visibility: visible
     paint:
@@ -118,7 +118,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1950.geojson?v=20261220s"
+      url: "data/essex-income-1950.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -160,7 +160,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1960.geojson?v=20261220s"
+      url: "data/essex-income-1960.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -210,7 +210,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1970.geojson?v=20261220s"
+      url: "data/essex-income-1970.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -260,7 +260,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1980.geojson?v=20261220s"
+      url: "data/essex-income-1980.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -310,7 +310,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1990.geojson?v=20261220s"
+      url: "data/essex-income-1990.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -360,7 +360,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2000.geojson?v=20261220s"
+      url: "data/essex-income-2000.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -410,7 +410,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2010.geojson?v=20261220s"
+      url: "data/essex-income-2010.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -460,7 +460,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2020.geojson?v=20261220s"
+      url: "data/essex-income-2020.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -522,15 +522,6 @@ layers:
   # filled with the colour the muted water around it shows (positron water
   # under the 55% grey), so Essex appears to end at the real shoreline. The
   # census and municipal data are unchanged.
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(186,190,190)"
-      fill-opacity: 1
-
   - id: county-outline
     type: line
     source:

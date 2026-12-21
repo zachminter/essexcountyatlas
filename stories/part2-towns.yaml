@@ -18,7 +18,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261204k"
+      url: "data/essex-redlining.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -96,7 +96,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/story-majority.geojson?v=20261220s"
+      url: "data/story-majority.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -185,21 +185,12 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part2-highway-band.geojson?v=20261221b"
+      url: "data/part2-highway-band.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
       fill-color: "#f47230"
       fill-opacity: 0.25
-
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(194, 200, 202)"
-      fill-opacity: 1
 
   - id: town-lines
     type: line
@@ -341,7 +332,7 @@ chapters:
         <li><span style="background:#f1eef6"></span>under 20%</li>
       </ul>
 
-    image: "images/part2-white.svg?v=20261221b"
+    image: "images/part2-white.svg?v=20261221s"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -424,7 +415,7 @@ chapters:
         <li><span style="background:#8c510a"></span>under half</li>
       </ul>
 
-    image: "images/part2-income.svg?v=20261221b"
+    image: "images/part2-income.svg?v=20261221s"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left

@@ -50,7 +50,7 @@ layers:
       type: geojson
       url: "data/nj-mask.geojson?v=20261204b"
     paint:
-      fill-color: "#b4b6b4"
+      fill-color: "rgb(34,37,30)"
       fill-opacity: 0.55
 
   # "Highway fragmentation" view: towns shaded by the Highway Fragmentation
@@ -59,7 +59,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-town-connectivity.geojson?v=20261211d"
+      url: "data/essex-town-connectivity.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -97,7 +97,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-fiscal-towns.geojson?v=20261219b"
+      url: "data/essex-fiscal-towns.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -191,7 +191,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-border-samples.geojson?v=20261211a"
+      url: "data/essex-border-samples.geojson?v=20261221s"
     layout:
       visibility: none
       line-cap: round
@@ -225,7 +225,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders.geojson?v=20261211c"
+      url: "data/essex-borders.geojson?v=20261221s"
     filter: ["==", ["get", "low_confidence"], true]
     layout:
       line-join: round
@@ -252,7 +252,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders.geojson?v=20261211c"
+      url: "data/essex-borders.geojson?v=20261221s"
     filter: ["==", ["get", "low_confidence"], false]
     layout:
       line-cap: round
@@ -292,7 +292,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders-fiscal.geojson?v=20261219a"
+      url: "data/essex-borders-fiscal.geojson?v=20261221s"
     layout:
       visibility: none
       line-cap: round

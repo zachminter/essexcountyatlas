@@ -25,15 +25,6 @@ controls:
     position: top-right
 
 layers:
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(194, 200, 202)"
-      fill-opacity: 1
-
   - id: county-outline
     type: line
     source:
@@ -56,7 +47,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261220a"
+      url: "data/essex-fiscal-years.geojson?v=20261221s"
     layout:
       line-cap: round
       line-join: round
@@ -68,7 +59,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-fiscal-years.geojson?v=20261220a"
+      url: "data/essex-fiscal-years.geojson?v=20261221s"
     layout:
       line-cap: round
       line-join: round
@@ -107,7 +98,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261219a"
+      url: "data/essex-canopy-towns.geojson?v=20261221s"
     layout:
       text-field: ["get", "town"]
       text-font: ["Noto Sans Bold"]

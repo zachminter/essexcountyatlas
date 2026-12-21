@@ -29,7 +29,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261204k"
+      url: "data/essex-redlining.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -59,7 +59,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-tracts-1960.geojson?v=20261220s"
+      url: "data/essex-tracts-1960.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -84,7 +84,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-tracts-1980.geojson?v=20261220s"
+      url: "data/essex-tracts-1980.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -96,7 +96,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-tracts-2020.geojson?v=20261220s"
+      url: "data/essex-tracts-2020.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -110,7 +110,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/story-majority.geojson?v=20261220s"
+      url: "data/story-majority.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -142,7 +142,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-1970.geojson?v=20261220s"
+      url: "data/essex-income-1970.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -171,7 +171,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-income-2020.geojson?v=20261220s"
+      url: "data/essex-income-2020.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -193,15 +193,6 @@ layers:
       line-dasharray: [2, 1.5]
 
   # ---- Water, town lines ----------------------------------------------------
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(194, 200, 202)"
-      fill-opacity: 1
-
   - id: town-lines
     type: line
     source:

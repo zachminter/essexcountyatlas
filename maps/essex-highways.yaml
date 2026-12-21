@@ -29,15 +29,6 @@ controls:
 layers:
   # Display only: covers the municipal shapes where they run into the Passaic
   # River and Newark Bay (see the other maps).
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(194, 200, 202)"
-      fill-opacity: 1
-
   - id: municipalities-line
     type: line
     source:

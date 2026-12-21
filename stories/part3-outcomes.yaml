@@ -47,7 +47,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-fiscal-towns.geojson?v=20261219b"
+      url: "data/essex-fiscal-towns.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -69,7 +69,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261219a"
+      url: "data/essex-canopy-towns.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -95,7 +95,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-access-bg.geojson?v=20261220s"
+      url: "data/essex-access-bg.geojson?v=20261221s"
     layout:
       visibility: none
     paint:
@@ -127,15 +127,6 @@ layers:
       line-color: "#7a1fa2"
       line-width: 2
       line-dasharray: [2, 1.5]
-
-  - id: essex-water-cover
-    type: fill
-    source:
-      type: geojson
-      url: "data/essex-water-cover.geojson?v=20261204c"
-    paint:
-      fill-color: "rgb(194, 200, 202)"
-      fill-opacity: 1
 
   - id: town-lines
     type: line
@@ -256,7 +247,7 @@ chapters:
     description: >-
       <p>In 1960 a typical home in Maplewood was worth 1.5&times; one in Irvington. By 2020 it was 2.6&times;.</p>
       <p>All six towns rise and fall with the region's housing market, the late-1980s boom and the 2008 crash, but Maplewood and South Orange stay far above the other four throughout. In 2020 homes in Irvington and East Orange were worth less than the US median.</p>
-    image: "images/part3-home-value.svg?v=20261221b"
+    image: "images/part3-home-value.svg?v=20261221s"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -269,7 +260,7 @@ chapters:
     description: >-
       <p>In 1960 between 1% and 5% of homes stood empty in the six towns. From 1980 vacancy climbed in the inner towns, to 8%&ndash;14% in 2010 after the foreclosure crisis. Maplewood and South Orange stayed at or under 6%.</p>
       <p class="story-note">Vacant units include homes for sale or rent and homes held off the market.</p>
-    image: "images/part3-vacancy.svg?v=20261221b"
+    image: "images/part3-vacancy.svg?v=20261221s"
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -366,7 +357,7 @@ chapters:
       <p>The avenue crosses two town lines without a break. Part 4 asks why lines like these, which people cross every day, still hold the differences in place.</p>
       <p><a class="part-next" href="part4-borders.html">Continue to Part 4: Translucent borders &rarr;</a></p>
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-story.html">Irvington and Maplewood, in detail</a></p>
-    image: "images/story-springfield.svg?v=20261221b"
+    image: "images/story-springfield.svg?v=20261221s"
     center: [-74.235, 40.733]
     zoom: 12.6
     alignment: left
