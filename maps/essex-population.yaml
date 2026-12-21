@@ -53,7 +53,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-1940.geojson?v=20261221t"
+      url: "data/essex-population-1940.geojson?v=20261221u"
     layout:
       visibility: visible
     paint:
@@ -94,7 +94,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-1950.geojson?v=20261221t"
+      url: "data/essex-population-1950.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -135,7 +135,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-1960.geojson?v=20261221t"
+      url: "data/essex-population-1960.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -176,7 +176,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-1970.geojson?v=20261221t"
+      url: "data/essex-population-1970.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -217,7 +217,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-1980.geojson?v=20261221t"
+      url: "data/essex-population-1980.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -258,7 +258,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-1990.geojson?v=20261221t"
+      url: "data/essex-population-1990.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -299,7 +299,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-2000.geojson?v=20261221t"
+      url: "data/essex-population-2000.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -340,7 +340,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-2010.geojson?v=20261221t"
+      url: "data/essex-population-2010.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -381,7 +381,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-2020.geojson?v=20261221t"
+      url: "data/essex-population-2020.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -430,7 +430,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-1970.geojson?v=20261221t"
+      url: "data/essex-population-tracts-1970.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -473,7 +473,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-1980.geojson?v=20261221t"
+      url: "data/essex-population-tracts-1980.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -516,7 +516,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-1990.geojson?v=20261221t"
+      url: "data/essex-population-tracts-1990.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -559,7 +559,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-2000.geojson?v=20261221t"
+      url: "data/essex-population-tracts-2000.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -602,7 +602,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-2010.geojson?v=20261221t"
+      url: "data/essex-population-tracts-2010.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -645,7 +645,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-population-tracts-2020.geojson?v=20261221t"
+      url: "data/essex-population-tracts-2020.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -689,7 +689,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson?v=20261221t"
+      url: "data/essex-municipalities.geojson?v=20261221u"
     paint:
       line-color: "#333333"
       line-width: 1
@@ -704,7 +704,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261221t"
+      url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
       line-color: "#000000"
       line-width: 2.5

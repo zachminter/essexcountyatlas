@@ -18,7 +18,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-founded.geojson?v=20261221t"
+      url: "data/part1-founded.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -42,7 +42,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1797]
     layout:
       visibility: none
@@ -54,7 +54,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1813]
     layout:
       visibility: none
@@ -66,7 +66,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1840]
     layout:
       visibility: none
@@ -78,7 +78,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1869]
     layout:
       visibility: none
@@ -90,7 +90,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1908]
     layout:
       visibility: none
@@ -102,7 +102,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-redlining.geojson?v=20261221t"
+      url: "data/essex-redlining.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -180,7 +180,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/story-majority.geojson?v=20261221t"
+      url: "data/story-majority.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -240,7 +240,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities-land.geojson?v=20261221t"
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
       line-color: "#6f6f6f"
       line-width: 0.9
@@ -249,7 +249,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1797]
     layout:
       visibility: none
@@ -261,7 +261,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1813]
     layout:
       visibility: none
@@ -273,7 +273,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1840]
     layout:
       visibility: none
@@ -285,7 +285,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1869]
     layout:
       visibility: none
@@ -297,7 +297,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part1-lineage.geojson?v=20261221t"
+      url: "data/part1-lineage.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1908]
     layout:
       visibility: none
@@ -368,7 +368,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-founded-labels.geojson?v=20261221t"
+      url: "data/part1-founded-labels.geojson?v=20261221u"
     layout:
       visibility: none
       text-field: ["get", "label"]
@@ -384,7 +384,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-lineage-labels.geojson?v=20261221t"
+      url: "data/part1-lineage-labels.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1797]
     layout:
       visibility: none
@@ -401,7 +401,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-lineage-labels.geojson?v=20261221t"
+      url: "data/part1-lineage-labels.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1813]
     layout:
       visibility: none
@@ -418,7 +418,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-lineage-labels.geojson?v=20261221t"
+      url: "data/part1-lineage-labels.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1840]
     layout:
       visibility: none
@@ -435,7 +435,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-lineage-labels.geojson?v=20261221t"
+      url: "data/part1-lineage-labels.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1869]
     layout:
       visibility: none
@@ -452,7 +452,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/part1-lineage-labels.geojson?v=20261221t"
+      url: "data/part1-lineage-labels.geojson?v=20261221u"
     filter: ["==", ["get", "snap"], 1908]
     layout:
       visibility: none
@@ -611,7 +611,7 @@ chapters:
       <p>The separate towns stayed one region. The Morris &amp; Essex railroad reached Orange in 1836. Horsecars ran up Main Street from Newark to Orange from 1862 and along South Orange Avenue from 1865; the lines were electrified in the 1890s. Newark's City Subway opened in 1935.</p>
       <p>People lived in one town and worked in another. Newark was the centre: in 1950 it still had 438,776 residents. Then the city lost people for four decades, 37% of them between 1950 and 1990, while the other 21 towns grew.</p>
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-population.html">Population by decade</a></p>
-    image: "images/part1-population.svg?v=20261221t"
+    image: "images/part1-population.svg?v=20261221u"
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left

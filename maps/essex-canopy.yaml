@@ -48,7 +48,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261221t"
+      url: "data/essex-canopy-towns.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -101,7 +101,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261221t"
+      url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
       line-color: "#000000"
       line-width: 1.4
@@ -110,7 +110,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson?v=20261221t"
+      url: "data/essex-municipalities.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -136,7 +136,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-canopy-borders.geojson?v=20261221t"
+      url: "data/essex-canopy-borders.geojson?v=20261221u"
     filter: ["!=", ["get", "rich_town"], ""]
     layout:
       visibility: none
@@ -159,7 +159,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-canopy-borders.geojson?v=20261221t"
+      url: "data/essex-canopy-borders.geojson?v=20261221u"
     layout:
       line-cap: round
       line-join: round
@@ -171,7 +171,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-canopy-borders.geojson?v=20261221t"
+      url: "data/essex-canopy-borders.geojson?v=20261221u"
     layout:
       line-cap: round
       line-join: round
@@ -209,7 +209,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-canopy-borders.geojson?v=20261221t"
+      url: "data/essex-canopy-borders.geojson?v=20261221u"
     layout:
       visibility: none
       line-cap: round
@@ -241,7 +241,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261221t"
+      url: "data/essex-canopy-towns.geojson?v=20261221u"
     layout:
       visibility: none
       text-field: ["get", "label"]

@@ -59,7 +59,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-town-connectivity.geojson?v=20261221t"
+      url: "data/essex-town-connectivity.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -97,7 +97,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-fiscal-towns.geojson?v=20261221t"
+      url: "data/essex-fiscal-towns.geojson?v=20261221u"
     layout:
       visibility: none
     paint:
@@ -135,7 +135,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-municipalities.geojson?v=20261221t"
+      url: "data/essex-municipalities.geojson?v=20261221u"
     paint:
       line-color: "#9a9a9a"
       line-width: 0.8
@@ -144,7 +144,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261221t"
+      url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
       line-color: "#000000"
       line-width: 1.2
@@ -191,7 +191,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-border-samples.geojson?v=20261221t"
+      url: "data/essex-border-samples.geojson?v=20261221u"
     layout:
       visibility: none
       line-cap: round
@@ -225,7 +225,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders.geojson?v=20261221t"
+      url: "data/essex-borders.geojson?v=20261221u"
     filter: ["==", ["get", "low_confidence"], true]
     layout:
       line-join: round
@@ -252,7 +252,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders.geojson?v=20261221t"
+      url: "data/essex-borders.geojson?v=20261221u"
     filter: ["==", ["get", "low_confidence"], false]
     layout:
       line-cap: round
@@ -292,7 +292,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-borders-fiscal.geojson?v=20261221t"
+      url: "data/essex-borders-fiscal.geojson?v=20261221u"
     layout:
       visibility: none
       line-cap: round

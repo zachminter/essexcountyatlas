@@ -35,7 +35,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-municipalities-land.geojson?v=20261221t"
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
       fill-color: "#e4e4e4"
       fill-opacity: 0.9
@@ -44,7 +44,7 @@ layers:
     type: fill
     source:
       type: geojson
-      url: "data/essex-access-bg.geojson?v=20261221t"
+      url: "data/essex-access-bg.geojson?v=20261221u"
     paint:
       fill-color:
         - step
@@ -77,7 +77,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-county-shoreline.geojson?v=20261221t"
+      url: "data/essex-county-shoreline.geojson?v=20261221u"
     paint:
       line-color: "#000000"
       line-width: 1.4
@@ -87,7 +87,7 @@ layers:
     source:
       type: geojson
       # Clipped to the shoreline, so no lines run out into Newark Bay.
-      url: "data/essex-municipalities-land.geojson?v=20261221t"
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
     paint:
       line-color: "#333333"
       line-width: 1
@@ -97,7 +97,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/essex-canopy-borders.geojson?v=20261221t"
+      url: "data/essex-canopy-borders.geojson?v=20261221u"
     filter: ["!=", ["get", "rich_town"], ""]
     layout:
       visibility: none
@@ -133,7 +133,7 @@ layers:
     type: symbol
     source:
       type: geojson
-      url: "data/essex-canopy-towns.geojson?v=20261221t"
+      url: "data/essex-canopy-towns.geojson?v=20261221u"
     layout:
       text-field: ["get", "town"]
       text-font: ["Noto Sans Bold"]
