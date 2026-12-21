@@ -194,15 +194,15 @@ layers:
       fill-outline-color: "rgba(120,120,120,0.35)"
 
   - id: hw-band
-    type: line
+    type: fill
     source:
       type: geojson
       url: "data/part2-highway-band.geojson?v=20261222a"
     layout:
       visibility: none
     paint:
-      line-color: "#f47230"
-      line-width: 1.6
+      fill-color: "#f47230"
+      fill-opacity: 1
 
   - id: town-lines
     type: line
@@ -407,12 +407,12 @@ chapters:
   - id: highways
     title: "Highways run through four of the six towns; none crosses Maplewood or South Orange"
     description: >-
-      <p>Orange outline: land within a quarter mile of a limited-access highway.</p>
+      <p>Shaded orange: land within a quarter mile of a limited-access highway.</p>
       <p>Irvington: 53% of the town (the Parkway and I-78). East Orange: 43% (the Parkway and I-280). Newark: 41%. Orange: 25% (I-280). Maplewood and South Orange: none.</p>
       <p>I-280 was built through downtown Orange and East Orange, where many commercial buildings and Victorian houses were demolished. East Orange's Greenwood section lies between I-280 and the Parkway.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#ffd23f"></span>Parkway, I-280, I-78</li>
-        <li><span style="background:#f47230"></span>within &frac14; mile (outline)</li>
+        <li><span style="background:#f47230"></span>within &frac14; mile</li>
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-borders.html">Borders: how much highways split each town</a></p>
