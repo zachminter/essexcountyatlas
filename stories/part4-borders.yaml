@@ -58,7 +58,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 1]
     layout:
       visibility: none
@@ -73,7 +73,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 2]
     layout:
       visibility: none
@@ -88,7 +88,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 3]
     layout:
       visibility: none
@@ -103,7 +103,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 4]
     layout:
       visibility: none
@@ -118,7 +118,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 5]
     layout:
       visibility: none
@@ -133,7 +133,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 6]
     layout:
       visibility: none
@@ -148,7 +148,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 7]
     layout:
       visibility: none
@@ -163,7 +163,7 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     filter: ["==", ["get", "stop"], 8]
     layout:
       visibility: none
@@ -178,125 +178,13 @@ layers:
     type: line
     source:
       type: geojson
-      url: "data/part4-borders.geojson?v=20261220b"
+      url: "data/part4-borders.geojson?v=20261220c"
     layout:
       line-cap: round
       line-join: round
     paint:
       line-color: ["match", ["get", "type"], "translucent", "#6a4ce2", "#00b894"]
       line-width: ["interpolate", ["linear"], ["zoom"], 11, 4, 15, 9]
-
-  - id: sv-1
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 1]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-2
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 2]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-3
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 3]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-4
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 4]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-5
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 5]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-6
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 6]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-7
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 7]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
-
-  - id: sv-8
-    type: circle
-    source:
-      type: geojson
-      url: "data/part4-streetview.geojson?v=20261220b"
-    filter: ["==", ["get", "stop"], 8]
-    layout:
-      visibility: none
-    paint:
-      circle-radius: 7
-      circle-color: "#ffffff"
-      circle-stroke-color: "#111111"
-      circle-stroke-width: 3
 
 chapters:
   - id: intro
@@ -343,7 +231,7 @@ chapters:
     zoom: 12.19
     alignment: left
     layers:
-      hide: [glow-1, sv-1]
+      hide: [glow-1]
 
   - id: stop-1
     title: "Stop 1: Irvington – Newark"
@@ -367,8 +255,8 @@ chapters:
     zoom: 13.17
     alignment: left
     layers:
-      show: [glow-1, sv-1]
-      hide: [glow-2, sv-2, glow-3, sv-3, glow-4, sv-4, glow-5, sv-5, glow-6, sv-6, glow-7, sv-7, glow-8, sv-8]
+      show: [glow-1]
+      hide: [glow-2, glow-3, glow-4, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-2
     title: "Stop 2: Irvington – Maplewood"
@@ -392,8 +280,8 @@ chapters:
     zoom: 14.17
     alignment: left
     layers:
-      show: [glow-2, sv-2]
-      hide: [glow-1, sv-1, glow-3, sv-3, glow-4, sv-4, glow-5, sv-5, glow-6, sv-6, glow-7, sv-7, glow-8, sv-8]
+      show: [glow-2]
+      hide: [glow-1, glow-3, glow-4, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-3
     title: "Stop 3: Maplewood – Newark"
@@ -417,8 +305,8 @@ chapters:
     zoom: 15.52
     alignment: left
     layers:
-      show: [glow-3, sv-3]
-      hide: [glow-1, sv-1, glow-2, sv-2, glow-4, sv-4, glow-5, sv-5, glow-6, sv-6, glow-7, sv-7, glow-8, sv-8]
+      show: [glow-3]
+      hide: [glow-1, glow-2, glow-4, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-4
     title: "Stop 4: Maplewood – South Orange"
@@ -442,8 +330,8 @@ chapters:
     zoom: 13.66
     alignment: left
     layers:
-      show: [glow-4, sv-4]
-      hide: [glow-1, sv-1, glow-2, sv-2, glow-3, sv-3, glow-5, sv-5, glow-6, sv-6, glow-7, sv-7, glow-8, sv-8]
+      show: [glow-4]
+      hide: [glow-1, glow-2, glow-3, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-5
     title: "Stop 5: South Orange – East Orange"
@@ -467,8 +355,8 @@ chapters:
     zoom: 15.6
     alignment: left
     layers:
-      show: [glow-5, sv-5]
-      hide: [glow-1, sv-1, glow-2, sv-2, glow-3, sv-3, glow-4, sv-4, glow-6, sv-6, glow-7, sv-7, glow-8, sv-8]
+      show: [glow-5]
+      hide: [glow-1, glow-2, glow-3, glow-4, glow-6, glow-7, glow-8]
 
   - id: stop-6
     title: "Stop 6: South Orange – Orange"
@@ -492,8 +380,8 @@ chapters:
     zoom: 14.58
     alignment: left
     layers:
-      show: [glow-6, sv-6]
-      hide: [glow-1, sv-1, glow-2, sv-2, glow-3, sv-3, glow-4, sv-4, glow-5, sv-5, glow-7, sv-7, glow-8, sv-8]
+      show: [glow-6]
+      hide: [glow-1, glow-2, glow-3, glow-4, glow-5, glow-7, glow-8]
 
   - id: stop-7
     title: "Stop 7: Orange – East Orange"
@@ -510,15 +398,15 @@ chapters:
         <li><b>State share of school revenue:</b> Orange 87%, East Orange 83%</li>
         <li><b>Tree canopy:</b> Orange 21%, East Orange 17% within 200&nbsp;m</li>
       </ul>
-      <p class="stop-sv">Street View on <b>Dr. Martin Luther King Jr. Boulevard</b>:
+      <p class="stop-sv">Street View on <b>Main Street</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.768105,-74.221151&heading=120&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.767634,-74.220092&heading=300&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a></p>
     center: [-74.22835, 40.77024]
     zoom: 13.12
     alignment: left
     layers:
-      show: [glow-7, sv-7]
-      hide: [glow-1, sv-1, glow-2, sv-2, glow-3, sv-3, glow-4, sv-4, glow-5, sv-5, glow-6, sv-6, glow-8, sv-8]
+      show: [glow-7]
+      hide: [glow-1, glow-2, glow-3, glow-4, glow-5, glow-6, glow-8]
 
   - id: stop-8
     title: "Stop 8: East Orange – Newark"
@@ -542,8 +430,8 @@ chapters:
     zoom: 13.2
     alignment: left
     layers:
-      show: [glow-8, sv-8]
-      hide: [glow-1, sv-1, glow-2, sv-2, glow-3, sv-3, glow-4, sv-4, glow-5, sv-5, glow-6, sv-6, glow-7, sv-7]
+      show: [glow-8]
+      hide: [glow-1, glow-2, glow-3, glow-4, glow-5, glow-6, glow-7]
 
   - id: pattern
     title: "The pattern"
@@ -571,7 +459,7 @@ chapters:
     zoom: 12.19
     alignment: left
     layers:
-      hide: [glow-8, sv-8]
+      hide: [glow-8]
 
   - id: limits
     title: "What this shows, and what comes next"
