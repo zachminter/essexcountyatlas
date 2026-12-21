@@ -59,7 +59,7 @@ function setUp(map) {
   const copies = base.map((l) => PREFIX + l.id);
   const filters = Object.fromEntries(base.map((l) => [PREFIX + l.id, l.filter ?? true]));
 
-  let lastKey = "";
+  let lastKey = null;
   let busy = false;
   function update() {
     if (busy) return;
@@ -76,9 +76,11 @@ function setUp(map) {
       if (key !== lastKey) {
         lastKey = key;
         for (const id of copies) {
-          map.setFilter(id, names.length ? ["all", filters[id], ["match", NAME, names, true, false]] : ["==", 1, 0]);
+          map.setFilter(id, names.length ? ["all", filters[id], ["match", NAME, names, true, false]] : ["!", true]);
         }
       }
+    } catch (err) {
+      console.warn("essex-names:", err.message);
     } finally {
       busy = false;
     }
@@ -87,6 +89,11 @@ function setUp(map) {
   const soon = () => { clearTimeout(timer); timer = setTimeout(update, 50); };
   map.on("styledata", soon);
   map.on("sourcedata", (e) => { if (e.isSourceLoaded && e.sourceId !== "openmaptiles") soon(); });
+  // The page's own labels may finish loading later, and some pages never
+  // signal it: also check once a second (cheap; nothing changes if the
+  // names are already right).
+  map.on("idle", soon);
+  setInterval(update, 1000);
   update();
 }
 
