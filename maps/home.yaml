@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://docs.maplibre-yaml.org/schema/latest/map.schema.json
+#
+# The map on the home page: the six focus towns, shaded by taxable property
+# per resident, with the eight borders of Part 4 coloured by type. Same data
+# and colours as stories/part4-borders.yaml.
+type: map
+id: home
+config:
+  mapStyle: "styles/basemap.json?v=1"
+  center: [-74.219, 40.748]
+  zoom: 12.15
+  interactive: false
+
+layers:
+  - id: towns-value
+    type: fill
+    source:
+      type: geojson
+      url: "data/essex-fiscal-towns.geojson?v=20261221w"
+    paint:
+      fill-color:
+        - step
+        - ["get", "ev_pc"]
+        - "#f1eef6"
+        - 125000
+        - "#d0d1e6"
+        - 200000
+        - "#a6bddb"
+        - 300000
+        - "#74a9cf"
+        - 450000
+        - "#2b8cbe"
+      fill-opacity: 0.4
+
+  - id: town-lines
+    type: line
+    source:
+      type: geojson
+      url: "data/essex-municipalities-land.geojson?v=20261221u"
+    paint:
+      line-color: "#8a8f80"
+      line-width: 0.9
+
+  - id: borders
+    type: line
+    source:
+      type: geojson
+      url: "data/part4-borders.geojson?v=20261220c"
+    layout:
+      line-cap: round
+      line-join: round
+    paint:
+      line-color: ["match", ["get", "type"], "translucent", "#6a4ce2", "#00b894"]
+      line-width: 5

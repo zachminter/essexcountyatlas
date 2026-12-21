@@ -2,18 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Without this line, phones lay the page out at desktop width. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | Essex County Atlas</title>
-  <meta name="description" content="So close, yet so divided: how highways entrenched segregation in Essex County, New Jersey, and the translucent borders that keep it in place.">
-  <link rel="stylesheet" href="css/site.css?v=20261221b">
+  <title>Essex County Atlas | So Close, Yet So Divided</title>
+  <meta name="description" content="So Close, Yet So Divided: how highways entrenched segregation in Essex County, New Jersey, and the translucent borders that keep it in place. A thesis atlas by Zach Minter, Columbia GSAPP.">
+  <meta name="theme-color" content="#1b1e18">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/site.css?v=20261221c">
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
+  </script>
+  <script type="module" src="https://unpkg.com/@maplibre-yaml/core@0.10/register.js"></script>
 </head>
-<body>
+<body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- The header is copied into every page. Changing a link? Change it in every .html file. -->
   <header class="site-header">
     <div class="container">
       <a class="site-name" href="./">Essex County Atlas</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Site">
         <a href="./" aria-current="page">Home</a>
         <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
         <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
@@ -25,47 +31,101 @@
   </header>
   <script src="js/header-height.js"></script>
 
-  <main>
-    <div class="container home">
-      <h4>So close, yet so divided</h4>
-      <h2>How highways entrenched segregation in Essex County, New Jersey, and the translucent borders that keep it in place</h2>
-      <p>
-        Newark, Irvington, East Orange and Orange sit right beside Maplewood
-        and South Orange. Streets run straight across the lines between them,
-        and people cross them every day. Yet the towns on either side have
-        grown further apart for seventy years, in income, in property, in
-        their schools and in who lives there. This site tells that story in
-        four parts.
-      </p>
-      <ol class="toc">
-        <li><span class="toc-part">Part 1</span><a href="part1-history.html">How Essex came apart</a>
-          <br>The county story: one city and its suburbs, streetcars, redlining, highways, and the decades in which the towns diverged.</li>
-        <li><span class="toc-part">Part 2</span><a href="part2-towns.html">The focus towns</a>
-          <br>Zooming in on Newark, Irvington, East Orange, Orange, Maplewood and South Orange.</li>
-        <li><span class="toc-part">Part 3</span><a href="part3-outcomes.html">What the split left</a>
-          <br>Income, home values, vacancy, tax base, school money, tree canopy and getting around without a car.</li>
-        <li><span class="toc-part">Part 4</span><a href="part4-borders.html">Translucent borders</a>
-          <br>A walk around eight borders: what crosses them, and what stays on one side.</li>
-      </ol>
-      <p>
-        Every map used in the story, and some that are not, is in the
-        <a href="library.html">Map library</a>, where each can be explored on
-        its own.
-      </p>
-      <h2>About the data</h2>
-      <p>
-        Census tract data for 1940 to 2020 come from
-        <a href="https://www.nhgis.org/">IPUMS NHGIS</a>. Before 1960, census
-        tracts covered only Newark. Questions and definitions change from one
-        census to the next, so compare decades with care. Each map lists its
-        own sources. The maps describe patterns; they do not, on their own,
-        show what caused them.
-      </p>
-    </div>
+  <main id="main">
+    <section class="home-hero" aria-labelledby="title">
+      <div class="hero-text">
+        <h1 id="title">So Close, Yet So Divided</h1>
+        <p class="subtitle">How Highways Entrenched Segregation in Essex County, NJ,
+        and the Translucent Borders That Keep It in Place</p>
+        <p class="byline">By Zach Minter, Columbia GSAPP, M.S. Urban Planning, 2026</p>
+      </div>
+      <figure class="hero-map">
+        <!-- The map is maps/home.yaml. -->
+        <ml-map src="maps/home.yaml?v=20261221a" aria-label="Map of Newark, Irvington, East Orange, Orange, Maplewood and South Orange, with eight town borders marked"></ml-map>
+        <figcaption>
+          The six focus towns, shaded by taxable property per resident (darker
+          means more), and the eight borders examined in Part 4.<br>
+          <span class="key" style="background:#6a4ce2"></span>translucent: people cross, the gap stays<br>
+          <span class="key" style="background:#00b894"></span>open and similar: people cross, little gap
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="home-figures" aria-labelledby="figures-title">
+      <div class="container">
+        <h2 id="figures-title">One border, three measures: Irvington and Maplewood along Springfield Avenue</h2>
+        <dl class="figure-row">
+          <div>
+            <dt>Median household income, Maplewood &divide; Irvington, 1970 and 2020
+              <span class="src">US Census 1970 and 2020, via IPUMS NHGIS</span></dt>
+            <dd>1.8&times; &rarr; 3.5&times;</dd>
+          </div>
+          <div>
+            <dt>Streets that cross the 1.6-mile town line
+              <span class="src">OpenStreetMap walking network, 2026</span></dt>
+            <dd>10</dd>
+          </div>
+          <div>
+            <dt>Facebook friendships between ZIP codes 07111 and 07040, relative to what distance predicts
+              <span class="src">Meta Social Connectedness Index</span></dt>
+            <dd>0.69&times;</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="home-parts" aria-labelledby="parts-title">
+      <div class="container">
+        <h2 id="parts-title">The atlas in four parts</h2>
+        <ol class="part-list">
+          <li><span class="num" aria-hidden="true">01</span>
+            <a href="part1-history.html">How Essex came apart</a>
+            <p>The county from 1798 to 2020: the division of Newark Township into
+            twenty-two municipalities, streetcar suburbs, HOLC grading, the
+            highways of the 1950s to 1970s, and the decades in which the towns
+            diverged.</p></li>
+          <li><span class="num" aria-hidden="true">02</span>
+            <a href="part2-towns.html">The focus towns</a>
+            <p>Newark, Irvington, East Orange, Orange, Maplewood and South Orange:
+            racial composition and income from 1960 to 2020, and the highway
+            corridors through four of them.</p></li>
+          <li><span class="num" aria-hidden="true">03</span>
+            <a href="part3-outcomes.html">What the split left</a>
+            <p>Income, home values, vacancy, taxable property per resident,
+            school revenue, tree canopy and access without a car, compared
+            across the six towns.</p></li>
+          <li><span class="num" aria-hidden="true">04</span>
+            <a href="part4-borders.html">Translucent borders</a>
+            <p>Eight town borders measured for what crosses them (walking routes,
+            commutes, social ties) and what stays on one side (tax base, income,
+            school funding, canopy).</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="home-about" aria-labelledby="about-title">
+      <div class="container">
+        <div>
+          <h2 id="about-title">About the data</h2>
+          <p>Census tract data for 1940 to 2020 come from
+          <a href="https://www.nhgis.org/">IPUMS NHGIS</a>. Before 1960, census
+          tracts covered only Newark. Questions and definitions change from one
+          census to the next, so comparisons across decades are approximate.
+          Each map and chapter lists its own sources.</p>
+          <p>The maps describe spatial patterns and their timing. They do not,
+          on their own, establish what caused them.</p>
+        </div>
+        <aside aria-label="Map library">
+          <p>Every map in the four parts, and several that are not, can be
+          explored on its own in the <a href="library.html">Map library</a>.</p>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">&copy; Essex County Atlas</div>
+    <div class="container">Essex County Atlas &middot; Zach Minter, Columbia GSAPP, 2026</div>
   </footer>
+  <script type="module" src="js/basemap-font.js?v=3"></script>
 </body>
 </html>

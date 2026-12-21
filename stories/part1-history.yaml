@@ -470,8 +470,9 @@ chapters:
     title: "Part 1. How Essex came apart"
     description: >-
       <p>Essex County is 22 towns and cities. In 2020 they held 863,728 people. In 1930 more than half of them, 53%, lived in one city: Newark. By 2020 it was 36%.</p>
-      <p>The towns sit side by side, joined by the same streets, rail lines and highways. Yet over the twentieth century some of them became mostly Black and lower-income, and others stayed mostly white and higher-income. This part follows that split across the county: how the towns were drawn, how the region grew, and the decades when they came apart.</p>
-      <p class="story-note">Scroll down. Each part ends with a link to the next.</p>
+      <p>The towns share streets, rail lines and highways. Over the twentieth century some became predominantly Black and lower-income while others remained predominantly white and higher-income. This part traces that divergence county-wide: how the municipal boundaries were drawn, how the region grew, and the decades in which the towns diverged.</p>
+      <p class="story-note">Scroll to advance. Each part ends with a link to the next.</p>
+      <p class="chapter-source">Source: US Census, town totals 1930&ndash;2020.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -480,10 +481,9 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: lineage-1797
-    title: "Before 1798: one Newark"
+    title: "Before 1798, Newark Township covered nearly all of Essex"
     description: >-
       <p>Newark was settled in 1666. Until 1798 Newark Township covered nearly all of what is now Essex County: the Oranges, Irvington, Maplewood, South Orange, Bloomfield, Montclair, Belleville, Nutley and the hills to the west. Only Millburn, then part of Springfield Township, lay outside it.</p>
-      <p>Scroll on to watch it split.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#1f4e9c"></span>Newark</li>
         <li><span style="background:#f47230"></span>from Orange</li>
@@ -493,6 +493,7 @@ chapters:
       </ul>
 
       <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+      <p class="chapter-source">Source: Snyder, <i>The Story of New Jersey's Civil Boundaries</i>, via Wikipedia municipal histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -501,7 +502,7 @@ chapters:
       hide: [founded, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: lineage-1813
-    title: "1798–1813: the first splits"
+    title: "1798–1813: Caldwell, Orange, Bloomfield and Livingston separate"
     description: >-
       <p>Caldwell Township (today's Fairfield) formed in 1798 from the western hills. Orange left Newark Township in 1806 and Bloomfield in 1812. Livingston came out of Caldwell Township in 1813.</p>
       <p>Each colour is a branch: the towns that later split from Orange, from Bloomfield and from Caldwell Township.</p>
@@ -514,6 +515,7 @@ chapters:
       </ul>
 
       <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+      <p class="chapter-source">Source: Snyder, <i>The Story of New Jersey's Civil Boundaries</i>, via Wikipedia municipal histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -522,7 +524,7 @@ chapters:
       hide: [founded, lin-1797, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: lineage-1840
-    title: "1834–1840: Clinton Township and Belleville"
+    title: "1834–1840: Clinton Township and Belleville separate"
     description: >-
       <p>In 1834 Orange's southern part became Clinton Township: the land that is now Irvington and Maplewood. Belleville left Bloomfield in 1839. Newark became a city in 1836.</p>
             <ul class="story-legend one-col">
@@ -534,6 +536,7 @@ chapters:
       </ul>
 
       <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+      <p class="chapter-source">Source: Snyder, <i>The Story of New Jersey's Civil Boundaries</i>, via Wikipedia municipal histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -542,10 +545,10 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1869, lin-lab-1908]
 
   - id: lineage-1869
-    title: "1857–1869: Orange breaks up"
+    title: "1857–1869: Orange divides into four municipalities"
     description: >-
       <p>Millburn formed from Springfield Township in 1857. In 1861 South Orange Township (today's Maplewood) formed from Clinton Township and Orange. East Orange and West Orange left Orange in 1863. Montclair left Bloomfield in 1868, and South Orange became a village inside South Orange Township in 1869.</p>
-      <p>The Oranges split over local disputes about the cost of paid police, fire and street departments.</p>
+      <p>The Oranges divided over local disputes about the cost of paid police, fire and street departments.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#1f4e9c"></span>Newark</li>
         <li><span style="background:#f47230"></span>from Orange</li>
@@ -555,6 +558,7 @@ chapters:
       </ul>
 
       <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+      <p class="chapter-source">Source: Snyder, <i>The Story of New Jersey's Civil Boundaries</i>, via Wikipedia municipal histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -563,7 +567,7 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1908]
 
   - id: lineage-1908
-    title: "1874–1908: the last towns"
+    title: "1874–1908: the county reaches its present 22 municipalities"
     description: >-
       <p>Irvington became a village in 1874, Nutley (as Franklin Township) the same year. The Caldwell branch split into Caldwell, Verona Township (now Cedar Grove), North Caldwell, Essex Fells, West Caldwell and Verona; Glen Ridge left Bloomfield in 1895, and Roseland left Livingston in 1908. The rest of Clinton Township went to Newark in 1902.</p>
       <p>By 1908 the county had the 22 municipalities it has today. South Orange Township was renamed Maplewood in 1922.</p>
@@ -576,6 +580,7 @@ chapters:
       </ul>
 
       <p class="story-note">Drawn on today's town lines; the old lines differed in places. Darker shade: formed since the last map.</p>
+      <p class="chapter-source">Source: Snyder, <i>The Story of New Jersey's Civil Boundaries</i>, via Wikipedia municipal histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -598,6 +603,7 @@ chapters:
       </ul>
 
       <p class="story-note">Year each town first became its own municipality.</p>
+      <p class="chapter-source">Source: Snyder, <i>The Story of New Jersey's Civil Boundaries</i>, via Wikipedia municipal histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -606,11 +612,12 @@ chapters:
       hide: [lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: connected
-    title: "Split in government, joined by track"
+    title: "Separate governments, one rail and streetcar network"
     description: >-
-      <p>The separate towns stayed one region. The Morris &amp; Essex railroad reached Orange in 1836. Horsecars ran up Main Street from Newark to Orange from 1862 and along South Orange Avenue from 1865; the lines were electrified in the 1890s. Newark's City Subway opened in 1935.</p>
-      <p>People lived in one town and worked in another. Newark was the centre: in 1950 it still had 438,776 residents. Then the city lost people for four decades, 37% of them between 1950 and 1990, while the other 21 towns grew.</p>
+      <p>The separate towns remained one region. The Morris &amp; Essex railroad reached Orange in 1836. Horsecars ran up Main Street from Newark to Orange from 1862 and along South Orange Avenue from 1865; the lines were electrified in the 1890s. Newark's City Subway opened in 1935.</p>
+      <p>Residents commonly lived in one town and worked in another, with Newark as the centre: in 1950 it still had 438,776 residents. The city then lost population for four decades, 37% between 1950 and 1990, while the other 21 towns grew.</p>
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-population.html">Population by decade</a></p>
+      <p class="chapter-source">Source: US Census, town totals 1930&ndash;2020. Transit history: Wikipedia, Newark Light Rail and municipal histories.</p>
     image: "images/part1-population.svg?v=20261221u"
     center: [-74.245, 40.787]
     zoom: 10.55
@@ -620,11 +627,11 @@ chapters:
       hide: [lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: redlining
-    title: "1930s: grading the neighbourhoods"
+    title: "1930s: HOLC graded Newark and the inner towns lowest"
     description: >-
-      <p>Between 1935 and 1940 the federal Home Owners' Loan Corporation (HOLC) mapped neighbourhoods by mortgage risk: A &ldquo;Best&rdquo; (green), B &ldquo;Still desirable&rdquo; (blue), C &ldquo;Declining&rdquo; (yellow) and D &ldquo;Hazardous&rdquo; (red). The grades counted who lived there, including race. Black neighbourhoods were disproportionately marked red.</p>
-      <p>The Federal Housing Administration, which insured mortgages from 1934, told lenders to avoid &ldquo;inharmonious racial groups&rdquo;. From 1945 to 1959 African Americans received less than 2% of federally insured home loans. Historians still debate how much the HOLC maps themselves steered lending; they are at least a record of how the region's lenders and government saw each place.</p>
-      <p>In Essex the red ran through Newark and the inner towns. Of the graded land, 46% of Newark's and 27% of Irvington's was graded D or close to it, against 0% of Maplewood's and 4% of South Orange's. 59% of Maplewood's and 56% of South Orange's was graded A.</p>
+      <p>Between 1935 and 1940 the federal Home Owners' Loan Corporation (HOLC) mapped neighbourhoods by mortgage risk: A &ldquo;Best&rdquo; (green), B &ldquo;Still desirable&rdquo; (blue), C &ldquo;Declining&rdquo; (yellow) and D &ldquo;Hazardous&rdquo; (red). The grades took residents' race into account, and Black neighbourhoods were disproportionately graded D.</p>
+      <p>The Federal Housing Administration, which insured mortgages from 1934, advised lenders to avoid &ldquo;inharmonious racial groups&rdquo;. From 1945 to 1959 African Americans received less than 2% of federally insured home loans. Historians continue to debate how far the HOLC maps themselves shaped lending; at minimum they record how federal appraisers assessed each place.</p>
+      <p>In Essex the D grades were concentrated in Newark and the inner towns. Of the graded land, 46% of Newark's and 27% of Irvington's was graded D or close to it, against 0% of Maplewood's and 4% of South Orange's. 59% of Maplewood's and 56% of South Orange's was graded A.</p>
             <ul class="story-legend">
         <li><span style="background:#4a7c45"></span>A &ldquo;Best&rdquo;</li>
         <li><span style="background:#7ab3c1"></span>B &ldquo;Still desirable&rdquo;</li>
@@ -633,6 +640,7 @@ chapters:
       </ul>
 
       <p class="story-note">Some areas carry half grades where the 1930s maps overlap; the map shows them in between.</p>
+      <p class="chapter-source">Source: HOLC maps, 1935&ndash;40, via Mapping Inequality (University of Richmond). FHA figures: Wikipedia, Redlining.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -641,7 +649,7 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, race-1960, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: race-1960
-    title: "1960: the county before the change"
+    title: "1960: most tracts under 60% white were in Newark"
     description: >-
       <p>In 1960 Essex County was 80% white. Newark was 66% white, the other 21 towns together 92%.</p>
       <p>Darker blue means a higher share of white residents. Of the 47 tracts under 60% white, 37 were in Newark; the rest were in East Orange, Montclair and Orange.</p>
@@ -653,6 +661,7 @@ chapters:
         <li><span style="background:#f1eef6"></span>under 20%</li>
       </ul>
 
+      <p class="chapter-source">Source: US Census 1960, tract data via IPUMS NHGIS.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -661,16 +670,17 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, hw-1977, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: highways
-    title: "1950s–1970s: the highways"
+    title: "1951–1977: the highways cross the inner towns, not Maplewood or South Orange"
     description: >-
       <p>The New Jersey Turnpike opened along Newark's eastern edge in 1951 and the Garden State Parkway through the inner suburbs in 1955. Interstate 280 opened west from Newark in 1973, Route 24 in 1974, and I-78 through Newark and Irvington by 1977.</p>
-      <p>I-280 was cut through the middle of Orange, East Orange and Newark, and destroyed a large part of their historic town centres. The highways ran through the older, denser towns; none crosses Maplewood or South Orange.</p>
+      <p>I-280 was built through the centres of Orange, East Orange and Newark, and its construction demolished much of their historic downtowns. The highways pass through the older, denser towns; none crosses Maplewood or South Orange.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#222222"></span>limited-access highways open by 1977</li>
         <li><span style="background:#ffd23f"></span>Parkway, I-280, I-78</li>
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-highways.html">Highways</a> &middot; <a href="essex-borders.html">Borders</a></p>
+      <p class="chapter-source">Source: NJ Road Centerline; opening dates from the <i>New York Times</i>, AARoads and published histories.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -679,9 +689,9 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1970, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: uprising
-    title: "1967 and after"
+    title: "1960–1970: Newark fell from 66% to 44% white"
     description: >-
-      <p>From July 12 to 17, 1967, an uprising in Newark left at least 26 people dead. Looting spread along Springfield Avenue, the Central Ward's main business street. It hastened a move out of Newark, many families to Irvington next door.</p>
+      <p>From July 12 to 17, 1967, an uprising in Newark left at least 26 people dead. Looting spread along Springfield Avenue, the Central Ward's main business street. Out-migration from Newark continued in the years that followed, much of it to neighbouring Irvington.</p>
       <p>Between 1960 and 1970 the county went from 80% to 69% white, and Newark from 66% to 44%.</p>
             <ul class="story-legend">
         <li><span style="background:#045a8d"></span>80&ndash;100% white</li>
@@ -691,6 +701,7 @@ chapters:
         <li><span style="background:#f1eef6"></span>under 20%</li>
       </ul>
 
+      <p class="chapter-source">Source: US Census 1960 and 1970, tract data via IPUMS NHGIS. Events: Wikipedia, 1967 Newark riots.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -699,10 +710,10 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, majority, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: majority
-    title: "The change moves outward from Newark"
+    title: "Tracts became majority non-white outward from Newark, decade by decade"
     description: >-
       <p>Each 2020 tract is coloured by the first census in which fewer than half its residents were counted as white.</p>
-      <p>Newark crossed by 1970, East Orange by 1970, Orange by 1980, Irvington by 1990. The change moved outward from Newark through the towns the highways crossed, and by 2020 had reached Bloomfield, Belleville and parts of Montclair and West Orange. Maplewood and South Orange, right beside Newark and Irvington, were still majority white in 2020; only their tracts along those town lines had crossed.</p>
+      <p>Newark crossed by 1970, East Orange by 1970, Orange by 1980, Irvington by 1990. The change moved outward from Newark through the towns the highways crossed, and by 2020 had reached Bloomfield, Belleville and parts of Montclair and West Orange. Maplewood and South Orange, beside Newark and Irvington, were still majority white in 2020; only their tracts along those town lines had crossed.</p>
             <ul class="story-legend">
         <li><span style="background:#54278f"></span>by 1970</li>
         <li><span style="background:#756bb1"></span>1980</li>
@@ -713,6 +724,7 @@ chapters:
         <li><span style="background:#f6efd6"></span>still majority white</li>
       </ul>
 
+      <p class="chapter-source">Source: US Census 1970–2020, tract data via IPUMS NHGIS.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left
@@ -721,10 +733,10 @@ chapters:
       hide: [founded, lin-1797, lin-1813, lin-1840, lin-1869, lin-1908, redlining, race-1960, race-1970, income-2020, lin-line-1797, lin-line-1813, lin-line-1840, lin-line-1869, lin-line-1908, glow-gsp, glow-280, glow-78, founded-labels, lin-lab-1797, lin-lab-1813, lin-lab-1840, lin-lab-1869, lin-lab-1908]
 
   - id: income-2020
-    title: "2020: two counties in one"
+    title: "2020: inner-town incomes below the US median, suburban incomes well above"
     description: >-
-      <p>By 2020 Essex was 30% white. Incomes split along the same lines: the inner towns sit below the US median, the western and northern suburbs well above it.</p>
-      <p>Part 2 zooms in on where that line is sharpest: the six towns around Newark's western edge.</p>
+      <p>By 2020 Essex was 30% white. Incomes divide along the same lines: the inner towns sit below the US median, the western and northern suburbs well above it.</p>
+      <p>Part 2 examines the six towns around Newark's western edge, where that division is sharpest.</p>
             <ul class="story-legend">
         <li><span style="background:#01665e"></span>2&times; US median or more</li>
         <li><span style="background:#5ab4ac"></span>1.5&ndash;2&times;</li>
@@ -737,6 +749,7 @@ chapters:
 
       <p><a class="part-next" href="part2-towns.html">Continue to Part 2: The focus towns &rarr;</a></p>
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-race.html">Race by decade</a> &middot; <a href="essex-income.html">Income by decade</a> &middot; <a href="essex-education.html">Education by decade</a></p>
+      <p class="chapter-source">Source: US Census 2020, tract data via IPUMS NHGIS. Income: tract median household income as a share of the US median.</p>
     center: [-74.245, 40.787]
     zoom: 10.55
     alignment: left

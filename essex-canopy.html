@@ -9,7 +9,8 @@
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css?v=20261221b">
+  <meta name="theme-color" content="#1b1e18">
+  <link rel="stylesheet" href="css/site.css?v=20261221c">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -19,11 +20,12 @@
 </head>
 <!-- class="bleed": no page padding and no footer, for a page that is one big map. -->
 <body class="bleed">
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
   <header class="site-header">
     <div class="container">
       <a class="site-name" href="./">Essex County Atlas</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Site">
         <a href="./">Home</a>
         <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
         <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
@@ -35,7 +37,7 @@
   </header>
   <script src="js/header-height.js"></script>
 
-  <main>
+  <main id="main">
     <!--
       The map is maps/essex-canopy.yaml. The numbers below come from
       atlas/BorderConnectivity/canopy_borders.py (output/canopy_borders.csv,
@@ -64,7 +66,7 @@
             runs straight across.</li>
           </ul>
           <p>18 of the 48 borders differ by 10 points or more.</p>
-          <img src="images/canopy-profiles.svg?v=20261219a" alt="Line charts of tree canopy by distance from four borders: Irvington and Maplewood, East Orange and South Orange, Glen Ridge and Bloomfield, Millburn and Maplewood" class="panel-chart">
+          <img width="560" height="420" src="images/canopy-profiles.svg?v=20261219a" alt="Line charts of tree canopy by distance from four borders: Irvington and Maplewood, East Orange and South Orange, Glen Ridge and Bloomfield, Millburn and Maplewood" class="panel-chart">
           <ul class="decade-legend">
             <li><span style="background:#980043"></span>20+ points apart</li>
             <li><span style="background:#df65b0"></span>10&ndash;20</li>
@@ -86,7 +88,7 @@
           than in their middle, and so is East Orange beside Glen Ridge (36% vs
           21%). Irvington (15% vs 18%), Belleville, and East Orange beside
           South Orange (6%) are not.</p>
-          <img src="images/canopy-pairs.svg?v=20261219b" alt="Dot chart comparing tree canopy of neighbouring towns as a whole and within 200 metres of their shared border" class="panel-chart">
+          <img width="560" height="358" src="images/canopy-pairs.svg?v=20261219b" alt="Dot chart comparing tree canopy of neighbouring towns as a whole and within 200 metres of their shared border" class="panel-chart">
           <ul class="decade-legend">
             <li><span style="background:#005a32"></span>60%+</li>
             <li><span style="background:#238b45"></span>50&ndash;60%</li>
@@ -108,12 +110,12 @@
           Bloomfield from 29% to 17%; Orange from 23% to 15%. Maplewood falls
           too, from 44% near Millburn to 28% on its Irvington side. Irvington
           stays at 14&ndash;22% throughout.</p>
-          <img src="images/canopy-gradient-rich.svg?v=20261220a" alt="Line chart of tree canopy by distance from the border with a higher-income town, for Maplewood, Bloomfield, East Orange, Orange, Irvington and Newark" class="panel-chart">
+          <img width="560" height="290" src="images/canopy-gradient-rich.svg?v=20261220a" alt="Line chart of tree canopy by distance from the border with a higher-income town, for Maplewood, Bloomfield, East Orange, Orange, Irvington and Newark" class="panel-chart">
           <p><b>Near highways</b> it is lower: Newark 6% within 250&nbsp;m of a
           highway vs 11% beyond 1&nbsp;km, Orange 10&ndash;13% vs 30%, East
           Orange 16% vs 25%, Millburn 33% vs 54%. Irvington, Bloomfield and
           West Orange show little difference.</p>
-          <img src="images/canopy-gradient-highway.svg?v=20261219a" alt="Line chart of tree canopy by distance from the nearest highway, for Millburn, Livingston, East Orange, Orange, Irvington and Newark" class="panel-chart">
+          <img width="560" height="290" src="images/canopy-gradient-highway.svg?v=20261219a" alt="Line chart of tree canopy by distance from the nearest highway, for Millburn, Livingston, East Orange, Orange, Irvington and Newark" class="panel-chart">
           <p>Comparing places inside the same town (Newark, East Orange, Orange,
           Irvington, Bloomfield, Belleville), with both effects together: within
           500&nbsp;m of a higher-income neighbour, <b>+8 points</b> of canopy
@@ -130,7 +132,7 @@
         canopy, and the inner towns lost the most: Orange 30%, East Orange
         25%, Newark 20%, against Maplewood 12% and Millburn 13%. Irvington
         lost 14%.</p>
-        <img src="images/canopy-towns.svg?v=20261219a" alt="Line chart of tree canopy by town, 1985 to 2025, for Millburn, Maplewood, Glen Ridge, East Orange, Irvington and Newark" class="panel-chart">
+        <img width="560" height="300" src="images/canopy-towns.svg?v=20261219a" alt="Line chart of tree canopy by town, 1985 to 2025, for Millburn, Maplewood, Glen Ridge, East Orange, Irvington and Newark" class="panel-chart">
 
         <p class="decade-source">Canopy: Meta / World Resources Institute
         1&nbsp;m canopy height map (Tolan et al. 2024; imagery mostly

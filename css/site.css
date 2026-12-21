@@ -2,8 +2,9 @@
   The site's one stylesheet: fonts, colours, the header, text styles and map
   frames. Every page links it with <link rel="stylesheet" href="css/site.css">.
 
-  Change the colours and fonts in the :root block just below; most of the
-  rest uses them.
+  The site is dark to match the basemap (styles/basemap.json, background
+  #22251E). Change the colours in the :root block just below; the rest of the
+  file uses them. Contrast ratios are noted beside the text colours.
 */
 
 /* ---------------------------------------------------------------- Fonts --
@@ -34,45 +35,41 @@
 /* ------------------------------------------------------- Colours, sizes -- */
 :root {
   --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --page-bg: #f5f5f4;          /* warm light grey */
-  --header-bg: rgb(245 245 244 / 0.75);
-  --text: rgb(0 0 0 / 0.55);   /* interface text: soft grey */
-  --text-strong: #111;         /* headings */
-  --prose: #374151;            /* body text in articles */
-  --link: rgb(236, 55, 19);    /* orange-red */
-  --border: rgb(0 0 0 / 0.1);
+  /* Surfaces, darkest first. --page-bg sits just under the basemap's own
+     background so the maps read as lit panels on the page. */
+  --page-bg: #1b1e18;
+  --surface: #262a22;          /* panels, story cards, popups */
+  --surface-2: #30352b;        /* buttons, table stripes */
+  --border: rgb(255 255 255 / 0.12);
+  --border-strong: rgb(255 255 255 / 0.26);
+
+  /* Text. Ratios are against --page-bg / --surface. */
+  --text: #b4b8ab;             /* interface text: 8.3 / 7.2 */
+  --muted: #9a9f90;            /* captions, sources: 6.2 / 5.4 */
+  --prose: #d4d7cc;            /* body text: 11.6 / 10.0 */
+  --text-strong: #f2f3ee;      /* headings: 15.1 / 13.1 */
+
+  /* Accent: teal. --accent is a fill under white text (5.5:1); --link and
+     --focus are the lighter teal for text and rings on the dark page. */
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --link: #5eead4;             /* 11.4 / 9.9 */
+  --link-hover: #99f6e4;
+  --focus: #5eead4;
+  --alert: #f87171;            /* "worse" figures in tables: 6.1 / 5.3 */
+
+  --radius-sm: 0.25rem;        /* buttons, swatches, tooltips */
+  --radius-md: 0.5rem;         /* panels, cards, map frames */
 
   --page-width: 64rem;         /* the widest the text column gets */
 
-  /* Height of the fixed site header. The full-page map and the story start
-     below it, so change it here if you change the header. */
+  /* Height of the fixed site header. js/header-height.js sets the real value. */
   --header-h: 4rem;
 
-  color-scheme: light;
-}
-
-/* Dark colours when the reader's system is set to dark mode. Maps keep their
-   own (light) basemap and white popups. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page-bg: #1c1917;
-    --header-bg: rgb(28 25 23 / 0.6);
-    --text: rgb(255 255 255 / 0.75);
-    --text-strong: #fff;
-    --prose: #d1d5db;
-    --border: rgb(255 255 255 / 0.15);
-    color-scheme: dark;
-  }
-}
-
-/* On phones the header has two rows (site name, then the links). */
-@media (max-width: 639px) {
-  :root {
-    --header-h: 5.25rem;
-  }
+  color-scheme: dark;
 }
 
 /* ----------------------------------------------------------------- Page -- */
@@ -87,6 +84,7 @@
 
 html {
   overflow-y: scroll;
+  background: var(--page-bg);
 }
 
 body {
@@ -105,6 +103,36 @@ body {
 
 a {
   color: var(--link);
+  transition: color 150ms ease;
+}
+a:hover {
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+/* Skip link: off screen until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0.75rem;
 }
 
 /* Centres content and keeps it to a readable width. */
@@ -112,22 +140,23 @@ a {
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.5rem;
 }
 
-/* --------------------------------------------------------------- Header -- */
+/* --------------------------------------------------------------- Header --
+   Solid, with a hairline under it. */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  height: var(--header-h);
   display: flex;
   align-items: center;
-  background: var(--header-bg);
-  backdrop-filter: blur(4px) saturate(2);
-  -webkit-backdrop-filter: blur(4px) saturate(2);
+  min-height: 4rem;
+  padding: 0.55rem 0;
+  background: var(--page-bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header .container {
@@ -136,18 +165,18 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 0.25rem 1.5rem;
+  max-width: 84rem;
 }
 
 .site-name {
-  font-weight: 600;
-  color: inherit;
-  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 0.9rem;
   font-size: 0.875rem;
 }
 
@@ -155,21 +184,28 @@ a {
 .site-name {
   color: var(--text);
   text-decoration: none;
-  transition: color 0.3s ease-in-out;
+  transition: color 150ms ease;
 }
 
 .site-nav a:hover,
-.site-name:hover,
-.site-nav a[aria-current="page"] {
+.site-name:hover {
   color: var(--text-strong);
 }
-
-@media (max-width: 639px) {
-  .site-header .container {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.site-nav a[aria-current="page"] {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
+.site-nav .part-num {
+  color: var(--muted);
+  margin-right: 0.2rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (max-width: 1360px) { :root { --header-h: 5.25rem; } }
+@media (max-width: 900px)  { :root { --header-h: 6.75rem; } }
 
 /* ----------------------------------------------------------------- Main -- */
 main {
@@ -183,8 +219,10 @@ body.bleed main {
 }
 
 .site-footer {
-  padding: 1.25rem 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
   font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* ------------------------------------------------------- Text (article) --
@@ -195,10 +233,8 @@ article {
   line-height: 1.75;
 }
 
-article :is(h1, h2, h3, h4):not(ml-map *, ml-scrollytelling *),
-.home :is(h1, h2, h3, h4) {
+article :is(h1, h2, h3, h4):not(ml-map *, ml-scrollytelling *) {
   color: var(--text-strong);
-  font-family: var(--font-sans);
   font-weight: 600;
   line-height: 1.3;
   margin: 2em 0 0.8em;
@@ -215,31 +251,20 @@ article h3:not(ml-map *) {
   font-size: 1.25rem;
 }
 
-article :is(p, li):not(ml-map *, ml-scrollytelling *) {
-  font-family: var(--font-serif);
-}
-
 article p:not(ml-map *, ml-scrollytelling *) {
   margin: 1.25em 0;
+  max-width: 68ch;
 }
 
 article a:not(ml-map *, ml-scrollytelling *) {
-  font-family: var(--font-sans);
   text-decoration: underline;
   text-underline-offset: 2px;
-  text-decoration-color: var(--border);
-  transition: color 0.3s ease-in-out;
+  text-decoration-color: var(--border-strong);
 }
 
-article a:not(ml-map *):hover {
-  color: var(--text-strong);
-}
-
-article code:not(ml-map *, ml-scrollytelling *),
-.home code {
+article code:not(ml-map *, ml-scrollytelling *) {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  font-weight: 600;
   color: var(--text-strong);
 }
 
@@ -266,7 +291,8 @@ ml-map {
 
 /* MapLibre's own stylesheet sets Helvetica/Arial on the whole map, which the
    panels, legends and popups inside it inherit; use the site font instead. */
-ml-map .maplibregl-map {
+ml-map .maplibregl-map,
+ml-scrollytelling .maplibregl-map {
   font-family: var(--font-sans);
 }
 
@@ -275,27 +301,40 @@ ml-map .maplibregl-map {
   margin: 2rem 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
 }
 
 /* Shown for the moment before maplibre-yaml's script has loaded. */
 ml-map:not(:defined) {
   display: grid;
   place-items: center;
-  background: #e7e5e4;
-  color: #57534e;
+  background: #22251e;
+  color: var(--muted);
   font: 13px var(--font-sans);
 }
 ml-map:not(:defined)::before {
   content: "Loading map…";
 }
 
-/* Popups have a white background: keep their text dark in dark mode too. */
+/* Popups: dark, like the rest of the page. */
 .maplibregl-popup-content {
-  color: #333;
+  background: var(--surface);
+  color: var(--prose);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
 }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--surface); }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--surface); }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--surface); }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--surface); }
+.maplibregl-popup-close-button { color: var(--text); }
 
-/* Two columns, a map beside text. Below 768px wide they stack, map first. */
+/* Two columns, a map beside text. */
 .two-columns {
   display: grid;
   gap: 1.5rem;
@@ -323,90 +362,314 @@ ml-map:not(:defined)::before {
   bottom: 0;
 }
 
-/* A note in a corner of the full-page map (hidden on phones, where it would
-   cover most of the map). */
+/* A note in a corner of the full-page map. */
 .map-note {
   /* `width`, not `max-width`: the map sets max-width on corner content itself. */
   width: 16rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.25rem;
-  background: rgb(255 255 255 / 0.9);
-  color: #44403c;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--prose);
   font-size: 0.875rem;
   line-height: 1.45;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
 }
-@media (max-width: 639px) {
-  .map-note {
-    display: none;
-  }
+.map-note :is(h1, h2, h3) {
+  color: var(--text-strong);
 }
 /* If the map can't load, its error card explains why; hide the note. */
 ml-map:has(.ml-map-error) .map-note {
   display: none;
 }
 
-/* The story's map sticks below the fixed site header. (`html` in front makes
-   this rule win over the story's own stylesheet, whichever loads first.) */
+/* ---------------------------------------------------------- The stories --
+   maplibre-yaml's scrollytelling reads these variables for its chapter
+   cards and footer. (`html` in front makes these rules win over the story's
+   own stylesheet, whichever loads first.) */
 html ml-scrollytelling {
   --ml-scrolly-map-top: var(--header-h);
   --ml-scrolly-map-height: calc(100vh - var(--header-h));
 }
+html ml-scrollytelling .scrolly-chapter.scrolly-chapter .chapter-content {
+  --chapter-bg: rgb(27 30 24 / 0.95);
+  --chapter-text: var(--prose);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+html ml-scrollytelling .scrolly-chapter .chapter-title {
+  color: var(--text-strong);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+html ml-scrollytelling .scrolly-chapter.scrolly-chapter .chapter-description a {
+  --chapter-link: var(--link);
+  --chapter-link-hover: var(--link-hover);
+}
+html ml-scrollytelling .scrolly-footer,
+html ml-scrollytelling[class] .scrolly-footer {
+  --footer-bg: var(--page-bg);
+  --footer-text: var(--muted);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+html ml-scrollytelling .scrolly-footer p {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* The source line at the foot of each chapter that gives a figure. */
+ml-scrollytelling .chapter-source {
+  margin: 0.75rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
 
 /* ------------------------------------------------------------ Home page -- */
-.home h4 {
-  margin-top: 0;
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  min-height: calc(100vh - var(--header-h));
+  margin-top: var(--header-h);
+  border-bottom: 1px solid var(--border);
+}
+.home-hero .hero-text {
+  align-self: center;
+  padding: 3rem 3rem 3rem max(1.5rem, calc((100vw - 84rem) / 2 + 1.5rem));
+}
+.home-hero h1 {
+  margin: 0 0 1rem;
+  color: var(--text-strong);
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.home-hero .subtitle {
+  margin: 0 0 2rem;
+  max-width: 34rem;
+  color: var(--prose);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.home-hero .byline {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--accent);
+  max-width: 34rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.home-hero .hero-map {
+  position: relative;
+  margin: 0;
+  min-height: 28rem;
+  border-left: 1px solid var(--border);
+}
+.home-hero .hero-map ml-map {
+  position: absolute;
+  inset: 0;
+}
+.home-hero figcaption {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 2;
+  max-width: 22rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--prose);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.home-hero figcaption .key {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.3rem;
+  margin-right: 0.35rem;
+  vertical-align: 0.2rem;
+  border-radius: 1px;
+}
+
+.home-figures {
+  padding: 4rem 0 3rem;
+}
+.home-figures .container {
+  max-width: 84rem;
+}
+.home-figures h2,
+.home-parts h2,
+.home-about h2 {
+  margin: 0 0 1.5rem;
+  color: var(--text-strong);
   font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
-.home h2 {
-  font-size: 1.75rem;
+.figure-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
 }
-.home ul {
+.figure-row > div {
+  padding: 1.25rem 1.5rem 0 0;
+  margin-right: 1.5rem;
+  border-right: 1px solid var(--border);
+}
+.figure-row > div:last-child {
+  border-right: 0;
+  margin-right: 0;
+}
+.figure-row dt {
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.figure-row dd {
+  margin: 0 0 0.4rem;
+  color: var(--text-strong);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.figure-row > div:first-child dd {
+  color: var(--link);
+  font-size: 3.5rem;
+}
+.figure-row .src {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.figure-row > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.home-parts {
+  padding: 3rem 0 4rem;
+  background: #22251e;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.home-parts .container {
+  max-width: 84rem;
+}
+.part-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.part-list li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 22rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+.part-list .num {
+  color: var(--muted);
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.part-list a {
+  color: var(--text-strong);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.part-list a:hover {
+  color: var(--link);
+}
+.part-list p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--prose);
+}
+.part-list li:hover .num {
+  color: var(--link);
+}
+
+.home-about {
+  padding: 3.5rem 0 4rem;
+}
+.home-about .container {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 3rem;
+  max-width: 84rem;
+}
+.home-about p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+  color: var(--prose);
+  line-height: 1.7;
+}
+.home-about aside {
   padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
+  font-size: 0.9rem;
 }
-.home li {
-  margin: 1rem 0;
-}
-.home b {
-  font-weight: 600;
+.home-about aside p {
+  color: var(--text);
 }
 
 /* ------------------------------------------- Essex County decade panel -- */
-/* The panel on essex-race.html: decade buttons, legend and notes. */
+/* The panel on the map pages: decade buttons, legend and notes. */
 .decade-panel {
   width: 17rem;
   padding: 0.75rem 0.9rem;
-  border-radius: 0.25rem;
-  background: rgb(255 255 255 / 0.94);
-  color: #44403c;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--prose);
   font-size: 0.8125rem;
   line-height: 1.45;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
 }
 .decade-panel h1 {
   margin: 0 0 0.5rem;
   font-size: 0.95rem;
-  color: #111;
+  color: var(--text-strong);
 }
 .decade-buttons {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0.25rem;
 }
-.decade-buttons button {
+.decade-buttons button,
+.view-buttons button {
   padding: 0.3rem 0;
-  border: 1px solid #c7c7c7;
-  border-radius: 0.2rem;
-  background: #fff;
-  color: #333;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--prose);
   font: inherit;
   font-variant-numeric: lining-nums tabular-nums;
   cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-.decade-buttons button:hover { border-color: #045a8d; }
-.decade-buttons button[aria-pressed="true"] {
-  background: #045a8d;
-  border-color: #045a8d;
+.decade-buttons button:hover,
+.view-buttons button:hover { border-color: var(--link); }
+.decade-buttons button[aria-pressed="true"],
+.view-buttons button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
   font-weight: 600;
 }
@@ -414,7 +677,7 @@ html ml-scrollytelling {
 .decade-stat #decade-pct {
   font-size: 1.4rem;
   font-weight: 600;
-  color: #111;
+  color: var(--text-strong);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .decade-note { margin: 0 0 0.5rem; min-height: 1.2em; }
@@ -432,75 +695,57 @@ html ml-scrollytelling {
   height: 0.9rem;
   margin-right: 0.35rem;
   vertical-align: -0.15rem;
-  border: 1px solid rgb(0 0 0 / 0.15);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 2px;
 }
-.decade-source { margin: 0; font-size: 0.75rem; color: #78716c; }
-@media (max-width: 639px) {
-  .decade-panel { width: 13rem; font-size: 0.75rem; }
-  .decade-source, .decade-note { display: none; }
-}
+.decade-source { margin: 0; font-size: 0.75rem; color: var(--muted); }
 
-/* Highways page (essex-highways.html): list of sections and a dashed legend swatch. */
+/* Highways page: list of sections and a dashed legend swatch. */
 .decade-buttons:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, 1fr); }
 .hwy-list { padding-left: 1rem; margin: 0 0 0.5rem; }
 .hwy-list li { margin-bottom: 0.15rem; }
 .decade-legend span.dash {
   border: 0;
   height: 0;
-  border-top: 3px dashed #555;
+  border-top: 3px dashed #a3a3a3;
   vertical-align: 0.25rem;
 }
 .decade-buttons:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, 1fr); }
 .view-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-bottom: 0.4rem; }
-.view-buttons button {
-  padding: 0.25rem 0;
-  border: 1px solid #c7c7c7;
-  border-radius: 0.2rem;
-  background: #f5f5f4;
-  color: #333;
-  font: inherit;
-  cursor: pointer;
-}
-.view-buttons button:hover { border-color: #045a8d; }
+.view-buttons button { padding: 0.25rem 0; }
 
-/* Population page: Towns / Census tracts switch, and year buttons with no data in the chosen view. */
-.view-buttons button[aria-pressed="true"] { background: #045a8d; border-color: #045a8d; color: #fff; font-weight: 600; }
+/* Population page: year buttons with no data in the chosen view. */
 .decade-buttons button:disabled { opacity: 0.35; cursor: not-allowed; }
-.decade-buttons button:disabled:hover { border-color: #c7c7c7; }
+.decade-buttons button:disabled:hover { border-color: var(--border-strong); }
 
 /* Essex County page: the "Show redlining" toggle and its legend. */
 .redline-toggle { grid-template-columns: 1fr; margin: 0.5rem 0 0; }
 #redline-legend .decade-legend { margin-top: 0.5rem; grid-template-columns: 1fr; }
 #redline-legend .decade-source + .decade-source { margin-top: 0.4rem; }
 
-/* Borders page (essex-borders.html): three measure buttons in one row. */
+/* Borders page: measure buttons, view buttons, hidden rows. */
 .measure-buttons { grid-template-columns: repeat(3, 1fr); }
 .measure-buttons button { padding: 0.25rem 0.15rem; line-height: 1.2; }
-/* Borders page: the four view buttons, and hidden rows. */
 #view-buttons button { padding: 0.3rem 0.15rem; line-height: 1.2; }
 .decade-panel [hidden] { display: none; }
-/* Borders page: the fifth view button spans the row; the walking tool's result
-   box; the near-highway table in the Streets view. */
 #view-buttons button:last-child:nth-child(odd) { grid-column: span 2; }
 #route-buttons { margin-top: 0.1rem; }
 .route-result { margin: 0 0 0.5rem; min-height: 1.2em; }
 .route-result p { margin: 0 0 0.25rem; }
-.route-result .route-big { font-size: 1.4rem; font-weight: 600; color: #111; margin-bottom: 0.15rem; }
-.route-result .route-big span { font-size: 0.8125rem; font-weight: 400; color: #444; }
-.route-result .route-hint { color: #78716c; font-size: 0.75rem; }
+.route-result .route-big { font-size: 1.4rem; font-weight: 600; color: var(--text-strong); margin-bottom: 0.15rem; }
+.route-result .route-big span { font-size: 0.8125rem; font-weight: 400; color: var(--text); }
+.route-result .route-hint { color: var(--muted); font-size: 0.75rem; }
 .near-table { width: 100%; border-collapse: collapse; margin: 0 0 0.5rem; font-size: 0.75rem; font-variant-numeric: lining-nums tabular-nums; }
 .near-table caption { text-align: left; font-weight: 600; margin-bottom: 0.2rem; }
-.near-table th, .near-table td { padding: 0.1rem 0.2rem; border-bottom: 1px solid #e7e5e4; }
+.near-table th, .near-table td { padding: 0.1rem 0.2rem; border-bottom: 1px solid var(--border); }
 .near-table thead th { font-weight: 600; text-align: right; vertical-align: bottom; line-height: 1.15; }
 .near-table thead th:first-child, .near-table tbody th { text-align: left; font-weight: 400; }
 .near-table td { text-align: right; }
-.near-table td.worse { color: #b2182b; font-weight: 700; }
+.near-table td.worse { color: var(--alert); font-weight: 700; }
 
-/* Highways page: the timeline along the bottom of the map (play button, year
-   slider, one tick per opening, census years underneath) and its legend
-   swatches. */
-.hwy-heading { margin: 0.4rem 0 0.15rem; font-weight: 600; color: #111; }
-.hwy-list .when { color: #78716c; }
+/* Highways page: the timeline along the bottom of the map. */
+.hwy-heading { margin: 0.4rem 0 0.15rem; font-weight: 600; color: var(--text-strong); }
+.hwy-list .when { color: var(--muted); }
 .decade-legend span.glow { background: #ffd23f; border-color: #e0b52a; box-shadow: 0 0 4px #ffd23f; }
 .decade-legend span.thin { border: 0; height: 0; border-top: 2px solid #b5b5b5; vertical-align: 0.25rem; }
 .decade-legend span.thin.context { border-top-color: #8f8f8f; }
@@ -514,11 +759,11 @@ html ml-scrollytelling {
   align-items: flex-end;
   gap: 0.75rem;
   padding: 3.4rem 1.25rem 0.5rem 0.75rem;
-  border-radius: 0.3rem;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
   font-size: 0.75rem;
-  color: #44403c;
+  color: var(--prose);
 }
 .hwy-timeline #play {
   flex: none;
@@ -526,19 +771,20 @@ html ml-scrollytelling {
   height: 2.2rem;
   border: 0;
   border-radius: 50%;
-  background: #045a8d;
+  background: var(--accent);
   color: #fff;
   font-size: 0.9rem;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
-.hwy-timeline #play:hover { background: #03466e; }
+.hwy-timeline #play:hover { background: var(--accent-hover); }
 .hwy-track { position: relative; flex: 1; height: 2.2rem; }
 .hwy-track input[type="range"] {
   position: absolute;
   left: 0; right: 0; top: 0.55rem;
   width: 100%;
   margin: 0;
-  accent-color: #045a8d;
+  accent-color: var(--link);
   cursor: pointer;
 }
 .hwy-ticks { position: absolute; inset: 0; pointer-events: none; }
@@ -550,7 +796,7 @@ html ml-scrollytelling {
   margin-left: -0.25rem;
   padding: 0;
   border: 0;
-  border-radius: 0.15rem;
+  border-radius: 2px;
   background: var(--c);
   pointer-events: auto;
   cursor: pointer;
@@ -563,22 +809,18 @@ html ml-scrollytelling {
   white-space: nowrap;
   font-size: 0.7rem;
   line-height: 1;
-  color: #333;
+  color: var(--prose);
 }
 .hwy-census {
   position: absolute;
   bottom: -0.15rem;
   transform: translateX(-50%);
   font-size: 0.68rem;
-  color: #78716c;
+  color: var(--muted);
   font-variant-numeric: lining-nums tabular-nums;
 }
-@media (max-width: 639px) {
-  .hwy-tick-label { display: none; }
-  .hwy-timeline { padding-top: 0.9rem; }
-}
 
-/* ---------------------------------------------- Irvington–Maplewood story -- */
+/* ------------------------------------------------------ Story legends -- */
 ml-scrollytelling .story-legend {
   list-style: none;
   padding: 0;
@@ -588,47 +830,37 @@ ml-scrollytelling .story-legend {
   gap: 0.15rem 0.75rem;
   font-size: 0.85rem;
 }
+ml-scrollytelling .story-legend.one-col { grid-template-columns: 1fr; }
 ml-scrollytelling .story-legend span {
   display: inline-block;
   width: 0.9rem;
   height: 0.9rem;
   margin-right: 0.4rem;
   vertical-align: -0.12rem;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 2px;
 }
 ml-scrollytelling .story-note {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--muted);
 }
 
 /* ---------------------------------------------------- Borders vs highways -- */
 .barrier-note { max-width: 22rem; }
 .barrier-note p { margin: 0.45rem 0; }
-.barrier-table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 0.25rem; font-size: 0.85rem; }
-.barrier-table th, .barrier-table td { padding: 0.2rem 0.3rem; border-bottom: 1px solid #e5e5e5; text-align: right; vertical-align: top; }
-.barrier-table th:first-child, .barrier-table td:first-child { text-align: left; color: #555; }
+.barrier-table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 0.25rem; font-size: 0.85rem; font-variant-numeric: lining-nums tabular-nums; }
+.barrier-table th, .barrier-table td { padding: 0.2rem 0.3rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+.barrier-table th:first-child, .barrier-table td:first-child { text-align: left; color: var(--text); }
 .barrier-table th { font-weight: 600; }
 
-/* ------------------------------------------------------------ Tree canopy -- */
-.panel-chart { display: block; width: 100%; height: auto; margin: 0.5rem 0; border: 1px solid #eee; }
+/* ------------------------------------------------------------ Charts ---- */
+/* The charts are drawn on white: they sit on the dark page as light plates. */
+.panel-chart { display: block; width: 100%; height: auto; margin: 0.5rem 0; border-radius: var(--radius-sm); background: #fff; }
 .canopy-list { margin: 0.25rem 0 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; }
 .canopy-list li { margin: 0.2rem 0; }
 
-/* ------------------------------------------------- Header with many links -- */
-/* Ten links no longer fit beside the site name in the 64rem text column, so
-   the header uses more of the width, and grows (two or three rows) on
-   narrower screens instead of overlapping the map. */
-.site-header .container { max-width: 84rem; }
-.site-nav { gap: 0.25rem 0.9rem; }
-@media (max-width: 1360px) { :root { --header-h: 5.25rem; } }
-@media (max-width: 900px)  { :root { --header-h: 6.75rem; } }
-@media (max-width: 639px)  { :root { --header-h: 8rem; } }
 .view-buttons.three { grid-template-columns: 1fr 1fr 1fr; }
 .view-buttons.three button { padding: 0.3rem 0.15rem; line-height: 1.2; font-size: 0.8rem; }
-
-/* The header is as tall as its links need (js/header-height.js then sets
-   --header-h to its real height, so maps start right below it). */
-.site-header { height: auto; min-height: 4rem; padding: 0.55rem 0; }
 
 /* Car and walk access page: four kind buttons in one row. */
 .view-buttons.four { grid-template-columns: repeat(4, 1fr); }
@@ -640,16 +872,13 @@ ml-scrollytelling .story-note {
 .year-slider[hidden] { display: none; }
 .year-slider label { display: block; font-weight: 600; }
 .year-slider output { font-variant-numeric: lining-nums tabular-nums; }
-.year-slider input { width: 100%; accent-color: #045a8d; }
+.year-slider input { width: 100%; accent-color: var(--link); }
 /* A wider panel for pages whose charts need the room (fiscal gap). */
 .map-note.wide-note { width: 23rem; max-width: 23rem; }
-@media (max-width: 640px) { .map-note.wide-note { width: auto; max-width: none; } }
 .decade-legend[hidden] { display: none; }
 
 /* ------------------------------------------------------ The story's parts --
-   Six links in the header (Home, Parts 1-4, Map library), and on each part
-   page a bar under the header that shows where the reader is. */
-.site-nav .part-num { color: #8a8a8a; margin-right: 0.15rem; }
+   On each part page a bar under the header shows where the reader is. */
 .part-bar {
   position: fixed;
   top: var(--header-h);
@@ -657,13 +886,13 @@ ml-scrollytelling .story-note {
   right: 0;
   z-index: 5;
   display: flex;
-  height: 0.4rem;
-  background: #eee;
+  height: 0.3rem;
+  background: var(--page-bg);
 }
-.part-bar a { flex: 1; border-right: 2px solid #fff; background: #d9d9d9; }
-.part-bar a.done { background: #9a9a9a; }
-.part-bar a[aria-current="page"] { background: #111; }
-.part-bar a:hover { background: #555; }
+.part-bar a { flex: 1; border-right: 2px solid var(--page-bg); background: var(--surface-2); transition: background-color 150ms ease; }
+.part-bar a.done { background: #4b5a4f; }
+.part-bar a[aria-current="page"] { background: var(--link); }
+.part-bar a:hover { background: var(--link-hover); }
 
 /* Part 4: the facts list and Street View links at each border stop. */
 ml-scrollytelling .stop-type {
@@ -672,34 +901,62 @@ ml-scrollytelling .stop-type {
   height: 0.45rem;
   margin-right: 0.4rem;
   vertical-align: 0.15rem;
-  border-radius: 0.2rem;
+  border-radius: 2px;
 }
 ml-scrollytelling .stop-facts { padding-left: 1.1rem; margin: 0.4rem 0; font-size: 0.9rem; }
 ml-scrollytelling .stop-facts li { margin: 0.15rem 0; }
 ml-scrollytelling .stop-sv { font-size: 0.9rem; }
-ml-scrollytelling .stop-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 0.4rem 0; }
+ml-scrollytelling .stop-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 0.4rem 0; font-variant-numeric: lining-nums tabular-nums; }
 ml-scrollytelling .stop-table th, ml-scrollytelling .stop-table td {
-  padding: 0.2rem 0.3rem; border-bottom: 1px solid #e5e5e5; text-align: right;
+  padding: 0.2rem 0.3rem; border-bottom: 1px solid var(--border); text-align: right;
 }
 ml-scrollytelling .stop-table th:first-child, ml-scrollytelling .stop-table td:first-child { text-align: left; }
-ml-scrollytelling .part-next {
+html ml-scrollytelling .chapter-description a.part-next {
   display: inline-block;
   margin-top: 0.5rem;
   padding: 0.45rem 0.8rem;
-  border-radius: 0.3rem;
-  background: #111;
-  color: #fff !important;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
   text-decoration: none;
   font-weight: 600;
+  transition: background-color 150ms ease;
+}
+html ml-scrollytelling .chapter-description a.part-next:hover {
+  background: var(--accent-hover);
+  color: #fff;
 }
 ml-scrollytelling .go-deeper { font-size: 0.88rem; }
 
-/* Home page contents and the Map library. */
+/* The Map library (a plain text page). */
+.home { color: var(--prose); }
+.home :is(h1, h2) { color: var(--text-strong); font-weight: 700; line-height: 1.25; }
+.home h1 { margin: 0 0 1rem; font-size: 2rem; }
+.home h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; }
+.home > p { max-width: 68ch; }
 .toc { list-style: none; padding: 0; }
 .toc li { margin: 0 0 1.1rem; }
-.toc .toc-part { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #777; }
+.toc .toc-part { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 .toc a { font-size: 1.25rem; font-weight: 600; }
 .library-group { margin-top: 2rem; }
 .library-list { padding-left: 1.1rem; }
 .library-list li { margin: 0.35rem 0; }
-ml-scrollytelling .story-legend.one-col { grid-template-columns: 1fr; }
+
+/* ------------------------------------------------------ Reduced motion -- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  html ml-scrollytelling .scrolly-chapter.scrolly-chapter .chapter-content {
+    transform: none !important;
+  }
+}
+
+/* The home page lays out its own sections. */
+body.home-page main { padding: 0; }
+html ml-scrollytelling .chapter-media { background: #fff; }

@@ -4,8 +4,8 @@
 # stays (thesis step 6), shown on essex-fiscal.html.
 #
 # data/essex-fiscal-years.geojson: the 48 borders between Essex towns.
-#   ev_2004 ... ev_2026   property value per resident, richer side / poorer side
-#   inc_1950 ... inc_2020 median income (share of US median), same ratio; null = no data
+#   ev_2004 ... ev_2026   property value per resident, higher-value side / lower-value side
+#   inc_1950 ... inc_2020 median income (share of US median), higher-income side / lower-income side; null = no data
 #   quadrant              translucent / open, similar / closed, unequal / closed, similar
 # The page's buttons and year slider recolour the "borders" layer.
 # Made by atlas/BorderConnectivity/fiscal_over_time.py and

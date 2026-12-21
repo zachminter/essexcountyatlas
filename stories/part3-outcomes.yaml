@@ -212,8 +212,8 @@ chapters:
   - id: intro
     title: "Part 3. What the split left"
     description: >-
-      <p>Parts 1 and 2 followed who lived where. This part looks at what that left behind in 2020: money, homes, schools, trees and getting around. The same line runs through every measure: Newark, Irvington, East Orange and Orange on one side, Maplewood and South Orange on the other.</p>
-      <p class="story-note">These maps describe differences. They do not, on their own, show what caused them.</p>
+      <p>Parts 1 and 2 traced who lived where. This part compares the six towns on income, housing, the tax base, school revenue, tree canopy and car ownership, mostly for 2020. The same division appears on each measure: Newark, Irvington, East Orange and Orange on one side, Maplewood and South Orange on the other.</p>
+      <p class="story-note">These maps describe differences. They do not, on their own, establish what caused them.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -222,9 +222,9 @@ chapters:
       hide: [income-2020, value, canopy, nocar, sfave-tracts, hw-1977, sfave]
 
   - id: income
-    title: "Household income"
+    title: "Median household income is about three times higher in Maplewood and South Orange"
     description: >-
-      <p>Median household income: Newark $52,060, Irvington $61,609, East Orange $60,830, Orange $52,847. Maplewood $173,500, South Orange $196,481: about three times as much.</p>
+      <p>Median household income: Newark $52,060, Irvington $61,609, East Orange $60,830, Orange $52,847. Maplewood $173,500, South Orange $196,481.</p>
             <ul class="story-legend">
         <li><span style="background:#01665e"></span>2&times; US median or more</li>
         <li><span style="background:#5ab4ac"></span>1.5&ndash;2&times;</li>
@@ -235,6 +235,7 @@ chapters:
         <li><span style="background:#8c510a"></span>under half</li>
       </ul>
 
+      <p class="chapter-source">Source: American Community Survey 2020&ndash;24, 5-year estimates.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -243,10 +244,11 @@ chapters:
       hide: [value, canopy, nocar, sfave-tracts, hw-1977, sfave]
 
   - id: home-value
-    title: "Homes: the gap grows"
+    title: "Home values: Maplewood's premium over Irvington grew from 1.5× to 2.6×"
     description: >-
       <p>In 1960 a typical home in Maplewood was worth 1.5&times; one in Irvington. By 2020 it was 2.6&times;.</p>
-      <p>All six towns rise and fall with the region's housing market, the late-1980s boom and the 2008 crash, but Maplewood and South Orange stay far above the other four throughout. In 2020 homes in Irvington and East Orange were worth less than the US median.</p>
+      <p>All six towns follow the regional housing market, including the late-1980s boom and the 2008 crash, but Maplewood and South Orange remain well above the other four throughout. In 2020 homes in Irvington and East Orange were worth less than the US median.</p>
+      <p class="chapter-source">Source: US Census 1960&ndash;2000 and ACS 2006&ndash;10 and 2016&ndash;20, via IPUMS NHGIS. Median value of owner-occupied homes.</p>
     image: "images/part3-home-value.svg?v=20261221u"
     center: [-74.226, 40.747]
     zoom: 12.0
@@ -256,10 +258,11 @@ chapters:
       hide: [value, canopy, nocar, sfave-tracts, hw-1977, sfave]
 
   - id: vacancy
-    title: "Empty homes"
+    title: "Vacancy rose in the inner towns after 1980 and stayed low in Maplewood and South Orange"
     description: >-
       <p>In 1960 between 1% and 5% of homes stood empty in the six towns. From 1980 vacancy climbed in the inner towns, to 8%&ndash;14% in 2010 after the foreclosure crisis. Maplewood and South Orange stayed at or under 6%.</p>
       <p class="story-note">Vacant units include homes for sale or rent and homes held off the market.</p>
+      <p class="chapter-source">Source: US Census 1960&ndash;2000 and ACS 2006&ndash;10 and 2016&ndash;20, via IPUMS NHGIS.</p>
     image: "images/part3-vacancy.svg?v=20261221u"
     center: [-74.226, 40.747]
     zoom: 12.0
@@ -269,10 +272,10 @@ chapters:
       hide: [value, canopy, nocar, sfave-tracts, sfave]
 
   - id: tax-base
-    title: "The tax base"
+    title: "Taxable property per resident is about three times higher in Maplewood and South Orange"
     description: >-
-      <p>Taxable property per resident: Newark $101,119, Irvington $82,462, East Orange $82,290, Orange $81,637. Maplewood $251,384, South Orange $257,925: about three times as much.</p>
-      <p>A town pays for its schools, police and streets mostly from this base. With less of it, the inner towns tax harder (effective rates 2.9&ndash;3.8% in Irvington, East Orange and Orange, against about 2.4&ndash;2.5% in Maplewood and South Orange) and lean on the state.</p>
+      <p>Taxable property per resident: Newark $101,119, Irvington $82,462, East Orange $82,290, Orange $81,637. Maplewood $251,384, South Orange $257,925.</p>
+      <p>Municipalities fund schools, police and streets largely from this base. The inner towns levy higher effective tax rates (2.9&ndash;3.8% in Irvington, East Orange and Orange, against about 2.4&ndash;2.5% in Maplewood and South Orange) and rely more on state aid.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#2b8cbe"></span>$450,000 or more per resident</li>
         <li><span style="background:#74a9cf"></span>$300,000&ndash;450,000</li>
@@ -282,6 +285,7 @@ chapters:
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-fiscal.html">Fiscal gap</a></p>
+      <p class="chapter-source">Source: NJ Division of Taxation, Table of Equalized Valuations 2026, with Census population estimates; effective tax rates 2025.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -290,14 +294,15 @@ chapters:
       hide: [income-2020, canopy, nocar, sfave-tracts, hw-1977, sfave]
 
   - id: schools
-    title: "School money: who pays"
+    title: "Spending per pupil is similar; the state supplies most of it in the inner districts"
     description: >-
       <p>Spending per pupil is not lower in the inner towns: Newark $34,880, Irvington $29,885, East Orange $32,892, Orange $35,673, against $29,778 in the South Orange&ndash;Maplewood district.</p>
-      <p>What differs is where it comes from. Local taxes give the South Orange&ndash;Maplewood district $20,457 per pupil; Newark, Irvington, East Orange and Orange raise $2,959&ndash;$4,408. The state pays 83&ndash;87% of the inner districts' school revenue, against 26% in South Orange&ndash;Maplewood. The money that stays local is the money that stays on one side of the line.</p>
+      <p>The sources differ. Local taxes give the South Orange&ndash;Maplewood district $20,457 per pupil; Newark, Irvington, East Orange and Orange raise $2,959&ndash;$4,408. The state pays 83&ndash;87% of the inner districts' school revenue, against 26% in South Orange&ndash;Maplewood.</p>
             <ul class="story-legend one-col">
         <li><span style="background:#2b8cbe"></span>property per resident, as before</li>
       </ul>
 
+      <p class="chapter-source">Source: NJ Department of Education, Taxpayers' Guide to Education Spending 2026.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -306,7 +311,7 @@ chapters:
       hide: [income-2020, canopy, nocar, sfave-tracts, hw-1977, sfave]
 
   - id: canopy
-    title: "Trees"
+    title: "Tree canopy is higher in Maplewood and South Orange than in the inner towns"
     description: >-
       <p>Tree canopy covers 47% of Maplewood and 42% of South Orange. In the inner towns: Newark 9%, Irvington 18%, East Orange 21%, Orange 22%.</p>
             <ul class="story-legend">
@@ -320,6 +325,7 @@ chapters:
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-canopy.html">Tree canopy, border by border</a></p>
+      <p class="chapter-source">Source: Meta and World Resources Institute, 1&nbsp;m global canopy height map.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -328,10 +334,10 @@ chapters:
       hide: [income-2020, value, nocar, sfave-tracts, hw-1977, sfave]
 
   - id: cars
-    title: "Getting around without a car"
+    title: "More households lack a car in the inner towns"
     description: >-
       <p>Households with no car: Newark 34%, Irvington 25%, East Orange 33%, Orange 28%. Maplewood 9%, South Orange 9%.</p>
-      <p>Without a car, a town's own libraries, schools, parks and pools are what a household can reach. The town line sets what is within walking distance.</p>
+      <p>Libraries, pools and most schools are run by each municipality, so for households without a car, access depends largely on what their own town provides within walking distance.</p>
             <ul class="story-legend">
         <li><span style="background:#54278f"></span>45% or more of households</li>
         <li><span style="background:#756bb1"></span>30&ndash;45%</li>
@@ -342,6 +348,7 @@ chapters:
       </ul>
 
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-access.html">Car and walk access</a></p>
+      <p class="chapter-source">Source: American Community Survey 2020&ndash;24, 5-year estimates.</p>
     center: [-74.226, 40.747]
     zoom: 12.0
     alignment: left
@@ -350,13 +357,14 @@ chapters:
       hide: [income-2020, value, canopy, sfave-tracts, hw-1977, sfave]
 
   - id: springfield
-    title: "One street through three towns"
+    title: "Springfield Avenue: incomes along the avenue are lower than the rest of each town"
     description: >-
       <p>Springfield Avenue is the old main road west from downtown Newark, through Irvington into Maplewood. In July 1967 much of the uprising's damage was along it.</p>
-      <p>In 2020 the tracts along the avenue earned less than the rest of their town in all three towns. More households along it have no car: 38% in Newark and 30% in Irvington. In Maplewood the avenue is where the town is most mixed, and its tree canopy is 25%, against 47% for Maplewood as a whole.</p>
-      <p>The avenue crosses two town lines without a break. Part 4 asks why lines like these, which people cross every day, still hold the differences in place.</p>
+      <p>In 2020 the tracts along the avenue had lower incomes than the rest of their town in all three towns. More households along it have no car: 38% in Newark and 30% in Irvington. In Maplewood the avenue is where the town is most mixed, and its tree canopy is 25%, against 47% for Maplewood as a whole.</p>
+      <p>The avenue crosses two town lines without interruption. Part 4 examines eight such borders: what crosses them and what remains on one side.</p>
       <p><a class="part-next" href="part4-borders.html">Continue to Part 4: Translucent borders &rarr;</a></p>
       <p class="go-deeper">Go deeper in the Map library: <a href="essex-story.html">Irvington and Maplewood, in detail</a></p>
+      <p class="chapter-source">Source: Income: US Census 2020 tracts via IPUMS NHGIS. Households without a car: ACS 2020&ndash;24 block groups. Canopy: Meta and WRI.</p>
     image: "images/story-springfield.svg?v=20261221u"
     center: [-74.235, 40.733]
     zoom: 12.6

@@ -10,7 +10,7 @@ showMarkers: false
 
 config:
   mapStyle: "styles/basemap.json?v=1"
-  center: [-74.20292, 40.73208]
+  center: [-74.20567, 40.73492]
   zoom: 12.4
   interactive: false
 
@@ -184,14 +184,14 @@ chapters:
       <p>Parts 1 to 3 showed how Essex County's towns came apart and what the
       split left behind. This part asks what keeps them apart today, when the
       lines between them are mostly ordinary streets.</p>
-      <p>A <b>translucent border</b> lets people, traffic and money pass
-      through, while the harm of disinvestment, and the tax base that could
-      repair it, stay on one side. It is not a label for every town line. It
-      fits some borders and not others.</p>
-      <p>This part walks around eight borders between Newark, Irvington,
-      Maplewood, South Orange, Orange and East Orange. People cross all eight
-      freely. Four of them still separate very different places; the other
-      four do not. The difference is which towns a border separates.</p>
+      <p>A <b>translucent border</b> is one that people, traffic and money
+      cross freely, while disinvestment, and the tax base that could address
+      it, remain on one side. The term describes some town lines in Essex and
+      not others.</p>
+      <p>This part examines eight borders between Newark, Irvington,
+      Maplewood, South Orange, Orange and East Orange. All eight are open to
+      movement. Four of them separate very different places; the other
+      four do not. What distinguishes them is which towns a border separates.</p>
       <ul class="story-legend one-col">
         <li><span style="background:#6a4ce2"></span>translucent: people cross, the gap stays</li>
         <li><span style="background:#00b894"></span>open and similar: people cross, little gap</li>
@@ -205,7 +205,7 @@ chapters:
       hide: [glow-1]
 
   - id: measures
-    title: "What crosses, what stays"
+    title: "Each border is measured for what crosses it and what stays on one side"
     description: >-
       <p>Each stop gives the same measures.</p>
       <p><b>What crosses</b>: walking across the line compared with nearby
@@ -216,7 +216,7 @@ chapters:
       canopy within 200&nbsp;m of the line.</p>
       <p><b>Who knows whom</b>: Facebook friendships between the ZIP codes on
       each side, compared with what the distance between them predicts.</p>
-      <p>Each stop also has a street that crosses the line, with a Street View
+      <p>Each stop also names a street that crosses the line, with a Street View
       link on each side, about 70&nbsp;m from the border.</p>
     center: [-74.23644, 40.74837]
     zoom: 12.19
@@ -225,7 +225,7 @@ chapters:
       hide: [glow-1]
 
   - id: stop-1
-    title: "Stop 1: Irvington – Newark"
+    title: "Stop 1: Irvington–Newark, open and similar"
     description: >-
       <p><span class="stop-type" style="background:#00b894"></span><b>Open and similar.</b>
       Irvington's whole eastern side. Springfield Avenue runs straight across it, as it does at the next stop.</p>
@@ -242,6 +242,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Springfield Avenue</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.729303,-74.215849&heading=73&pitch=0&fov=90" target="_blank" rel="noopener">Irvington side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.729663,-74.214258&heading=253&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.22639, 40.72589]
     zoom: 13.17
     alignment: left
@@ -250,7 +253,7 @@ chapters:
       hide: [glow-2, glow-3, glow-4, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-2
-    title: "Stop 2: Irvington – Maplewood"
+    title: "Stop 2: Irvington–Maplewood, translucent"
     description: >-
       <p><span class="stop-type" style="background:#6a4ce2"></span><b>Translucent.</b>
       Springfield Avenue crosses here too. <a href="part2-towns.html">Part 2</a> tells these two towns' history.</p>
@@ -267,6 +270,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Springfield Avenue</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.723613,-74.248822&heading=260&pitch=0&fov=90" target="_blank" rel="noopener">Irvington side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.723395,-74.250456&heading=80&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.24973, 40.72207]
     zoom: 14.17
     alignment: left
@@ -275,7 +281,7 @@ chapters:
       hide: [glow-1, glow-3, glow-4, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-3
-    title: "Stop 3: Maplewood – Newark"
+    title: "Stop 3: Maplewood–Newark, translucent"
     description: >-
       <p><span class="stop-type" style="background:#6a4ce2"></span><b>Translucent.</b>
       A short line between Maplewood and Newark's Vailsburg section.</p>
@@ -292,6 +298,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Putnam Street</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.732662,-74.244404&heading=2&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.733084,-74.243588&heading=289&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.24725, 40.73414]
     zoom: 15.52
     alignment: left
@@ -300,7 +309,7 @@ chapters:
       hide: [glow-1, glow-2, glow-4, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-4
-    title: "Stop 4: Maplewood – South Orange"
+    title: "Stop 4: Maplewood–South Orange, open and similar"
     description: >-
       <p><span class="stop-type" style="background:#00b894"></span><b>Open and similar.</b>
       The two towns share one school district. This is the control case: a long town line with almost no gap in tax base or income.</p>
@@ -317,6 +326,9 @@ chapters:
       <p class="stop-sv">Street View on <b>South Orange Avenue</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.74838,-74.28363&heading=138&pitch=0&fov=90" target="_blank" rel="noopener">Maplewood side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.747385,-74.282616&heading=327&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.26723, 40.74802]
     zoom: 13.66
     alignment: left
@@ -325,7 +337,7 @@ chapters:
       hide: [glow-1, glow-2, glow-3, glow-5, glow-6, glow-7, glow-8]
 
   - id: stop-5
-    title: "Stop 5: South Orange – East Orange"
+    title: "Stop 5: South Orange–East Orange, translucent"
     description: >-
       <p><span class="stop-type" style="background:#6a4ce2"></span><b>Translucent.</b>
       The shortest of the eight. No street crosses it, so the Street View points sit on the nearest street on each side.</p>
@@ -342,6 +354,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Finlay Place and Ross Street</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.750946,-74.236882&heading=30&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.75265,-74.234395&heading=232&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.23646, 40.75142]
     zoom: 15.6
     alignment: left
@@ -350,7 +365,7 @@ chapters:
       hide: [glow-1, glow-2, glow-3, glow-4, glow-6, glow-7, glow-8]
 
   - id: stop-6
-    title: "Stop 6: South Orange – Orange"
+    title: "Stop 6: South Orange–Orange, translucent"
     description: >-
       <p><span class="stop-type" style="background:#6a4ce2"></span><b>Translucent.</b>
       Orange's southern edge against South Orange.</p>
@@ -367,6 +382,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Scotland Road</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.755552,-74.250239&heading=19&pitch=0&fov=90" target="_blank" rel="noopener">South Orange side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.756747,-74.249703&heading=199&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.24672, 40.75502]
     zoom: 14.58
     alignment: left
@@ -375,7 +393,7 @@ chapters:
       hide: [glow-1, glow-2, glow-3, glow-4, glow-5, glow-7, glow-8]
 
   - id: stop-7
-    title: "Stop 7: Orange – East Orange"
+    title: "Stop 7: Orange–East Orange, open and similar"
     description: >-
       <p><span class="stop-type" style="background:#00b894"></span><b>Open and similar.</b>
       Two inner towns that look much alike on both sides of the line.</p>
@@ -392,6 +410,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Main Street</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.768105,-74.221151&heading=120&pitch=0&fov=90" target="_blank" rel="noopener">Orange side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.767634,-74.220092&heading=300&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.22835, 40.77024]
     zoom: 13.12
     alignment: left
@@ -400,7 +421,7 @@ chapters:
       hide: [glow-1, glow-2, glow-3, glow-4, glow-5, glow-6, glow-8]
 
   - id: stop-8
-    title: "Stop 8: East Orange – Newark"
+    title: "Stop 8: East Orange–Newark, open and similar"
     description: >-
       <p><span class="stop-type" style="background:#00b894"></span><b>Open and similar.</b>
       East Orange's whole eastern side, and the longest of the eight.</p>
@@ -417,6 +438,9 @@ chapters:
       <p class="stop-sv">Street View on <b>Central Avenue</b>:
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.75086,-74.202961&heading=110&pitch=0&fov=90" target="_blank" rel="noopener">East Orange side</a> &middot;
       <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.750428,-74.201401&heading=290&pitch=0&fov=90" target="_blank" rel="noopener">Newark side</a></p>
+      <p class="chapter-source">Sources: OpenStreetMap walking network (OSMnx, 2026); LEHD LODES 8, 2024;
+      Meta Social Connectedness Index; NJ Table of Equalized Valuations 2026; US Census 1970 and 2020 (NHGIS);
+      NJ DOE Taxpayers' Guide 2026; Meta and WRI canopy height.</p>
     center: [-74.21223, 40.75686]
     zoom: 13.2
     alignment: left
@@ -425,9 +449,9 @@ chapters:
       hide: [glow-1, glow-2, glow-3, glow-4, glow-5, glow-6, glow-7]
 
   - id: pattern
-    title: "The pattern"
+    title: "The four translucent borders all separate the inner towns from South Orange–Maplewood"
     description: >-
-      <p>All eight borders are easy to cross. What differs is what stays.</p>
+      <p>All eight borders are open to movement. They differ in what stays on each side.</p>
       <table class="stop-table">
         <tr><th></th><th>Translucent (4)</th><th>Open, similar (4)</th></tr>
         <tr><td>Property per resident gap</td><td>3.2&times;</td><td>1.2&times;</td></tr>
@@ -439,9 +463,10 @@ chapters:
       school district. The four borders inside each group separate towns that
       look alike, and their residents are friends across the line at or above
       the rate distance predicts.</p>
-      <p>So the town line alone does not make a border translucent. What makes
-      it translucent is that it divides two very different tax bases, school
-      systems and social networks, while letting everything else through.</p>
+      <p>The town line itself does not make a border translucent. The
+      translucent borders are those that divide very different tax bases,
+      school systems and social networks while remaining open to movement.</p>
+      <p class="chapter-source">Source: medians of the stop measures above; same sources.</p>
       <ul class="story-legend one-col">
         <li><span style="background:#6a4ce2"></span>translucent: people cross, the gap stays</li>
         <li><span style="background:#00b894"></span>open and similar: people cross, little gap</li>
@@ -453,11 +478,11 @@ chapters:
       hide: [glow-8]
 
   - id: limits
-    title: "What this shows, and what comes next"
+    title: "These measures locate the gaps; they do not explain them"
     description: >-
       <p>These measures show where the lines are open and where the gaps sit.
-      They do not show why. That needs comparisons over time, and the people
-      who live on each side.</p>
+      They do not show why. That requires comparisons over time and research
+      with residents on each side.</p>
       <p>Not yet measured: the harm that crosses, such as highway traffic and
       air pollution passing through the inner towns, and how streets and
       sidewalks change at each line. The Street View links are a first look;

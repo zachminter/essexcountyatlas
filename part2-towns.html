@@ -9,7 +9,8 @@
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css?v=20261221b">
+  <meta name="theme-color" content="#1b1e18">
+  <link rel="stylesheet" href="css/site.css?v=20261221c">
   <!-- Tells the browser where "maplibre-gl" lives. The story's map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -19,11 +20,12 @@
 </head>
 <!-- class="bleed": no page padding and no footer, for a page that is one big story. -->
 <body class="bleed">
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
   <header class="site-header">
     <div class="container">
       <a class="site-name" href="./">Essex County Atlas</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Site">
         <a href="./">Home</a>
         <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
         <a href="part2-towns.html" aria-current="page"><span class="part-num">2</span>The focus towns</a>
@@ -41,12 +43,12 @@
     <a href="part4-borders.html" title="Part 4: Translucent borders"></a>
   </nav>
 
-  <main>
+  <main id="main">
     <!--
       This part is stories/part2-towns.yaml, written by atlas/Story/build_parts123.py:
       edit that script and run it again, not the YAML.
     -->
-    <ml-scrollytelling src="stories/part2-towns.yaml?v=20261221u"></ml-scrollytelling>
+    <ml-scrollytelling src="stories/part2-towns.yaml?v=20261221x"></ml-scrollytelling>
   </main>
   <script type="module" src="js/basemap-font.js?v=3"></script>
 </body>

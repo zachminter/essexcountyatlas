@@ -6,14 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Map library | Essex County Atlas</title>
   <meta name="description" content="Every map of Essex County, New Jersey made for this project, by theme.">
-  <link rel="stylesheet" href="css/site.css?v=20261221b">
+  <meta name="theme-color" content="#1b1e18">
+  <link rel="stylesheet" href="css/site.css?v=20261221c">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- The header is copied into every page. Changing a link? Change it in every .html file. -->
   <header class="site-header">
     <div class="container">
       <a class="site-name" href="./">Essex County Atlas</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Site">
         <a href="./">Home</a>
         <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
         <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
@@ -25,9 +27,9 @@
   </header>
   <script src="js/header-height.js"></script>
 
-  <main>
+  <main id="main">
     <div class="container home">
-      <h4>Map library</h4>
+      <h1>Map library</h1>
       <p>
         Every map made for this project, each on its own page with its own
         controls and sources. The story in Parts 1 to 4 draws on these; the

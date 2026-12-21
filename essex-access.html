@@ -9,7 +9,8 @@
 
   <!-- MapLibre's stylesheet. Keep it on the same major version (6) as the import map below. -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/site.css?v=20261221b">
+  <meta name="theme-color" content="#1b1e18">
+  <link rel="stylesheet" href="css/site.css?v=20261221c">
   <!-- Tells the browser where "maplibre-gl" lives. The map needs it. -->
   <script type="importmap">
     { "imports": { "maplibre-gl": "https://unpkg.com/maplibre-gl@6/dist/maplibre-gl.mjs" } }
@@ -19,11 +20,12 @@
 </head>
 <!-- class="bleed": no page padding and no footer, for a page that is one big map. -->
 <body class="bleed">
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- The header is copied into every page. Changing a link? Change it in all the .html files. -->
   <header class="site-header">
     <div class="container">
       <a class="site-name" href="./">Essex County Atlas</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Site">
         <a href="./">Home</a>
         <a href="part1-history.html"><span class="part-num">1</span>How Essex came apart</a>
         <a href="part2-towns.html"><span class="part-num">2</span>The focus towns</a>
@@ -35,7 +37,7 @@
   </header>
   <script src="js/header-height.js"></script>
 
-  <main>
+  <main id="main">
     <!--
       The map is maps/essex-access.yaml. The numbers below come from
       atlas/Access/walk_access.py (output/access_towns.csv, access_bg.gpkg,
@@ -113,7 +115,7 @@
           foot from their town's library. 80% of them are in Newark (15,200),
           Irvington (2,900), East Orange (2,500) and Orange (1,300). The suburbs
           have longer walks but few households without a car.</p>
-          <img src="images/access-library.svg?v=20261219c" alt="Bar chart of car-free households more than a 15-minute walk from their town's library, by town: Newark highest" class="panel-chart">
+          <img width="225" height="254" src="images/access-library.svg?v=20261219c" alt="Bar chart of car-free households more than a 15-minute walk from their town's library, by town: Newark highest" class="panel-chart">
           <p>For public schools it is 3,200 households (1,400 in Newark), for
           parks fewer than 500.</p>
           <ul class="decade-legend">
